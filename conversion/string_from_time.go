@@ -1,0 +1,46 @@
+package conversion
+
+import (
+	"github.com/aeralia/errors/errors"
+	"reflect"
+	"time"
+)
+
+type StringFromTime struct {
+	format string
+}
+
+func NewStringFromTime(format string) *StringFromTime {
+	return &StringFromTime{
+		format: format,
+	}
+}
+func NewStringFromTimeRFC3339() *StringFromTime {
+	return NewStringFromTime(time.RFC3339)
+}
+
+func (n *StringFromTime) Convertible(value any) bool {
+
+	switch value.(type) {
+	case time.Time, *time.Time:
+		return true
+	}
+	return false
+}
+
+func (n *StringFromTime) ConvertAny(value any) (result any, ok bool, err error) {
+
+	return n.Convert(value)
+}
+
+func (n *StringFromTime) Convert(value any) (result string, ok bool, err error) {
+
+	switch asserted := value.(type) {
+	case time.Time:
+		return asserted.Format(n.format), true, nil
+	case *time.Time:
+		return n.Convert(*asserted)
+	}
+
+	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value), nil)
+}

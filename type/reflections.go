@@ -1,0 +1,50 @@
+package conversion_type
+
+import (
+	"errors"
+	"github.com/aeralia/conversion/conversion"
+	"github.com/gookit/goutil/arrutil"
+	"reflect"
+)
+
+type Reflections []Reflection
+
+func (receiver Reflections) FilterConvertibleTypes(p reflect.Type) Reflections {
+
+	return arrutil.Filter(receiver, func(v Reflection) bool {
+		return v.ConvertibleType(p)
+	})
+}
+
+func (receiver Reflections) ConvertibleType(p reflect.Type) bool {
+
+	for _, parser := range receiver {
+		if parser.ConvertibleType(p) {
+			return true
+		}
+	}
+	return false
+}
+
+func (receiver Reflections) ConvertAny(value any) (any, bool, error) {
+
+	for _, parser := range receiver {
+
+		if parser.Convertible(value) {
+
+			return parser.ConvertAny(value)
+		}
+	}
+
+	return value, false, errors.New("invalid type conversion") // TODO IMPROVE ERROR & MESSAGE
+}
+
+func ReflectionsAppend[Type any](reflects Reflections, parser conversion.Conversion[Type]) Reflections {
+
+	return append(reflects, NewReflectionFromConversion(parser))
+}
+
+func ReflectionsPrepend[Type any](reflects Reflections, parser conversion.Conversion[Type]) Reflections {
+
+	return append([]Reflection{NewReflectionFromConversion(parser)}, reflects...)
+}

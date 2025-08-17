@@ -1,0 +1,31 @@
+module github.com/aeralia/conversion
+
+go 1.24
+
+replace (
+	github.com/aeralia/content_type v1.0.0 => ../content_type
+	github.com/aeralia/conversion v1.0.0 => ../conversion
+	github.com/aeralia/errors v1.0.0 => ../errors
+	github.com/aeralia/function v1.0.0 => ../function
+	github.com/aeralia/i18n v1.0.0 => ../i18n
+	github.com/aeralia/number v1.0.0 => ../number
+	github.com/aeralia/wrapper v1.0.0 => ../wrapper
+)
+
+require (
+	github.com/aeralia/errors v1.0.0
+	github.com/aeralia/number v1.0.0
+	github.com/aeralia/wrapper v1.0.0
+	github.com/gookit/goutil v0.7.1
+	github.com/samber/lo v1.51.0
+	github.com/stretchr/testify v1.10.0
+)
+
+require (
+	github.com/aeralia/function v1.0.0 // indirect
+	github.com/aeralia/i18n v1.0.0 // indirect
+	github.com/davecgh/go-spew v1.1.1 // indirect
+	github.com/pmezard/go-difflib v1.0.0 // indirect
+	golang.org/x/text v0.27.0 // indirect
+	gopkg.in/yaml.v3 v3.0.1 // indirect
+)
