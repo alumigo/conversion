@@ -9,6 +9,7 @@ replace (
 	github.com/aeralia/function v1.0.0 => ../function
 	github.com/aeralia/i18n v1.0.0 => ../i18n
 	github.com/aeralia/number v1.0.0 => ../number
+	github.com/aeralia/value v1.0.0 => ../value
 	github.com/aeralia/wrapper v1.0.0 => ../wrapper
 )
 
