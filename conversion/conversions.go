@@ -47,9 +47,9 @@ func (this Conversions[Type]) Convert(value any) (result Type, ok bool, err erro
 
 	for _, parser := range this {
 
-		if !parser.Convertible(value) {
-			continue
-		}
+		//if !parser.Convertible(value) {
+		//	continue
+		//}
 
 		result, ok, err = parser.Convert(value)
 		if ok {

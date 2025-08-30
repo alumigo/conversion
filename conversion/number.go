@@ -40,6 +40,7 @@ func (n *Number[Value]) ConvertAny(value any) (any, bool, error) {
 
 	return n.Convert(value)
 }
+
 func (n *Number[Value]) Convert(value any) (Value, bool, error) {
 
 	result, ok := value.(Value)

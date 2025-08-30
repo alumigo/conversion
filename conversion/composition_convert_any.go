@@ -1,12 +1,24 @@
 package conversion
 
-type CompositionConvertAny[Type any] struct {
-	Converter interface {
-		Convert(value any) (Type, bool, error)
+type WrapConvertAnyConverter[Type any] interface {
+	Convert(value any) (Type, bool, error)
+	Convertible(any) bool
+}
+
+type WrapConvertAny[Type any] struct {
+	WrapConvertAnyConverter[Type]
+}
+
+func NewWrapConvertAny[Type any](
+	wrapConvertAnyConverter WrapConvertAnyConverter[Type],
+) *WrapConvertAny[Type] {
+
+	return &WrapConvertAny[Type]{
+		WrapConvertAnyConverter: wrapConvertAnyConverter,
 	}
 }
 
-func (this CompositionConvertAny[Type]) ConvertAny(value any) (Type, bool, error) {
+func (this WrapConvertAny[Type]) ConvertAny(value any) (any, bool, error) {
 
-	return this.Converter.Convert(value)
+	return this.WrapConvertAnyConverter.Convert(value)
 }

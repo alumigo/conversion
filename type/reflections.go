@@ -2,9 +2,10 @@ package conversion_type
 
 import (
 	"errors"
+	"reflect"
+
 	"github.com/aeralia/conversion/conversion"
 	"github.com/gookit/goutil/arrutil"
-	"reflect"
 )
 
 type Reflections []Reflection
@@ -25,15 +26,30 @@ func (receiver Reflections) ConvertibleType(p reflect.Type) bool {
 	}
 	return false
 }
+func (receiver Reflections) Convertible(p any) bool {
 
-func (receiver Reflections) ConvertAny(value any) (any, bool, error) {
+	for _, parser := range receiver {
+		if parser.Convertible(p) {
+			return true
+		}
+	}
+	return false
+}
+
+func (receiver Reflections) ConvertAny(value any) (result any, ok bool, err error) {
 
 	for _, parser := range receiver {
 
-		if parser.Convertible(value) {
+		//if parser.Convertible(value) {
 
-			return parser.ConvertAny(value)
+		result, ok, err = parser.ConvertAny(value)
+		if ok {
+			return
 		}
+		if err != nil {
+			return
+		}
+		//}
 	}
 
 	return value, false, errors.New("invalid type conversion") // TODO IMPROVE ERROR & MESSAGE
