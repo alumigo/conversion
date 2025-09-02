@@ -1,10 +1,11 @@
 package conversion
 
 import (
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/number/number"
 	"reflect"
 	"strconv"
+
+	"github.com/aeralia/errors/errors"
+	"github.com/aeralia/number/number"
 )
 
 type NumberFromString[Value number.Number] struct {
@@ -23,8 +24,12 @@ func (n *NumberFromString[Value]) Parsable(value any) (ok bool) {
 
 func (n *NumberFromString[Value]) Convertible(value any) (ok bool) {
 
-	_, ok = value.(string)
-	return ok
+	switch value.(type) {
+	case string, Value:
+		return true
+	default:
+		return false
+	}
 }
 
 func (n *NumberFromString[Value]) ConvertAny(value any) (result any, ok bool, err error) {
@@ -35,8 +40,16 @@ func (n *NumberFromString[Value]) ConvertAny(value any) (result any, ok bool, er
 func (n *NumberFromString[Value]) Convert(value any) (result Value, ok bool, err error) {
 
 	var str string
-	str, ok = value.(string)
-	if !ok {
+
+	switch asserted := value.(type) {
+
+	case string:
+		str = asserted
+
+	case Value:
+		return asserted, true, nil
+
+	default:
 		return result, false, errors.NewType(reflect.TypeOf(""), reflect.TypeOf(value), nil)
 	}
 
