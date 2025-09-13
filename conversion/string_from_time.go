@@ -1,9 +1,10 @@
 package conversion
 
 import (
-	"github.com/aeralia/errors/errors"
 	"reflect"
 	"time"
+
+	"github.com/aeralia/errors/errors"
 )
 
 type StringFromTime struct {

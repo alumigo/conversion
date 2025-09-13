@@ -10,11 +10,15 @@ func NewReflectionsMapFromList(
 	reflections []Reflection,
 ) ReflectionsMap {
 
-	maps := make(ReflectionsMap)
+	reflectionsLength := len(reflections)
+	maps := make(ReflectionsMap, reflectionsLength)
 
 	for _, reflection := range reflections {
 
 		types := reflection.Type()
+		if _, ok := maps[types]; !ok {
+			maps[types] = make(Reflections, 0, reflectionsLength)
+		}
 
 		maps[types] = append(maps[types], reflection)
 	}

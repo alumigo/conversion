@@ -1,9 +1,7 @@
 package conversion
 
 import (
-	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/number/number"
-	"reflect"
 )
 
 type Number[Value number.Number] struct {
@@ -75,5 +73,5 @@ func (n *Number[Value]) Convert(value any) (Value, bool, error) {
 		return Value(asserted), true, nil
 	}
 
-	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value), nil)
+	return result, false, nil
 }

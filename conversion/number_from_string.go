@@ -1,10 +1,8 @@
 package conversion
 
 import (
-	"reflect"
 	"strconv"
 
-	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/number/number"
 )
 
@@ -50,7 +48,7 @@ func (n *NumberFromString[Value]) Convert(value any) (result Value, ok bool, err
 		return asserted, true, nil
 
 	default:
-		return result, false, errors.NewType(reflect.TypeOf(""), reflect.TypeOf(value), nil)
+		return result, false, nil
 	}
 
 	switch any(result).(type) {
@@ -58,57 +56,57 @@ func (n *NumberFromString[Value]) Convert(value any) (result Value, ok bool, err
 	case float64:
 		var v float64
 		v, err = strconv.ParseFloat(str, 64)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case float32:
 		var v float64
 		v, err = strconv.ParseFloat(str, 32)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case int:
 		var v int
 		v, err = strconv.Atoi(str)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case int8:
 		var v int64
 		v, err = strconv.ParseInt(str, 10, 8)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case int16:
 		var v int64
 		v, err = strconv.ParseInt(str, 10, 16)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case int32:
 		var v int64
 		v, err = strconv.ParseInt(str, 10, 32)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case int64:
 		var v int64
 		v, err = strconv.ParseInt(str, 10, 64)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case uint, uint64:
 		var v uint64
 		v, err = strconv.ParseUint(str, 10, 64)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case uint8:
 		var v uint64
 		v, err = strconv.ParseUint(str, 10, 8)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case uint16:
 		var v uint64
 		v, err = strconv.ParseUint(str, 10, 16)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	case uint32:
 		var v uint64
 		v, err = strconv.ParseUint(str, 10, 32)
-		result = Value(v)
+		return Value(v), err == nil, err
 
 	}
 
