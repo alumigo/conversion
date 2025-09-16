@@ -26,6 +26,12 @@ func NewReflectionsMapFromList(
 	return maps
 }
 
+//func (receiver ReflectionsMap) FilterType(rType reflect.Type) (refs Reflections, ok bool) {
+//
+//	refs, ok = receiver[rType]
+//	return
+//}
+
 func (receiver ReflectionsMap) ConvertibleType(r reflect.Type) bool {
 
 	if v, exists := receiver[r]; exists {

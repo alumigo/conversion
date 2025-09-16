@@ -10,7 +10,7 @@ import (
 
 type Reflections []Reflection
 
-func (receiver Reflections) FilterConvertibleTypes(p reflect.Type) Reflections {
+func (receiver Reflections) FilterConvertiblesType(p reflect.Type) Reflections {
 
 	return arrutil.Filter(receiver, func(v Reflection) bool {
 		return v.ConvertibleType(p)

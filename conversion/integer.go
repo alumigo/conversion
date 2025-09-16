@@ -1,9 +1,10 @@
 package conversion
 
 import (
+	"reflect"
+
 	"github.com/aeralia/errors/errors"
 	"github.com/aeralia/number/number"
-	"reflect"
 )
 
 type Integer[Value number.Integer] struct {
@@ -42,14 +43,11 @@ func (n *Integer[Value]) Convertible(value any) bool {
 	}
 }
 
-func (n *Integer[Value]) Convert(value any) (Value, bool, error) {
-
-	result, ok := value.(Value)
-	if ok {
-		return result, true, nil
-	}
+func (n *Integer[Value]) Convert(value any) (_ Value, _ bool, _ error) {
 
 	switch asserted := value.(type) {
+	case Value:
+		return asserted, true, nil
 	case int:
 		return Value(asserted), true, nil
 	case int8:
@@ -75,7 +73,85 @@ func (n *Integer[Value]) Convert(value any) (Value, bool, error) {
 	case float64:
 		return Value(asserted), true, nil
 
+	case *Value:
+		if asserted == nil {
+			return
+		}
+		return *asserted, true, nil
+
+	case *int:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *int8:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *int16:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *int32:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *int64:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *uint:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *uint8:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *uint16:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *uint32:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *uint64:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *float32:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
+
+	case *float64:
+		if asserted == nil {
+			return
+		}
+		return Value(*asserted), true, nil
 	}
 
+	var result Value
 	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value), nil)
 }

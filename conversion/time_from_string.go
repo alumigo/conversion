@@ -3,6 +3,8 @@ package conversion
 import (
 	"errors"
 	"time"
+
+	errors2 "github.com/aeralia/errors/errors"
 )
 
 type TimeFromString struct {
@@ -30,39 +32,56 @@ func (n *TimeFromString) ConvertAny(value any) (result any, ok bool, err error) 
 
 func (n *TimeFromString) Convertible(value any) (ok bool) {
 
-	_, ok = value.(string)
-	return ok
+	switch value.(type) {
+	case string, *string, time.Time, *time.Time:
+		return true
+	default:
+		return false
+	}
 }
 
-func (n *TimeFromString) Convert(value any) (time.Time, bool, error) {
+func (n *TimeFromString) Convert(value any) (_ time.Time, _ bool, _ error) {
 
-	str, ok := value.(string)
-	if !ok {
-		return time.Time{}, false, nil
-	}
+	switch asserted := value.(type) {
 
-	if str == "" {
-		return time.Time{}, false, nil
-	}
+	case string:
 
-	for _, format := range n.format {
-
-		t, err := time.Parse(format, str)
-		if err == nil {
-			return t, true, nil
+		if asserted == "" {
+			return
 		}
+
+		for _, format := range n.format {
+
+			t, err := time.Parse(format, asserted)
+			if err == nil {
+				return t, true, nil
+			}
+		}
+
+		return time.Time{}, false, errors.New("invalid time format")
+
+	case time.Time:
+
+		return asserted, true, nil
+
+	case *string:
+
+		if asserted == nil {
+			return
+		}
+
+		return n.Convert(*asserted)
+
+	case *time.Time:
+
+		if asserted == nil {
+			return
+		}
+
+		return *asserted, true, nil
+
+	default:
+		return time.Time{}, false, errors2.NewTypeFromValue("", value, nil)
 	}
 
-	return time.Time{}, false, errors.New("invalid time format") // TODO IMPROVE MESSAGE
-
-	//switch asserted := value.(type) {
-	//case string:
-	//	t, err := time.Parse(time.RFC3339, asserted)
-	//	if err != nil {
-	//		return time.Time{}, false, err
-	//	}
-	//	return t, true, nil
-	//}
-	//
-	//return time.Time{}, false, nil
 }
