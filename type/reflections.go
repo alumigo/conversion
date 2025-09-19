@@ -1,10 +1,10 @@
 package conversion_type
 
 import (
-	"errors"
 	"reflect"
 
 	"github.com/aeralia/conversion/conversion"
+	errors2 "github.com/aeralia/conversion/errors"
 	"github.com/gookit/goutil/arrutil"
 )
 
@@ -52,7 +52,7 @@ func (receiver Reflections) ConvertAny(value any) (result any, ok bool, err erro
 		//}
 	}
 
-	return value, false, errors.New("invalid type conversion") // TODO IMPROVE ERROR & MESSAGE
+	return value, false, errors2.NewUnsupportedTypeConversion(reflect.TypeOf(result), reflect.TypeOf(value), nil)
 }
 
 func ReflectionsAppend[Type any](reflects Reflections, parser conversion.Conversion[Type]) Reflections {

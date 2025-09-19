@@ -63,7 +63,7 @@ func (this Conversions[Type]) Convert(value any) (result Type, ok bool, err erro
 	return
 }
 
-//func (receiver Conversions[data]) Call(value any) (result data, ok bool) {
+//func (receiver conversions[data]) Call(value any) (result data, ok bool) {
 //
 //	for _, parse := range receiver {
 //		result, ok = parse(value)

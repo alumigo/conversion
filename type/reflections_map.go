@@ -26,7 +26,7 @@ func NewReflectionsMapFromList(
 	return maps
 }
 
-//func (receiver ReflectionsMap) FilterType(rType reflect.Type) (refs Reflections, ok bool) {
+//func (receiver ReflectionsMap) FilterType(rType reflect.reflectType) (refs Reflections, ok bool) {
 //
 //	refs, ok = receiver[rType]
 //	return

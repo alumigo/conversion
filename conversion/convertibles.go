@@ -51,13 +51,13 @@ func (this Convertibles) ConvertAny(value any) (any, bool, error) {
 //	return receiver.convertibles
 //}
 //
-//func ParserFor[Source any](parsables *Convertibles) Conversions[Source] {
+//func ParserFor[Source any](parsables *Convertibles) conversions[Source] {
 //
 //	key := reflect.TypeOf(*new(Source))
 //
 //	parsable, ok := parsables.parsers[key]
 //	if ok {
-//		return parsable.(Conversions[Source])
+//		return parsable.(conversions[Source])
 //	}
 //
 //	parser := arrutil.Map(parsables.convertibles, func(input Convertible) (Conversion[Source], bool) {
@@ -65,7 +65,7 @@ func (this Convertibles) ConvertAny(value any) (any, bool, error) {
 //		return parser, valid
 //	})
 //
-//	parsables.parsers[key] = Conversions[Source](parser)
+//	parsables.parsers[key] = conversions[Source](parser)
 //
 //	return parser
 //}

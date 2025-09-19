@@ -50,7 +50,7 @@ func (n *Slices[Value]) Convert(value any) (result []Value, ok bool, err error) 
 //
 //	case []any:
 //		for _, val := range asserted {
-//			data, ok := n.Conversions.Convert(val)
+//			data, ok := n.conversions.Convert(val)
 //			if !ok {
 //				return nil, false
 //			}

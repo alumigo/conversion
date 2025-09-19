@@ -33,7 +33,11 @@ func (n *TimeFromString) ConvertAny(value any) (result any, ok bool, err error) 
 func (n *TimeFromString) Convertible(value any) (ok bool) {
 
 	switch value.(type) {
-	case string, *string, time.Time, *time.Time:
+	case
+		string,
+		*string,
+		time.Time,
+		*time.Time:
 		return true
 	default:
 		return false
