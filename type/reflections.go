@@ -43,12 +43,12 @@ func (receiver Reflections) ConvertAny(value any) (result any, ok bool, err erro
 		//if parser.Convertible(value) {
 
 		result, ok, err = parser.ConvertAny(value)
-		if ok {
+		if ok || err != nil {
 			return
 		}
-		if err != nil {
-			return
-		}
+		//if err != nil {
+		//	return
+		//}
 		//}
 	}
 
