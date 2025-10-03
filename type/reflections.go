@@ -52,7 +52,8 @@ func (receiver Reflections) ConvertAny(value any) (result any, ok bool, err erro
 		//}
 	}
 
-	return value, false, errors2.NewUnsupportedTypeConversion(reflect.TypeOf(result), reflect.TypeOf(value), nil)
+	err = errors2.NewUnsupportedTypeConversion(reflect.TypeOf(result), reflect.TypeOf(value), nil)
+	return value, false, err
 }
 
 func ReflectionsAppend[Type any](reflects Reflections, parser conversion.Conversion[Type]) Reflections {
