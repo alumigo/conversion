@@ -7,7 +7,7 @@ import (
 
 type Conversions[Type any] []Conversion[Type]
 
-func (this Conversions[Type]) AddConvertibles(convertibles []Convertible) []Conversion[Type] {
+func (this Conversions[Type]) AppendConvertibles(convertibles []Convertible) []Conversion[Type] {
 
 	conversions := arrutil.Map(convertibles, func(input Convertible) (target Conversion[Type], find bool) {
 
