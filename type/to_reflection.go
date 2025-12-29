@@ -20,7 +20,7 @@ func NewReflectionFromConversion[Data any](conversion conversion.Conversion[Data
 
 //func (t *ReflectionFromConversion[Data]) ConvertAny(value any) (any, bool, error) {
 //
-//	return t.Conversion.Convert(value)
+//	return t.GetConversion.Convert(value)
 //}
 
 func (t *ReflectionFromConversion[Data]) Unwrap() any {

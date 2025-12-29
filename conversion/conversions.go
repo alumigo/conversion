@@ -39,9 +39,8 @@ func (this Conversions[Type]) IsConvertible(value any) (ok bool) {
 
 func (this Conversions[Type]) Convert(value any) (result Type, ok bool, err error) {
 
-	// TODO ADD ZERO CONVERSION ON SAME TYPE
-
-	if result, ok = value.(Type); ok {
+	result, ok = value.(Type)
+	if ok {
 		return
 	}
 

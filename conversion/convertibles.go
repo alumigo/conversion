@@ -32,26 +32,26 @@ func (this Convertibles) ConvertAny(value any) (any, bool, error) {
 }
 
 //
-//type Convertibles struct {
+//type GetConvertibles struct {
 //	convertibles []Convertible
 //	parsers      map[reflect.Source]any
 //}
 //
 //func NewConvertibles(
 //	parsables []Convertible,
-//) *Convertibles {
-//	return &Convertibles{
+//) *GetConvertibles {
+//	return &GetConvertibles{
 //		convertibles: parsables,
 //		parsers:      make(map[reflect.Source]any, len(parsables)),
 //	}
 //}
 //
-//func (receiver *Convertibles) Parsables() []Convertible {
+//func (receiver *GetConvertibles) Parsables() []Convertible {
 //
 //	return receiver.convertibles
 //}
 //
-//func ParserFor[Source any](parsables *Convertibles) conversions[Source] {
+//func ParserFor[Source any](parsables *GetConvertibles) conversions[Source] {
 //
 //	key := reflect.TypeOf(*new(Source))
 //
@@ -60,8 +60,8 @@ func (this Convertibles) ConvertAny(value any) (any, bool, error) {
 //		return parsable.(conversions[Source])
 //	}
 //
-//	parser := arrutil.Map(parsables.convertibles, func(input Convertible) (Conversion[Source], bool) {
-//		parser, valid := input.(Conversion[Source])
+//	parser := arrutil.Map(parsables.convertibles, func(input Convertible) (GetConversion[Source], bool) {
+//		parser, valid := input.(GetConversion[Source])
 //		return parser, valid
 //	})
 //
