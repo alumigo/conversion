@@ -1,8 +1,9 @@
 package conversion
 
 import (
-	"github.com/aeralia/errors/errors"
 	"reflect"
+
+	"github.com/aeralia/errors/errors"
 )
 
 type Passthru[Value any] struct {
@@ -11,6 +12,11 @@ type Passthru[Value any] struct {
 func NewPassthru[Value any]() *Passthru[Value] {
 	return &Passthru[Value]{}
 
+}
+
+func (n *Passthru[Value]) ConvertAny(value any) (result any, ok bool, err error) {
+
+	return n.Convert(value)
 }
 
 func (n *Passthru[Value]) Convertible(value any) (ok bool) {

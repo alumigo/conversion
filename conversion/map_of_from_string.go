@@ -1,0 +1,85 @@
+package conversion
+
+import (
+	"github.com/aeralia/errors/errors"
+	"github.com/aeralia/errors/errorss"
+)
+
+type MapOfFromString[Key comparable, Value any] struct {
+	MapFromString
+	key   Conversion[Key]
+	value Conversion[Value]
+}
+
+func NewMapOfFromString[Key comparable, Value any](
+	separator string,
+	keyValue string,
+	key Conversion[Key],
+	value Conversion[Value],
+
+) *MapOfFromString[Key, Value] {
+	return &MapOfFromString[Key, Value]{
+		MapFromString: *NewMapFromString(separator, keyValue),
+		key:           key,
+		value:         value,
+	}
+}
+
+func (this *MapOfFromString[Key, Value]) Convertible(value any) (ok bool) {
+	_, ok = value.(string)
+	return ok
+}
+
+func (this *MapOfFromString[Key, Value]) ConvertAny(value any) (any, bool, error) {
+
+	return this.Convert(value)
+}
+
+func (this *MapOfFromString[Key, Value]) Convert(value any) (result map[Key]Value, ok bool, err error) {
+
+	var strings map[string]string
+	strings, ok, err = this.MapFromString.Convert(value)
+	if !ok || err != nil {
+		return result, false, err
+	}
+
+	result = make(map[Key]Value, len(strings))
+
+	errs := make(errorss.Errors, 0, len(strings))
+
+	for key, val := range strings {
+
+		var keyConverted Key
+		var valueConverted Value
+
+		{
+			keyConverted, ok, err = this.key.Convert(key)
+			if !ok {
+				continue
+			}
+			if err != nil {
+				errs = append(errs, errors.NewWithKey([]any{key}, err))
+				continue
+			}
+		}
+
+		{
+			valueConverted, ok, err = this.value.Convert(val)
+			if !ok {
+				continue
+			}
+			if err != nil {
+				errs = append(errs, errors.NewWithKey([]any{key}, err))
+				continue
+			}
+		}
+
+		result[keyConverted] = valueConverted
+	}
+
+	if len(errs) > 0 {
+		return result, false, errs
+	}
+
+	return result, len(result) > 0, nil
+}
