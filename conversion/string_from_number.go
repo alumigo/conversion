@@ -10,9 +10,9 @@ import (
 type StringFromNumber struct {
 }
 
-func NewStringFromNumber() Conversion[string] {
+func NewStringFromNumber() ConversionT[string] {
 
-	return NewWrapConvertAny[string](&StringFromNumber{})
+	return NewWrapToConversion[string](&StringFromNumber{})
 }
 
 func (n *StringFromNumber) Convertible(value any) bool {
@@ -37,7 +37,7 @@ func (n *StringFromNumber) Convertible(value any) bool {
 	}
 }
 
-func (n *StringFromNumber) Convert(value any) (result string, ok bool, err error) {
+func (n *StringFromNumber) ConvertT(value any) (result string, ok bool, err error) {
 
 	switch asserted := value.(type) {
 	case string:

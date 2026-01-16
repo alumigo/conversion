@@ -15,9 +15,9 @@ func NewInteger[Value number.Integer]() *Integer[Value] {
 
 }
 
-func (n *Integer[Value]) ConvertAny(value any) (result any, ok bool, err error) {
+func (n *Integer[Value]) Convert(value any) (result any, ok bool, err error) {
 
-	return n.Convert(value)
+	return n.ConvertT(value)
 }
 
 func (n *Integer[Value]) Convertible(value any) bool {
@@ -43,7 +43,7 @@ func (n *Integer[Value]) Convertible(value any) bool {
 	}
 }
 
-func (n *Integer[Value]) Convert(value any) (_ Value, _ bool, _ error) {
+func (n *Integer[Value]) ConvertT(value any) (_ Value, _ bool, _ error) {
 
 	switch asserted := value.(type) {
 	case Value:

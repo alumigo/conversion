@@ -2,20 +2,19 @@ package conversion
 
 import (
 	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/errors/errorss"
 )
 
 type MapOfFromString[Key comparable, Value any] struct {
 	MapFromString
-	key   Conversion[Key]
-	value Conversion[Value]
+	key   ConversionT[Key]
+	value ConversionT[Value]
 }
 
 func NewMapOfFromString[Key comparable, Value any](
 	separator string,
 	keyValue string,
-	key Conversion[Key],
-	value Conversion[Value],
+	key ConversionT[Key],
+	value ConversionT[Value],
 
 ) *MapOfFromString[Key, Value] {
 	return &MapOfFromString[Key, Value]{
@@ -30,22 +29,22 @@ func (this *MapOfFromString[Key, Value]) Convertible(value any) (ok bool) {
 	return ok
 }
 
-func (this *MapOfFromString[Key, Value]) ConvertAny(value any) (any, bool, error) {
+func (this *MapOfFromString[Key, Value]) Convert(value any) (any, bool, error) {
 
-	return this.Convert(value)
+	return this.ConvertT(value)
 }
 
-func (this *MapOfFromString[Key, Value]) Convert(value any) (result map[Key]Value, ok bool, err error) {
+func (this *MapOfFromString[Key, Value]) ConvertT(value any) (result map[Key]Value, ok bool, err error) {
 
 	var strings map[string]string
-	strings, ok, err = this.MapFromString.Convert(value)
+	strings, ok, err = this.MapFromString.ConvertT(value)
 	if !ok || err != nil {
 		return result, false, err
 	}
 
 	result = make(map[Key]Value, len(strings))
 
-	errs := make(errorss.Errors, 0, len(strings))
+	errs := make(errors.Errors, 0, len(strings))
 
 	for key, val := range strings {
 
@@ -53,7 +52,7 @@ func (this *MapOfFromString[Key, Value]) Convert(value any) (result map[Key]Valu
 		var valueConverted Value
 
 		{
-			keyConverted, ok, err = this.key.Convert(key)
+			keyConverted, ok, err = this.key.ConvertT(key)
 			if !ok {
 				continue
 			}
@@ -64,7 +63,7 @@ func (this *MapOfFromString[Key, Value]) Convert(value any) (result map[Key]Valu
 		}
 
 		{
-			valueConverted, ok, err = this.value.Convert(val)
+			valueConverted, ok, err = this.value.ConvertT(val)
 			if !ok {
 				continue
 			}

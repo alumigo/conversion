@@ -14,9 +14,9 @@ func NewPassthru[Value any]() *Passthru[Value] {
 
 }
 
-func (n *Passthru[Value]) ConvertAny(value any) (result any, ok bool, err error) {
+func (n *Passthru[Value]) Convert(value any) (result any, ok bool, err error) {
 
-	return n.Convert(value)
+	return n.ConvertT(value)
 }
 
 func (n *Passthru[Value]) Convertible(value any) (ok bool) {
@@ -25,7 +25,7 @@ func (n *Passthru[Value]) Convertible(value any) (ok bool) {
 	return
 }
 
-func (n *Passthru[Value]) Convert(value any) (res Value, ok bool, _ error) {
+func (n *Passthru[Value]) ConvertT(value any) (res Value, ok bool, _ error) {
 
 	res, ok = value.(Value)
 	if ok {

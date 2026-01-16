@@ -36,13 +36,13 @@ func (receiver Reflections) Convertible(p any) bool {
 	return false
 }
 
-func (receiver Reflections) ConvertAny(value any) (result any, ok bool, err error) {
+func (receiver Reflections) Convert(value any) (result any, ok bool, err error) {
 
 	for _, parser := range receiver {
 
-		//if parser.Convertible(value) {
+		//if parser.ConversionT(value) {
 
-		result, ok, err = parser.ConvertAny(value)
+		result, ok, err = parser.Convert(value)
 		if ok || err != nil {
 			return
 		}
@@ -56,12 +56,12 @@ func (receiver Reflections) ConvertAny(value any) (result any, ok bool, err erro
 	return value, false, err
 }
 
-func ReflectionsAppend[Type any](reflects Reflections, parser conversion.Conversion[Type]) Reflections {
+func ReflectionsAppend[Type any](reflects Reflections, parser conversion.ConversionT[Type]) Reflections {
 
 	return append(reflects, NewReflectionFromConversion(parser))
 }
 
-func ReflectionsPrepend[Type any](reflects Reflections, parser conversion.Conversion[Type]) Reflections {
+func ReflectionsPrepend[Type any](reflects Reflections, parser conversion.ConversionT[Type]) Reflections {
 
 	return append([]Reflection{NewReflectionFromConversion(parser)}, reflects...)
 }

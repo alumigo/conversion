@@ -19,12 +19,12 @@ func (this *SliceFromString) Convertible(value any) (ok bool) {
 	return ok
 }
 
-func (this *SliceFromString) ConvertAny(value any) (any, bool, error) {
+func (this *SliceFromString) Convert(value any) (any, bool, error) {
 
-	return this.Convert(value)
+	return this.ConvertT(value)
 }
 
-func (this *SliceFromString) Convert(value any) ([]string, bool, error) {
+func (this *SliceFromString) ConvertT(value any) ([]string, bool, error) {
 
 	if !this.Convertible(value) {
 		return nil, false, nil

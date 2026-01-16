@@ -6,14 +6,15 @@ import (
 	"github.com/aeralia/conversion/conversion"
 )
 
-func Http() []conversion.Convertible {
+func Http() []conversion.Conversion {
 
-	parsers := []conversion.Convertible{}
+	parsers := []conversion.Conversion{}
 	parsers = append(parsers,
 		NewReflectionFromConversion[string](conversion.NewSlicesFirst[string](&parsers)),
 
 		// boolean
-		NewReflectionFromConversion[bool](conversion.NewBoolean()),
+		NewReflectionFromConversion[bool](conversion.NewBooleanFromNumber()),
+		NewReflectionFromConversion[bool](conversion.NewBooleanFromString()),
 		NewReflectionFromConversion[bool](conversion.NewSlicesFirst[bool](&parsers)),
 
 		// number

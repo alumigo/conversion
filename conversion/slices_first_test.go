@@ -1,8 +1,9 @@
 package conversion
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestSlicesFirst(t *testing.T) {
@@ -51,12 +52,12 @@ func TestSlicesFirst(t *testing.T) {
 		t.Run(testCase.name, func(t *testing.T) {
 
 			reflection := NewSlicesFirst[int](
-				&[]Convertible{
+				[]ConversionT[int]{
 					NewNumberFromString[int](),
 				},
 			)
 
-			converted, ok, err := reflection.Convert(testCase.value)
+			converted, ok, err := reflection.ConvertT(testCase.value, nil)
 			assert.Equal(t, testCase.expectOk, ok)
 			assert.Equal(t, testCase.expect, converted)
 			assert.Equal(t, testCase.error, err)

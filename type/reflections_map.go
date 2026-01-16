@@ -48,7 +48,7 @@ func (receiver ReflectionsMap) ConvertAny(t reflect.Type, value any) (any, bool,
 	if exists {
 		for _, parser := range parsers {
 
-			result, ok, err := parser.ConvertAny(value)
+			result, ok, err := parser.Convert(value)
 
 			if ok || err != nil {
 				return result, ok, err

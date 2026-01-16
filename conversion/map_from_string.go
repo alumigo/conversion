@@ -21,12 +21,12 @@ func (this *MapFromString) Convertible(value any) (ok bool) {
 	return ok
 }
 
-func (this *MapFromString) ConvertAny(value any) (any, bool, error) {
+func (this *MapFromString) Convert(value any) (any, bool, error) {
 
-	return this.Convert(value)
+	return this.ConvertT(value)
 }
 
-func (this *MapFromString) Convert(value any) (map[string]string, bool, error) {
+func (this *MapFromString) ConvertT(value any) (map[string]string, bool, error) {
 
 	if !this.Convertible(value) {
 		return nil, false, nil

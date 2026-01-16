@@ -3,8 +3,9 @@ package conversion
 type BooleanFromNumber struct {
 }
 
-func NewBooleanFromNumber() *BooleanFromNumber {
-	return &BooleanFromNumber{}
+func NewBooleanFromNumber() ConversionT[bool] {
+
+	return NewWrapToConversion[bool](&BooleanFromNumber{})
 }
 
 func (n *BooleanFromNumber) Convertible(value any) (ok bool) {
@@ -27,7 +28,7 @@ func (n *BooleanFromNumber) Convertible(value any) (ok bool) {
 
 }
 
-func (n *BooleanFromNumber) Convert(value any) (result bool, ok bool, err error) {
+func (n *BooleanFromNumber) ConvertT(value any) (result bool, ok bool, err error) {
 
 	switch asserted := value.(type) {
 	case int,

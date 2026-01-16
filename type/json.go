@@ -1,13 +1,14 @@
 package conversion_type
 
 import (
-	"github.com/aeralia/conversion/conversion"
 	"time"
+
+	"github.com/aeralia/conversion/conversion"
 )
 
-func Json() []conversion.Convertible {
+func Json() []conversion.Conversion {
 
-	return []conversion.Convertible{
+	return []conversion.Conversion{
 
 		// integer
 		NewReflectionFromConversion[int](conversion.NewInteger[int]()),

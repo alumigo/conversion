@@ -1,31 +1,32 @@
 package conversion_type
 
 import (
-	"github.com/aeralia/conversion/conversion"
 	"reflect"
+
+	"github.com/aeralia/conversion/conversion"
 )
 
 type ReflectionFromConversion[Data any] struct {
-	conversion.Conversion[Data]
+	conversion.ConversionT[Data]
 	types reflect.Type
 }
 
-func NewReflectionFromConversion[Data any](conversion conversion.Conversion[Data]) *ReflectionFromConversion[Data] {
+func NewReflectionFromConversion[Data any](conversion conversion.ConversionT[Data]) *ReflectionFromConversion[Data] {
 
 	return &ReflectionFromConversion[Data]{
-		Conversion: conversion,
-		types:      reflect.TypeOf(*new(Data)),
+		ConversionT: conversion,
+		types:       reflect.TypeOf(*new(Data)),
 	}
 }
 
-//func (t *ReflectionFromConversion[Data]) ConvertAny(value any) (any, bool, error) {
+//func (t *ReflectionFromConversion[Data]) ConvertT(value any) (any, bool, error) {
 //
-//	return t.GetConversion.Convert(value)
+//	return t.GetConversion.ConvertT(value)
 //}
 
 func (t *ReflectionFromConversion[Data]) Unwrap() any {
 
-	return t.Conversion
+	return t.ConversionT
 }
 
 func (t *ReflectionFromConversion[Data]) Type() reflect.Type {

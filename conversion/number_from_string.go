@@ -30,12 +30,12 @@ func (n *NumberFromString[Value]) Convertible(value any) (ok bool) {
 	}
 }
 
-func (n *NumberFromString[Value]) ConvertAny(value any) (result any, ok bool, err error) {
+func (n *NumberFromString[Value]) Convert(value any) (result any, ok bool, err error) {
 
-	return n.Convert(value)
+	return n.ConvertT(value)
 }
 
-func (n *NumberFromString[Value]) Convert(value any) (result Value, ok bool, err error) {
+func (n *NumberFromString[Value]) ConvertT(value any) (result Value, ok bool, err error) {
 
 	var str string
 
@@ -114,7 +114,7 @@ func (n *NumberFromString[Value]) Convert(value any) (result Value, ok bool, err
 
 }
 
-//func (n *NumberFromString[Get]) Convert(value any) (result Get, _ error) {
+//func (n *NumberFromString[Get]) ConvertT(value any) (result Get, _ error) {
 //
 //	str, ok := value.(string)
 //	if ok {

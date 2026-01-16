@@ -16,12 +16,12 @@ func (n *NumberConvert[Value]) Convertible(value any) (ok bool) {
 
 func (n *NumberConvert[Value]) Convert(value any) (result Value, ok bool, err error) {
 
-	result, ok, err = n.string.Convert(value)
+	result, ok, err = n.string.ConvertT(value)
 	if ok || err != nil {
 		return
 	}
 
-	result, ok, err = n.number.Convert(value)
+	result, ok, err = n.number.ConvertT(value)
 	if ok || err != nil {
 		return
 	}

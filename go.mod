@@ -16,7 +16,6 @@ replace (
 require (
 	github.com/aeralia/errors v1.0.0
 	github.com/aeralia/number v1.0.0
-	github.com/aeralia/wrapper v1.0.0
 	github.com/gookit/goutil v0.7.1
 	github.com/samber/lo v1.51.0
 	github.com/stretchr/testify v1.10.0

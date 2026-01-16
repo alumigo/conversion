@@ -46,12 +46,12 @@ func (n *Number[Value]) Convertible(value any) bool {
 	}
 }
 
-func (n *Number[Value]) ConvertAny(value any) (any, bool, error) {
+func (n *Number[Value]) Convert(value any) (any, bool, error) {
 
-	return n.Convert(value)
+	return n.ConvertT(value)
 }
 
-func (n *Number[Value]) Convert(value any) (_ Value, _ bool, _ error) {
+func (n *Number[Value]) ConvertT(value any) (_ Value, _ bool, _ error) {
 
 	switch asserted := value.(type) {
 	case Value:

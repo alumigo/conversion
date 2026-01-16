@@ -49,7 +49,13 @@ func (n *BooleanFromString) Convertible(value any) (ok bool) {
 	_, ok = value.(string)
 	return ok
 }
-func (n *BooleanFromString) Convert(value any) (result bool, ok bool, err error) {
+
+func (n *BooleanFromString) Convert(value any) (any, bool, error) {
+
+	return n.ConvertT(value)
+}
+
+func (n *BooleanFromString) ConvertT(value any) (result bool, ok bool, err error) {
 
 	var str string
 	str, ok = value.(string)

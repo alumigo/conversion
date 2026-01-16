@@ -2,8 +2,8 @@ package conversion
 
 type ConverterFn[Data any] func() (Data, bool, error)
 
-type Convertible interface {
-	Convertible(any) bool
+type Conversion interface {
+	Convertible(any any) bool
 
 	// ConvertAny attempts to convert the given value to another type
 	// The specific target type depends on the implementation.
@@ -19,17 +19,17 @@ type Convertible interface {
 	//
 	// Implementation note: concrete types should document their specific
 	// conversion rules and supported target types.
-	ConvertAny(value any) (any, bool, error)
+	Convert(value any) (any, bool, error)
 }
 
-type Conversion[Data any] interface {
-	Convertible
+type ConversionT[Data any] interface {
+	Conversion
 
 	// Convert
-	// Typed  version of Convertible.ConvertAny
-	Convert(value any) (Data, bool, error)
+	// Typed  version of Conversion.ConvertAny
+	ConvertT(value any) (Data, bool, error)
 }
 
 type Containers interface {
-	Convertibles() []Convertible
+	Convertibles() []Conversion
 }

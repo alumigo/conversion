@@ -1,15 +1,15 @@
 package conversion
 
 type Slices[Value any] struct {
-	*Conversions[Value]
+	*ConversionsT[Value]
 }
 
 func NewSlices[Value any](
-	parses *Conversions[Value],
+	parses *ConversionsT[Value],
 ) *Slices[Value] {
 
 	return &Slices[Value]{
-		Conversions: parses,
+		ConversionsT: parses,
 	}
 }
 
@@ -23,15 +23,26 @@ func (n *Slices[Value]) IsConvertible(value any) (ok bool) {
 	}
 	return false
 }
+func (n *Slices[Value]) Convert(value any) (any, bool, error) {
 
-func (n *Slices[Value]) Convert(value any) (result []Value, ok bool, err error) {
+	return n.ConvertT(value)
+}
+
+func (n *Slices[Value]) ConvertT(value any) (result []Value, ok bool, err error) {
+
+	result, ok = value.([]Value)
+	if ok {
+		return result, true, nil
+	}
+
+	//conversions := ConversionsT[Value](MergeConversionT(n.ConversionsT, ToConversionT[Value]))
 
 	switch asserted := value.(type) {
 
 	case []any:
 		for _, val := range asserted {
 			var item Value
-			item, ok, err = n.Conversions.Convert(val)
+			item, ok, err = n.ConversionsT.ConvertT(val)
 			if !ok {
 				return nil, false, err
 			}
@@ -50,7 +61,7 @@ func (n *Slices[Value]) Convert(value any) (result []Value, ok bool, err error) 
 //
 //	case []any:
 //		for _, val := range asserted {
-//			data, ok := n.conversions.Convert(val)
+//			data, ok := n.conversions.ConvertT(val)
 //			if !ok {
 //				return nil, false
 //			}

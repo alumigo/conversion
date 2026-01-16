@@ -3,8 +3,6 @@ package conversion
 import (
 	"errors"
 	"time"
-
-	errors2 "github.com/aeralia/errors/errors"
 )
 
 type TimeFromString struct {
@@ -25,9 +23,9 @@ func NewTimeFromStringParameter(format []string) *TimeFromString {
 	}
 }
 
-func (n *TimeFromString) ConvertAny(value any) (result any, ok bool, err error) {
+func (n *TimeFromString) Convert(value any) (result any, ok bool, err error) {
 
-	return n.Convert(value)
+	return n.ConvertT(value)
 }
 
 func (n *TimeFromString) Convertible(value any) (ok bool) {
@@ -44,7 +42,7 @@ func (n *TimeFromString) Convertible(value any) (ok bool) {
 	}
 }
 
-func (n *TimeFromString) Convert(value any) (_ time.Time, _ bool, _ error) {
+func (n *TimeFromString) ConvertT(value any) (_ time.Time, _ bool, _ error) {
 
 	switch asserted := value.(type) {
 
@@ -74,7 +72,7 @@ func (n *TimeFromString) Convert(value any) (_ time.Time, _ bool, _ error) {
 			return
 		}
 
-		return n.Convert(*asserted)
+		return n.ConvertT(*asserted)
 
 	case *time.Time:
 
@@ -85,7 +83,7 @@ func (n *TimeFromString) Convert(value any) (_ time.Time, _ bool, _ error) {
 		return *asserted, true, nil
 
 	default:
-		return time.Time{}, false, errors2.NewTypeFromValue("", value, nil)
+		return time.Time{}, false, nil
 	}
 
 }
