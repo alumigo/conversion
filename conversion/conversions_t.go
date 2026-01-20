@@ -7,15 +7,24 @@ import (
 
 type ConversionsT[Type any] []ConversionT[Type]
 
-func (this ConversionsT[Type]) AddConvertibles(convertibles []Conversion) []ConversionT[Type] {
+func (this *ConversionsT[Type]) FilterConversions(convertibles []Conversion) []ConversionT[Type] {
 
-	conversions := arrutil.Map(convertibles, func(input Conversion) (target ConversionT[Type], find bool) {
+	return arrutil.Map(convertibles, func(input Conversion) (target ConversionT[Type], find bool) {
 
 		target, find = input.(ConversionT[Type])
 		return
 	})
+}
 
-	return append(this, conversions...)
+func (this *ConversionsT[Type]) AddConversions(convertibles []Conversion) {
+
+	*this = append(*this, this.FilterConversions(convertibles)...)
+}
+
+func (this *ConversionsT[Type]) SetConversions(convertibles []Conversion) {
+
+	*this = this.FilterConversions(convertibles)
+
 }
 
 func (this ConversionsT[Type]) Conversions() []Conversion {

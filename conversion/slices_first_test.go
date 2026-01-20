@@ -52,12 +52,12 @@ func TestSlicesFirst(t *testing.T) {
 		t.Run(testCase.name, func(t *testing.T) {
 
 			reflection := NewSlicesFirst[int](
-				[]ConversionT[int]{
+				&[]Conversion{
 					NewNumberFromString[int](),
 				},
 			)
 
-			converted, ok, err := reflection.ConvertT(testCase.value, nil)
+			converted, ok, err := reflection.ConvertT(testCase.value)
 			assert.Equal(t, testCase.expectOk, ok)
 			assert.Equal(t, testCase.expect, converted)
 			assert.Equal(t, testCase.error, err)
@@ -65,4 +65,21 @@ func TestSlicesFirst(t *testing.T) {
 		})
 	}
 
+}
+
+func TestSlices(t *testing.T) {
+
+	c := ConversionsT[string]{}
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+	c.AddConversions([]Conversion{NewStringFromNumber()})
+
+	assert.Equal(t, len(c), 10)
 }
