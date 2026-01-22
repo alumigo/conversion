@@ -18,8 +18,8 @@ func Json() []Conversion {
 		//NewPointerDereference[time.Time](NewJsonUnmarshaler[*time.Time](function.New[time.Time]())),
 
 		// float
-		NewNumberFromString[float32](),
-		NewNumberFromString[float64](),
+		NewNumber[float32](),
+		NewNumber[float64](),
 
 		// time
 		NewTimeFromString(),

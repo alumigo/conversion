@@ -14,3 +14,9 @@ func (this *ComposeConversion[Type]) IsTarget(value any) (ok bool) {
 	_, ok = value.(Type)
 	return ok
 }
+
+func (this *ComposeConversion[Type]) Target() any {
+
+	var result Type
+	return result
+}

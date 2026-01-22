@@ -22,11 +22,6 @@ func NewInteger[Value number.Integer]() *Integer[Value] {
 
 }
 
-func (n *Integer[Value]) Convert(value any) (result any, ok bool, err error) {
-
-	return n.ConvertT(value)
-}
-
 func (n *Integer[Value]) CanConvert(value any) bool {
 
 	switch value.(type) {

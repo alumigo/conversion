@@ -11,9 +11,18 @@ type ConversionsT[Type any] []ConversionT[Type]
 
 func (this *ConversionsT[Type]) FilterConversions(convertibles []Conversion) []ConversionT[Type] {
 
-	return arrutil.Map(convertibles, func(input Conversion) (target ConversionT[Type], find bool) {
+	return arrutil.Map(convertibles, func(input Conversion) (target ConversionT[Type], ok bool) {
 
-		target, find = input.(ConversionT[Type])
+		target, ok = input.(ConversionT[Type])
+		if !ok {
+
+			// handle interface against concrete type
+			_, ok = input.Target().(Type)
+			if ok {
+				target, ok = NewWrapAssertTarget[Type](input)
+			}
+		}
+
 		return
 	})
 }

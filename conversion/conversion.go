@@ -5,7 +5,7 @@ type ConverterFn[Data any] func() (Data, bool, error)
 type Conversion interface {
 	CanConvert(any) bool
 	IsTarget(any) bool
-
+	Target() any
 	// ConvertAny attempts to convert the given value to another type
 	// The specific target type depends on the implementation.
 	//
