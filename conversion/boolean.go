@@ -25,14 +25,14 @@ package conversion
 //	return n.ConvertT(value)
 //}
 //
-//func (n *Boolean) Convertible(value any) bool {
+//func (n *Boolean) CanConvert(value any) bool {
 //
-//	return n.number.Convertible(value) || n.string.Convertible(value)
+//	return n.number.CanConvert(value) || n.string.CanConvert(value)
 //}
 //
 //func (n *Boolean) ConvertT(value any) (result bool, ok bool, err error) {
 //
-//	if n.string.Convertible(value) {
+//	if n.string.CanConvert(value) {
 //
 //		result, ok, err = n.string.Convert(value)
 //		if ok || err != nil {
@@ -40,7 +40,7 @@ package conversion
 //		}
 //	}
 //
-//	if n.number.Convertible(value) {
+//	if n.number.CanConvert(value) {
 //		result, ok, err = n.number.Convert(value)
 //		if ok || err != nil {
 //			return

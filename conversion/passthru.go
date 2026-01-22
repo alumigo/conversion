@@ -7,11 +7,16 @@ import (
 )
 
 type Passthru[Value any] struct {
+	ComposeConversion[Value]
 }
 
 func NewPassthru[Value any]() *Passthru[Value] {
-	return &Passthru[Value]{}
 
+	result := &Passthru[Value]{}
+	result.ComposeConversion = ComposeConversion[Value]{
+		ComposeConversionPart: result,
+	}
+	return result
 }
 
 func (n *Passthru[Value]) Convert(value any) (result any, ok bool, err error) {
@@ -19,7 +24,7 @@ func (n *Passthru[Value]) Convert(value any) (result any, ok bool, err error) {
 	return n.ConvertT(value)
 }
 
-func (n *Passthru[Value]) Convertible(value any) (ok bool) {
+func (n *Passthru[Value]) CanConvert(value any) (ok bool) {
 
 	_, ok = value.(Value)
 	return

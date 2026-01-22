@@ -8,10 +8,17 @@ import (
 )
 
 type Integer[Value number.Integer] struct {
+	ComposeConversion[Value]
 }
 
 func NewInteger[Value number.Integer]() *Integer[Value] {
-	return &Integer[Value]{}
+
+	result := &Integer[Value]{}
+
+	result.ComposeConversion = ComposeConversion[Value]{
+		ComposeConversionPart: result,
+	}
+	return result
 
 }
 
@@ -20,7 +27,7 @@ func (n *Integer[Value]) Convert(value any) (result any, ok bool, err error) {
 	return n.ConvertT(value)
 }
 
-func (n *Integer[Value]) Convertible(value any) bool {
+func (n *Integer[Value]) CanConvert(value any) bool {
 
 	switch value.(type) {
 	case

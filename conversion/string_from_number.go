@@ -8,14 +8,19 @@ import (
 )
 
 type StringFromNumber struct {
+	ComposeConversion[string]
 }
 
 func NewStringFromNumber() ConversionT[string] {
 
-	return NewWrapToConversion[string](&StringFromNumber{})
+	result := &StringFromNumber{}
+	result.ComposeConversion = ComposeConversion[string]{
+		ComposeConversionPart: result,
+	}
+	return result
 }
 
-func (n *StringFromNumber) Convertible(value any) bool {
+func (n *StringFromNumber) CanConvert(value any) bool {
 
 	switch value.(type) {
 	case string,

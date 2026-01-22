@@ -2,18 +2,24 @@ package conversion
 
 type Slices[Value any] struct {
 	*ConversionsT[Value]
+	ComposeConversion[[]Value]
 }
 
 func NewSlices[Value any](
 	parses *ConversionsT[Value],
 ) *Slices[Value] {
 
-	return &Slices[Value]{
+	result := &Slices[Value]{
 		ConversionsT: parses,
 	}
+	result.ComposeConversion = ComposeConversion[[]Value]{
+		ComposeConversionPart: result,
+	}
+
+	return result
 }
 
-func (n *Slices[Value]) IsConvertible(value any) (ok bool) {
+func (n *Slices[Value]) CanConvert(value any) (ok bool) {
 
 	switch value.(type) {
 	case Value:
@@ -23,10 +29,11 @@ func (n *Slices[Value]) IsConvertible(value any) (ok bool) {
 	}
 	return false
 }
-func (n *Slices[Value]) Convert(value any) (any, bool, error) {
 
-	return n.ConvertT(value)
-}
+//func (n *Slices[Value]) Convert(value any) (any, bool, error) {
+//
+//	return n.ConvertT(value)
+//}
 
 func (n *Slices[Value]) ConvertT(value any) (result []Value, ok bool, err error) {
 

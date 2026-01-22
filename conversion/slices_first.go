@@ -18,15 +18,21 @@ const (
 type SlicesFirst[Value any] struct {
 	//convertibles []Conversion
 	conversions *[]Conversion
+	ComposeConversion[Value]
 }
 
 func NewSlicesFirst[Value any](
 	conversions *[]Conversion,
 ) *SlicesFirst[Value] {
 
-	return &SlicesFirst[Value]{
+	result := &SlicesFirst[Value]{
 		conversions: conversions,
 	}
+	result.ComposeConversion = ComposeConversion[Value]{
+		ComposeConversionPart: result,
+	}
+
+	return result
 }
 
 func (n *SlicesFirst[Value]) Convert(value any) (result any, ok bool, err error) {
@@ -72,7 +78,7 @@ func (n *SlicesFirst[Value]) GetConversion() *[]Conversion {
 //	return n.conversions
 //}
 
-func (n *SlicesFirst[Value]) Convertible(value any) (ok bool) {
+func (n *SlicesFirst[Value]) CanConvert(value any) (ok bool) {
 
 	_, ok = n.convertMode(value)
 	return ok
@@ -95,7 +101,7 @@ func (n *SlicesFirst[Value]) ConvertableSub(value any) (ok bool) {
 			continue
 		}
 
-		if assert.Convertible(value) {
+		if assert.CanConvert(value) {
 			return true
 		}
 

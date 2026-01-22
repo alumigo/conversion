@@ -6,6 +6,7 @@ import (
 
 type BooleanFromString struct {
 	list map[string]bool
+	ComposeConversion[bool]
 }
 
 func NewBooleanFromString() *BooleanFromString {
@@ -20,6 +21,9 @@ func NewBooleanFromStringParameter(true []string, false []string) *BooleanFromSt
 	}
 	result.SetTrue(true)
 	result.SetFalse(false)
+	result.ComposeConversion = ComposeConversion[bool]{
+		ComposeConversionPart: result,
+	}
 	return result
 }
 
@@ -44,16 +48,16 @@ func (n *BooleanFromString) Set(values []string, bool bool) {
 	}
 }
 
-func (n *BooleanFromString) Convertible(value any) (ok bool) {
+//func (n *BooleanFromString) CanConvert(value any) (ok bool) {
+//
+//	_, ok = value.(string)
+//	return ok
+//}
 
-	_, ok = value.(string)
-	return ok
-}
-
-func (n *BooleanFromString) Convert(value any) (any, bool, error) {
-
-	return n.ConvertT(value)
-}
+//func (n *BooleanFromString) Convert(value any) (any, bool, error) {
+//
+//	return n.ConvertT(value)
+//}
 
 func (n *BooleanFromString) ConvertT(value any) (result bool, ok bool, err error) {
 

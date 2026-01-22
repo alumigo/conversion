@@ -7,6 +7,8 @@ import (
 type SliceOfFromString[Value any] struct {
 	SliceFromString
 	value ConversionT[Value]
+
+	ComposeConversion[[]Value]
 }
 
 func NewSliceOfFromString[Value any](
@@ -14,10 +16,16 @@ func NewSliceOfFromString[Value any](
 	value ConversionT[Value],
 ) *SliceOfFromString[Value] {
 
-	return &SliceOfFromString[Value]{
+	result := &SliceOfFromString[Value]{
 		SliceFromString: *NewSliceFromString(separator),
 		value:           value,
 	}
+
+	result.ComposeConversion = ComposeConversion[[]Value]{
+		ComposeConversionPart: result,
+	}
+
+	return result
 }
 
 func (this *SliceOfFromString[Value]) ConvertT(value any) (result []Value, ok bool, err error) {

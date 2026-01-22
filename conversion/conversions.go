@@ -13,11 +13,23 @@ func (this *Conversions) SetConversions(convertibles []Conversion) {
 
 }
 
-func (this Conversions) Convertible(value any) bool {
+func (this Conversions) IsTarget(value any) bool {
 
 	for _, convertible := range this {
 
-		if convertible.Convertible(value) {
+		if convertible.IsTarget(value) {
+			return true
+		}
+	}
+
+	return false
+}
+
+func (this Conversions) CanConvert(value any) bool {
+
+	for _, convertible := range this {
+
+		if convertible.CanConvert(value) {
 			return true
 		}
 	}
@@ -27,9 +39,13 @@ func (this Conversions) Convertible(value any) bool {
 
 func (this Conversions) Convert(value any) (any, bool, error) {
 
+	if len(this) == 0 {
+		return value, false, nil
+	}
+
 	for _, parser := range this {
 
-		if !parser.Convertible(value) {
+		if !parser.CanConvert(value) {
 			continue
 		}
 

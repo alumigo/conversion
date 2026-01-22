@@ -7,20 +7,28 @@ import (
 )
 
 type NumberFromString[Value number.Number] struct {
+	ComposeConversion[Value]
 }
 
 func NewNumberFromString[Value number.Number]() *NumberFromString[Value] {
 
-	return &NumberFromString[Value]{}
+	result := &NumberFromString[Value]{}
+
+	result.ComposeConversion = ComposeConversion[Value]{
+		ComposeConversionPart: result,
+	}
+
+	return result
 }
 
-func (n *NumberFromString[Value]) Parsable(value any) (ok bool) {
+//
+//func (n *NumberFromString[Value]) Parsable(value any) (ok bool) {
+//
+//	_, ok = value.(Value)
+//	return ok
+//}
 
-	_, ok = value.(Value)
-	return ok
-}
-
-func (n *NumberFromString[Value]) Convertible(value any) (ok bool) {
+func (n *NumberFromString[Value]) CanConvert(value any) (ok bool) {
 
 	switch value.(type) {
 	case string, Value:

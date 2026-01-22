@@ -3,7 +3,8 @@ package conversion
 type ConverterFn[Data any] func() (Data, bool, error)
 
 type Conversion interface {
-	Convertible(any any) bool
+	CanConvert(any) bool
+	IsTarget(any) bool
 
 	// ConvertAny attempts to convert the given value to another type
 	// The specific target type depends on the implementation.
@@ -32,4 +33,9 @@ type ConversionT[Data any] interface {
 
 type Containers interface {
 	Convertibles() []Conversion
+}
+
+type ComposeConversionPart[Type any] interface {
+	ConvertT(any) (Type, bool, error)
+	CanConvert(any) bool
 }

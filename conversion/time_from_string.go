@@ -7,9 +7,11 @@ import (
 
 type TimeFromString struct {
 	format []string
+	ComposeConversion[time.Time]
 }
 
 func NewTimeFromString() *TimeFromString {
+
 	return NewTimeFromStringParameter([]string{
 		time.RFC3339Nano,
 		time.RFC3339,
@@ -17,10 +19,15 @@ func NewTimeFromString() *TimeFromString {
 		"2006-01-02",
 	})
 }
+
 func NewTimeFromStringParameter(format []string) *TimeFromString {
-	return &TimeFromString{
+	result := &TimeFromString{
 		format: format,
 	}
+	result.ComposeConversion = ComposeConversion[time.Time]{
+		ComposeConversionPart: result,
+	}
+	return result
 }
 
 func (n *TimeFromString) Convert(value any) (result any, ok bool, err error) {
@@ -28,7 +35,7 @@ func (n *TimeFromString) Convert(value any) (result any, ok bool, err error) {
 	return n.ConvertT(value)
 }
 
-func (n *TimeFromString) Convertible(value any) (ok bool) {
+func (n *TimeFromString) CanConvert(value any) (ok bool) {
 
 	switch value.(type) {
 	case

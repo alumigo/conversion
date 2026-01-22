@@ -6,15 +6,21 @@ import (
 
 type SliceFromString struct {
 	separator string
+	ComposeConversion[[]string]
 }
 
 func NewSliceFromString(separator string) *SliceFromString {
-	return &SliceFromString{
+
+	result := &SliceFromString{
 		separator: separator,
 	}
+	result.ComposeConversion = ComposeConversion[[]string]{
+		ComposeConversionPart: result,
+	}
+	return result
 }
 
-func (this *SliceFromString) Convertible(value any) (ok bool) {
+func (this *SliceFromString) CanConvert(value any) (ok bool) {
 	_, ok = value.(string)
 	return ok
 }
@@ -26,7 +32,7 @@ func (this *SliceFromString) Convert(value any) (any, bool, error) {
 
 func (this *SliceFromString) ConvertT(value any) ([]string, bool, error) {
 
-	if !this.Convertible(value) {
+	if !this.CanConvert(value) {
 		return nil, false, nil
 	}
 

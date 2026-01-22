@@ -21,6 +21,7 @@ func Json() []conversion.Conversion {
 		NewReflectionFromConversion[uint16](conversion.NewInteger[uint16]()),
 		NewReflectionFromConversion[uint32](conversion.NewInteger[uint32]()),
 		NewReflectionFromConversion[uint64](conversion.NewInteger[uint64]()),
+		NewReflectionFromConversion[*time.Time](conversion.NewJsonUnmarshaler[*time.Time]()),
 
 		// float
 		NewReflectionFromConversion[float32](conversion.NewNumberFromString[float32]()),

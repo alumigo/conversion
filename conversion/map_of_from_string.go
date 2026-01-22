@@ -8,6 +8,8 @@ type MapOfFromString[Key comparable, Value any] struct {
 	MapFromString
 	key   ConversionT[Key]
 	value ConversionT[Value]
+
+	ComposeConversion[map[Key]Value]
 }
 
 func NewMapOfFromString[Key comparable, Value any](
@@ -17,14 +19,21 @@ func NewMapOfFromString[Key comparable, Value any](
 	value ConversionT[Value],
 
 ) *MapOfFromString[Key, Value] {
-	return &MapOfFromString[Key, Value]{
+
+	result := &MapOfFromString[Key, Value]{
 		MapFromString: *NewMapFromString(separator, keyValue),
 		key:           key,
 		value:         value,
 	}
+
+	result.ComposeConversion = ComposeConversion[map[Key]Value]{
+		ComposeConversionPart: result,
+	}
+
+	return result
 }
 
-func (this *MapOfFromString[Key, Value]) Convertible(value any) (ok bool) {
+func (this *MapOfFromString[Key, Value]) CanConvert(value any) (ok bool) {
 	_, ok = value.(string)
 	return ok
 }

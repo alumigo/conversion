@@ -36,5 +36,5 @@ func (t *ReflectionFromConversion[Data]) Type() reflect.Type {
 
 func (t *ReflectionFromConversion[Data]) ConvertibleType(r reflect.Type) bool {
 
-	return t.Convertible(reflect.Zero(r).Interface())
+	return t.CanConvert(reflect.Zero(r).Interface())
 }

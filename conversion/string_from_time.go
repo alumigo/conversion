@@ -9,18 +9,25 @@ import (
 
 type StringFromTime struct {
 	format string
+	ComposeConversion[string]
 }
 
 func NewStringFromTime(format string) *StringFromTime {
-	return &StringFromTime{
+
+	result := &StringFromTime{
 		format: format,
 	}
+	result.ComposeConversion = ComposeConversion[string]{
+		ComposeConversionPart: result,
+	}
+	return result
 }
+
 func NewStringFromTimeRFC3339() *StringFromTime {
 	return NewStringFromTime(time.RFC3339)
 }
 
-func (n *StringFromTime) Convertible(value any) bool {
+func (n *StringFromTime) CanConvert(value any) bool {
 
 	switch value.(type) {
 	case time.Time, *time.Time:

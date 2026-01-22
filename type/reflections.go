@@ -29,7 +29,7 @@ func (receiver Reflections) ConvertibleType(p reflect.Type) bool {
 func (receiver Reflections) Convertible(p any) bool {
 
 	for _, parser := range receiver {
-		if parser.Convertible(p) {
+		if parser.CanConvert(p) {
 			return true
 		}
 	}

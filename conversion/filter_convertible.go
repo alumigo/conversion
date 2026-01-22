@@ -6,6 +6,6 @@ func FilterConvertible[T ~[]C, C Conversion](conversion T, value any) T {
 
 	return arrutil.Filter(conversion, func(input C) bool {
 
-		return input.Convertible(value)
+		return input.CanConvert(value)
 	})
 }

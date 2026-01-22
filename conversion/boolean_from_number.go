@@ -1,14 +1,19 @@
 package conversion
 
 type BooleanFromNumber struct {
+	ComposeConversion[bool]
 }
 
 func NewBooleanFromNumber() ConversionT[bool] {
 
-	return NewWrapToConversion[bool](&BooleanFromNumber{})
+	result := &BooleanFromNumber{}
+	result.ComposeConversion = ComposeConversion[bool]{
+		ComposeConversionPart: result,
+	}
+	return result
 }
 
-func (n *BooleanFromNumber) Convertible(value any) (ok bool) {
+func (n *BooleanFromNumber) CanConvert(value any) (ok bool) {
 
 	switch value.(type) {
 	case int,

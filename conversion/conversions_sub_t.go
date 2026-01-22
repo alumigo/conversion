@@ -15,9 +15,9 @@ package conversion
 //
 //}
 //
-//func (this ConversionsSubT[Type]) Convertible(value any) (ok bool) {
+//func (this ConversionsSubT[Type]) CanConvert(value any) (ok bool) {
 //
-//	return ConversionsT[Type](this).Convertible(value, MergeConversion(this.Conversions()))
+//	return ConversionsT[Type](this).CanConvert(value, MergeConversion(this.Conversions()))
 //
 //}
 //

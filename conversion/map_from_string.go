@@ -7,16 +7,23 @@ import (
 type MapFromString struct {
 	separator string
 	keyValue  string
+	ComposeConversion[map[string]string]
 }
 
 func NewMapFromString(separator string, keyValue string) *MapFromString {
-	return &MapFromString{
+	result := &MapFromString{
 		separator: separator,
 		keyValue:  keyValue,
 	}
+
+	result.ComposeConversion = ComposeConversion[map[string]string]{
+		ComposeConversionPart: result,
+	}
+
+	return result
 }
 
-func (this *MapFromString) Convertible(value any) (ok bool) {
+func (this *MapFromString) CanConvert(value any) (ok bool) {
 	_, ok = value.(string)
 	return ok
 }
@@ -28,7 +35,7 @@ func (this *MapFromString) Convert(value any) (any, bool, error) {
 
 func (this *MapFromString) ConvertT(value any) (map[string]string, bool, error) {
 
-	if !this.Convertible(value) {
+	if !this.CanConvert(value) {
 		return nil, false, nil
 	}
 

@@ -3,9 +3,9 @@ package conversion
 //
 //type Conversions
 //
-//func (this ConversionsSub) Convertible(value any) bool {
+//func (this ConversionsSub) CanConvert(value any) bool {
 //
-//	return Conversions(this).Convertible(value/*, MergeConversion(this)*/)
+//	return Conversions(this).CanConvert(value/*, MergeConversion(this)*/)
 //
 //}
 //

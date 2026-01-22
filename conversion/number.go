@@ -5,13 +5,21 @@ import (
 )
 
 type Number[Value number.Number] struct {
+	ComposeConversion[Value]
 }
 
 func NewNumber[Value number.Number]() *Number[Value] {
-	return &Number[Value]{}
+
+	result := &Number[Value]{}
+
+	result.ComposeConversion = ComposeConversion[Value]{
+		ComposeConversionPart: result,
+	}
+
+	return result
 }
 
-func (n *Number[Value]) Convertible(value any) bool {
+func (n *Number[Value]) CanConvert(value any) bool {
 
 	switch value.(type) {
 	case

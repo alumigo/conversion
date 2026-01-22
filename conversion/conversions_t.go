@@ -1,6 +1,8 @@
 package conversion
 
 import (
+	"slices"
+
 	"github.com/gookit/goutil/arrutil"
 	"github.com/samber/lo"
 )
@@ -16,9 +18,15 @@ func (this *ConversionsT[Type]) FilterConversions(convertibles []Conversion) []C
 	})
 }
 
+func (this ConversionsT[Type]) IsTarget(value any) (ok bool) {
+
+	_, ok = value.(Type)
+	return ok
+}
+
 func (this *ConversionsT[Type]) AddConversions(convertibles []Conversion) {
 
-	*this = append(*this, this.FilterConversions(convertibles)...)
+	*this = slices.Clip(append(*this, this.FilterConversions(convertibles)...))
 }
 
 func (this *ConversionsT[Type]) SetConversions(convertibles []Conversion) {
@@ -34,10 +42,10 @@ func (this ConversionsT[Type]) Conversions() []Conversion {
 	})
 }
 
-func (this ConversionsT[Type]) Convertible(value any) (ok bool) {
+func (this ConversionsT[Type]) CanConvert(value any) (ok bool) {
 
 	for _, parser := range this {
-		ok = parser.Convertible(value)
+		ok = parser.CanConvert(value)
 		if ok {
 			return
 		}
@@ -57,18 +65,14 @@ func (this ConversionsT[Type]) ConvertT(value any) (result Type, ok bool, err er
 	if ok {
 		return
 	}
+	//if len(this) == 0 {
+	//	return
+	//}
 
 	for _, parser := range this {
 
-		//if !parser.Conversion(value) {
-		//	continue
-		//}
-
 		result, ok, err = parser.ConvertT(value)
-		if ok {
-			return
-		}
-		if err != nil {
+		if ok || err != nil {
 			return
 		}
 	}
