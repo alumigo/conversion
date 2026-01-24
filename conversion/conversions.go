@@ -13,6 +13,11 @@ func (this *Conversions) SetConversions(convertibles []Conversion) {
 
 }
 
+func (this Conversions) Length() int {
+
+	return len(this)
+}
+
 func (this Conversions) IsTarget(value any) bool {
 
 	for _, convertible := range this {

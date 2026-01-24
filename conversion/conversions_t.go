@@ -27,6 +27,11 @@ func (this *ConversionsT[Type]) FilterConversions(convertibles []Conversion) []C
 	})
 }
 
+func (this ConversionsT[Type]) ConversionLength() int {
+
+	return len(this)
+}
+
 func (this ConversionsT[Type]) IsTarget(value any) (ok bool) {
 
 	_, ok = value.(Type)
