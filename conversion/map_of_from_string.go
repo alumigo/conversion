@@ -66,7 +66,7 @@ func (this *MapOfFromString[Key, Value]) ConvertT(value any) (result map[Key]Val
 				continue
 			}
 			if err != nil {
-				errs = append(errs, errors.NewWithKey([]any{key}, err))
+				errs = append(errs, errors.NewWithKey(key, err))
 				continue
 			}
 		}
@@ -77,7 +77,7 @@ func (this *MapOfFromString[Key, Value]) ConvertT(value any) (result map[Key]Val
 				continue
 			}
 			if err != nil {
-				errs = append(errs, errors.NewWithKey([]any{key}, err))
+				errs = append(errs, errors.NewWithKey(key, err))
 				continue
 			}
 		}

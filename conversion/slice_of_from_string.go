@@ -42,7 +42,7 @@ func (this *SliceOfFromString[Value]) ConvertT(value any) (result []Value, ok bo
 		var v Value
 		v, ok, err = this.value.ConvertT(val)
 		if err != nil {
-			errs = append(errs, errors.NewWithKey([]any{i}, err))
+			errs = append(errs, errors.NewWithKey(i, err))
 			continue
 		}
 		if !ok {
