@@ -15,15 +15,15 @@ replace (
 
 require (
 	github.com/aeralia/errors v1.0.0
+	github.com/aeralia/function v1.0.0
 	github.com/aeralia/number v1.0.0
 	github.com/bytedance/sonic v1.14.0
 	github.com/gookit/goutil v0.7.1
 	github.com/samber/lo v1.51.0
-	github.com/stretchr/testify v1.10.0
+	github.com/stretchr/testify v1.11.1
 )
 
 require (
-	github.com/aeralia/function v1.0.0 // indirect
 	github.com/aeralia/i18n v1.0.0 // indirect
 	github.com/bytedance/sonic/loader v0.3.0 // indirect
 	github.com/cloudwego/base64x v0.1.5 // indirect
