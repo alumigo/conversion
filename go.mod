@@ -24,7 +24,6 @@ require (
 )
 
 require (
-	github.com/aeralia/i18n v1.0.0 // indirect
 	github.com/bytedance/sonic/loader v0.3.0 // indirect
 	github.com/cloudwego/base64x v0.1.5 // indirect
 	github.com/davecgh/go-spew v1.1.1 // indirect

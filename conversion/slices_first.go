@@ -131,7 +131,7 @@ func (n *SlicesFirst[Value]) ConvertSub(value any) (result Value, ok bool, err e
 			return
 		}
 	}
-
+	//slices.Equal()
 	//var self *SlicesFirst[Value]
 	//var conv ConversionT[Value]
 	//for _ := range subs {
