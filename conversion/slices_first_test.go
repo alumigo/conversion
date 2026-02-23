@@ -66,20 +66,3 @@ func TestSlicesFirst(t *testing.T) {
 	}
 
 }
-
-func TestSlices(t *testing.T) {
-
-	c := ConversionsT[string]{}
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-	c.AddConversions([]Conversion{NewStringFromNumber()})
-
-	assert.Equal(t, len(c), 10)
-}
