@@ -1,6 +1,18 @@
 package conversion
 
 type StringApproximate[Value ~string] struct {
+	ComposeConversion[Value]
+}
+
+func NewStringApproximate[Value ~string]() *StringApproximate[Value] {
+
+	result := &StringApproximate[Value]{}
+
+	result.ComposeConversion = ComposeConversion[Value]{
+		ComposeConversionPart: result,
+	}
+
+	return result
 }
 
 func (n *StringApproximate[Value]) Parsable(value any) (ok bool) {

@@ -11,6 +11,7 @@ type MapFromString struct {
 }
 
 func NewMapFromString(separator string, keyValue string) *MapFromString {
+
 	result := &MapFromString{
 		separator: separator,
 		keyValue:  keyValue,

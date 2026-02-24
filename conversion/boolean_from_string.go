@@ -19,6 +19,7 @@ func NewBooleanFromStringParameter(true []string, false []string) *BooleanFromSt
 	result := &BooleanFromString{
 		list: make(map[string]bool, len(true)+len(false)),
 	}
+	//result.CanConvert()
 	result.SetTrue(true)
 	result.SetFalse(false)
 	result.ComposeConversion = ComposeConversion[bool]{
@@ -33,6 +34,13 @@ func (n *BooleanFromString) SetTrue(values []string) {
 
 func (n *BooleanFromString) SetFalse(values []string) {
 	n.Set(values, false)
+}
+
+func (n *BooleanFromString) CanConvert(value any) bool {
+
+	_, ok := value.(string)
+
+	return ok
 }
 
 func (n *BooleanFromString) Set(values []string, bool bool) {

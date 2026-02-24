@@ -131,26 +131,6 @@ func (n *SlicesFirst[Value]) ConvertSub(value any) (result Value, ok bool, err e
 			return
 		}
 	}
-	//slices.Equal()
-	//var self *SlicesFirst[Value]
-	//var conv ConversionT[Value]
-	//for _ := range subs {
-	//
-	//	self, ok = sub.(*SlicesFirst[Value])
-	//	if ok && self == n {
-	//		continue
-	//	}
-	//
-	//	conv, ok = sub.(ConversionT[Value])
-	//	if ok && self == n {
-	//		continue
-	//	}
-	//
-	//	result, ok, err = conv.ConvertT(value)
-	//	if ok || err != nil {
-	//		return
-	//	}
-	//}
 
 	return
 }
@@ -187,34 +167,6 @@ func (n *SlicesFirst[Value]) convertMode(value any) (slicesFirstMode, bool) {
 	return slicesFirstModeInvalid, false
 }
 
-//func (n *SlicesFirst[Value]) Converter1(value any, build bool) (ok bool, convertible HelperCurryConditionReturn[Value]) {
-//
-//	switch asserted := value.(type) {
-//
-//	case Value:
-//		return true, HelperCurryCondition(build, asserted, n.ConvertValue)
-//
-//	case []Value:
-//		return true, HelperCurryCondition(build, asserted, n.ConvertSliceValue)
-//
-//	case []any:
-//		return true, HelperCurryCondition(build, asserted, n.ConvertSliceAny)
-//
-//	case any:
-//		refValue := reflect.ValueOf(asserted)
-//		switch refValue.Kind() {
-//		case reflect.Array, reflect.Slice:
-//			return true, HelperCurryCondition(build, refValue, n.ConvertReflectValue)
-//		}
-//
-//		if n.Conversion().IsConvertible(value) {
-//			return true, HelperCurryCondition(build, value, n.ConvertItemAny)
-//		}
-//	}
-//
-//	return false, nil
-//}
-
 func (n *SlicesFirst[Value]) ConvertT(value any) (Value, bool, error) {
 
 	var empty Value
@@ -248,20 +200,6 @@ func (n *SlicesFirst[Value]) ConvertT(value any) (Value, bool, error) {
 		return empty, false, nil
 	}
 }
-
-//func (n *SlicesFirst[Value]) ConvertT2(value any) (result Value, ok bool, err error) {
-//
-//	convertible, fn := n.Converter1(value, true)
-//
-//	if convertible {
-//
-//		return fn()
-//	}
-//
-//	err = errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value), nil)
-//	return
-//
-//}
 
 func (n *SlicesFirst[Value]) ConvertValue(value Value) (Value, bool, error) {
 
