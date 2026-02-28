@@ -44,10 +44,10 @@ func (n *Number[Value]) CanConvert(value any) bool {
 	}
 }
 
-func (n *Number[Value]) Convert(value any) (any, bool, error) {
-
-	return n.ConvertT(value)
-}
+//func (n *Number[Value]) Convert(value any) (any, bool, error) {
+//
+//	return n.ConvertT(value)
+//}
 
 func (n *Number[Value]) ConvertT(value any) (_ Value, _ bool, _ error) {
 
