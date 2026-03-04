@@ -1,11 +1,14 @@
 package conversion
 
+import "reflect"
+
 type ConverterFn[Data any] func() (Data, bool, error)
 
 type Conversion interface {
 	CanConvert(any) bool
-	IsTarget(any) bool
+	ToTarget(any) (any, bool)
 	Target() any
+	TargetType() reflect.Type
 	// ConvertAny attempts to convert the given value to another type
 	// The specific target type depends on the implementation.
 	//

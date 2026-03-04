@@ -3,29 +3,25 @@ package conversion
 import (
 	"slices"
 
-	"github.com/gookit/goutil/arrutil"
 	"github.com/samber/lo"
 )
 
 type ConversionsT[Type any] []ConversionT[Type]
 
-func (this *ConversionsT[Type]) FilterConversions(convertibles []Conversion) []ConversionT[Type] {
-
-	return arrutil.Map(convertibles, func(input Conversion) (target ConversionT[Type], ok bool) {
-
-		target, ok = input.(ConversionT[Type])
-		if !ok {
-
-			// handle interface against concrete type
-			_, ok = input.Target().(Type)
-			if ok {
-				target, ok = NewWrapAssertTarget[Type](input)
-			}
-		}
-
-		return
-	})
-}
+//func (this *ConversionsT[Type]) FilterConversions(convertibles []Conversion) []ConversionT[Type] {
+//
+//	return arrutil.Map(convertibles, func(input Conversion) (target ConversionT[Type], ok bool) {
+//
+//		target, ok = input.(ConversionT[Type])
+//		if !ok {
+//
+//			return NewWrapAssertTarget[Type](input)
+//
+//		}
+//
+//		return
+//	})
+//}
 
 func (this ConversionsT[Type]) ConversionLength() int {
 
@@ -40,12 +36,13 @@ func (this ConversionsT[Type]) IsTarget(value any) (ok bool) {
 
 func (this *ConversionsT[Type]) AddConversions(convertibles []Conversion) {
 
-	*this = slices.Clip(append(*this, this.FilterConversions(convertibles)...))
+	filtered := FiltersT[Type](convertibles, nil)
+	*this = slices.Clip(append(*this, filtered...))
 }
 
 func (this *ConversionsT[Type]) SetConversions(convertibles []Conversion) {
 
-	*this = this.FilterConversions(convertibles)
+	*this = FiltersT[Type](convertibles, nil)
 
 }
 

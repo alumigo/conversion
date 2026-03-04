@@ -22,7 +22,7 @@ func (this Conversions) IsTarget(value any) bool {
 
 	for _, convertible := range this {
 
-		if convertible.IsTarget(value) {
+		if IsTarget(convertible, value) {
 			return true
 		}
 	}

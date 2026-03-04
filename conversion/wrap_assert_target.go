@@ -1,6 +1,8 @@
 package conversion
 
-import "github.com/aeralia/errors/errors"
+import (
+	"github.com/aeralia/errors/errors"
+)
 
 type WrapAssertTarget[T any] struct {
 	Conversion
@@ -12,9 +14,14 @@ func NewWrapAssertTarget[T any](
 
 	_, ok := conversion.Target().(T)
 	if !ok {
-		return nil, false
-	}
 
+		var val T
+		ok = IsTarget(conversion, val)
+		if !ok {
+			return nil, false
+		}
+	}
+	//reflect.TypeOf()
 	result := &WrapAssertTarget[T]{
 		Conversion: conversion,
 	}
@@ -25,7 +32,7 @@ func NewWrapAssertTarget[T any](
 func (this *WrapAssertTarget[T]) IsTarget(value any) (ok bool) {
 
 	_, ok = value.(T)
-	return ok || this.Conversion.IsTarget(value)
+	return ok || IsTarget(this.Conversion, value)
 }
 
 func (this *WrapAssertTarget[T]) ConvertT(value any) (result T, ok bool, err error) {
@@ -36,10 +43,23 @@ func (this *WrapAssertTarget[T]) ConvertT(value any) (result T, ok bool, err err
 		return result, false, err
 	}
 
+	//vr := reflect.ValueOf(converted)
+	//_ = vr
+
 	result, ok = converted.(T)
-	if !ok {
-		return result, false, errors.NewTypeFromValue(result, converted, nil)
+	if ok {
+		return result, ok, nil
 	}
 
-	return result, ok, nil
+	var target any
+	target, ok = this.Conversion.ToTarget(converted)
+	if ok {
+		result, ok = target.(T)
+		if ok {
+			return result, true, nil
+		}
+	}
+
+	return result, false, errors.NewTypeFromValue(result, converted, nil)
+
 }

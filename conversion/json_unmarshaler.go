@@ -34,18 +34,19 @@ func (n *JsonUnmarshaler[Value]) CanConvert(value any) bool {
 	return true
 }
 
-func (n *JsonUnmarshaler[Value]) ConvertT(value any) (_ Value, _ bool, _ error) {
+func (n *JsonUnmarshaler[Value]) ConvertT(value any) (result Value, _ bool, err error) {
 
-	data, err := sonic.ConfigFastest.Marshal(value)
+	var data []byte
+	data, err = sonic.ConfigFastest.Marshal(value)
 	if err != nil {
 		return
 	}
 
-	result := n.factory()
+	result = n.factory()
 	err = result.UnmarshalJSON(data)
 	if err != nil {
-		return
+		return result, false, err
 	}
-	return result, true, err
+	return result, true, nil
 
 }
