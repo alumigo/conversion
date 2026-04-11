@@ -21,7 +21,7 @@ func TestSlice(t *testing.T) {
 		error      any
 	}{
 		{
-			name:       "ints",
+			name:       "identity: []int to []int",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIteratorType[[]string]),
 			value:      []int{1, 2, 3, 4, 5},
 			expect:     []int{1, 2, 3, 4, 5},
@@ -29,7 +29,7 @@ func TestSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "int",
+			name:       "single int to []int",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIteratorType[[]string]),
 			value:      1,
 			expect:     []int{1},
@@ -37,7 +37,7 @@ func TestSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "str of ints, no iterators",
+			name:       "[]string to []int, no iterators (should fail)",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), nil),
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     []int(nil),
@@ -45,7 +45,7 @@ func TestSlice(t *testing.T) {
 			canConvert: false,
 		},
 		{
-			name:       "str of ints",
+			name:       "[]string to []int using type iterator",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIteratorType[[]string]),
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     []int{1, 2, 3, 4, 5},
@@ -53,7 +53,7 @@ func TestSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "str of ints, reflect []str",
+			name:       "[]string to []int using reflect iterator",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIteratorReflect),
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     []int{1, 2, 3, 4, 5},
@@ -61,7 +61,7 @@ func TestSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "str of ints, reflect [5]str",
+			name:       "[5]string to []int using reflect iterator",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIteratorReflect),
 			value:      [5]string{"1", "2", "3", "4", "5"},
 			expect:     []int{1, 2, 3, 4, 5},
@@ -69,7 +69,7 @@ func TestSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name: "str of ints, multi iterator, []str",
+			name: "[]string to []int using multi iterator",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIterators(
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
@@ -80,7 +80,7 @@ func TestSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name: "str of ints, multi iterator, [5]int",
+			name: "[5]int to []int using multi iterator",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIterators(
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
@@ -91,7 +91,7 @@ func TestSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name: "any of ints, multi iterator, [5]int",
+			name: "[]any of ints to []int using multi iterator",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIterators(
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
@@ -102,7 +102,7 @@ func TestSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name: "any of ints, 1 error, multi iterator, [5]int",
+			name: "[]any with 1 error to []int using multi iterator",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIterators(
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
@@ -120,7 +120,7 @@ func TestSlice(t *testing.T) {
 			},
 		},
 		{
-			name: "any of ints, 1 error, multi iterator, [5]int",
+			name: "[]any with 1 non-convertible to []int using multi iterator (should fail)",
 			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIterators(
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
@@ -163,7 +163,7 @@ func TestSliceTyped(t *testing.T) {
 		error      any
 	}{
 		{
-			name:       "[]int",
+			name:       "identity: []int to Ints",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), SliceIteratorType[[]string]),
 			value:      []int{1, 2, 3, 4, 5},
 			expect:     Ints([]int{1, 2, 3, 4, 5}),
@@ -171,7 +171,7 @@ func TestSliceTyped(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "Ints",
+			name:       "identity: Ints to Ints",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), SliceIteratorType[[]string]),
 			value:      Ints{1, 2, 3, 4, 5},
 			expect:     Ints{1, 2, 3, 4, 5},
@@ -179,7 +179,7 @@ func TestSliceTyped(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "str of ints, no iterators",
+			name:       "[]string to Ints, no iterators (should fail)",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), nil),
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     Ints(nil),
@@ -187,7 +187,7 @@ func TestSliceTyped(t *testing.T) {
 			canConvert: false,
 		},
 		{
-			name:       "[]str of ints",
+			name:       "[]string to Ints using type iterator",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), SliceIteratorType[[]string]),
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     Ints{1, 2, 3, 4, 5},
@@ -195,7 +195,7 @@ func TestSliceTyped(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "Strs of ints",
+			name:       "Strs to Ints using type iterator",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), SliceIteratorType[Strs]),
 			value:      Strs{"1", "2", "3", "4", "5"},
 			expect:     Ints{1, 2, 3, 4, 5},
@@ -203,7 +203,7 @@ func TestSliceTyped(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "str of ints, reflect []str",
+			name:       "[]string to Ints using reflect iterator",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), SliceIteratorReflect),
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     Ints{1, 2, 3, 4, 5},
@@ -211,7 +211,7 @@ func TestSliceTyped(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "str of ints, reflect [5]str",
+			name:       "[5]string to Ints using reflect iterator",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), SliceIteratorReflect),
 			value:      [5]string{"1", "2", "3", "4", "5"},
 			expect:     Ints{1, 2, 3, 4, 5},
@@ -219,7 +219,7 @@ func TestSliceTyped(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name: "str of ints, multi iterator, []str",
+			name: "[]string to Ints using multi iterator",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), SliceIterators(
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
@@ -230,7 +230,7 @@ func TestSliceTyped(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name: "str of ints, multi iterator, [5]int",
+			name: "[5]int to Ints using multi iterator",
 			conversion: NewSlices[Ints](NewNumberFromString[int](), SliceIterators(
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
