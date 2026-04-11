@@ -2,23 +2,24 @@ package conversion
 
 import (
 	"iter"
-	"reflect"
+
+	"github.com/aeralia/errors/errors"
 )
 
 type Slices[S ~[]Type, Type any] struct {
 	ConversionT ConversionT[Type]
 	ComposeConversion[S]
-	Iterators func(value any) (bool, iter.Seq2[int, any])
+	Iterators func(value any) (bool, int, iter.Seq2[int, any])
 }
 
 func NewSlices[S ~[]Type, Type any](
 	parses ConversionT[Type],
-	iterators func(value any) (bool, iter.Seq2[int, any]),
+	iterators func(value any) (bool, int, iter.Seq2[int, any]),
 ) *Slices[S, Type] {
 
 	if iterators == nil {
-		iterators = func(value any) (bool, iter.Seq2[int, any]) {
-			return false, nil
+		iterators = func(value any) (bool, int, iter.Seq2[int, any]) {
+			return false, 0, nil
 		}
 	}
 
@@ -31,7 +32,7 @@ func NewSlices[S ~[]Type, Type any](
 	return result
 }
 
-func (n *Slices[S, Type]) CanConvert(value any) (ok bool) {
+func (n *Slices[S, Type]) CanConvert(value any) bool {
 
 	switch value.(type) {
 	case S:
@@ -41,75 +42,60 @@ func (n *Slices[S, Type]) CanConvert(value any) (ok bool) {
 
 	case []Type:
 		return true
-
-	case []any:
-
-		for _, v := range value.([]any) {
-
-			if !n.ConversionT.CanConvert(v) {
-				return false
-			}
-			return true
-		}
-
-		ok1, iterators := n.Iterators(value)
-
-		if ok1 {
-
-			for _, val := range iterators {
-				if !n.ConversionT.CanConvert(val) {
-					return false
-				}
-				return true
-			}
-
-			return true
-		}
-
-	default:
-		reflect.ValueOf(value).Kind()
 	}
-	return false
+
+	ok, _, iterators := n.Iterators(value)
+
+	if !ok {
+		return false
+	}
+
+	for _, val := range iterators {
+
+		if !n.ConversionT.CanConvert(val) {
+			return false
+		}
+	}
+
+	return true
+
 }
 
-func (n *Slices[S, Type]) ConvertT(value any) (result S, ok bool, err error) {
+func (n *Slices[S, Type]) ConvertT(value any) (S, bool, error) {
 
 	switch asserted := value.(type) {
 	case S:
 		return asserted, true, nil
 	case []Type:
-		return asserted, true, nil
+		return S(asserted), true, nil
 	case Type:
 		return S{asserted}, true, nil
-	case []any:
-		for _, val := range asserted {
-			var item Type
-			item, ok, err = n.ConversionT.ConvertT(val)
-			if !ok {
-				return nil, false, err
-			}
-			result = append(result, item)
-		}
-		return result, true, err
-
-	default:
-
-		ok1, iterators := n.Iterators(value)
-
-		if ok1 {
-
-			for _, val := range iterators {
-				var item Type
-				item, ok, err = n.ConversionT.ConvertT(val)
-				if !ok {
-					return nil, false, err
-				}
-				result = append(result, item)
-			}
-			return result, true, err
-		}
 	}
 
-	return
+	ok1, length, iterators := n.Iterators(value)
+
+	if !ok1 {
+		return nil, false, nil
+	}
+
+	result := make(S, 0, length)
+
+	for i, val := range iterators {
+
+		item, ok, err := n.ConversionT.ConvertT(val)
+		if !ok {
+
+			if err != nil {
+				err = errors.Map{
+					i: err,
+				}
+			}
+
+			return nil, false, err
+		}
+
+		result = append(result, item)
+	}
+	return result, true, nil
 
 }

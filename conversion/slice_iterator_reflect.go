@@ -5,7 +5,7 @@ import (
 	"reflect"
 )
 
-func SliceIteratorReflect(value any) (bool, iter.Seq2[int, any]) {
+func SliceIteratorReflect(value any) (bool, int, iter.Seq2[int, any]) {
 
 	rv := reflect.ValueOf(value)
 
@@ -14,7 +14,7 @@ func SliceIteratorReflect(value any) (bool, iter.Seq2[int, any]) {
 
 		l := rv.Len()
 
-		return true, func(yield func(int, any) bool) {
+		return true, l, func(yield func(int, any) bool) {
 
 			for i := 0; i < l; i++ {
 				if !yield(i, rv.Index(i).Interface()) {
@@ -24,7 +24,7 @@ func SliceIteratorReflect(value any) (bool, iter.Seq2[int, any]) {
 		}
 
 	default:
-		return false, nil
+		return false, 0, nil
 	}
 
 }

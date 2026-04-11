@@ -1,8 +1,11 @@
 package conversion
 
 import (
+	errors2 "errors"
+	"strconv"
 	"testing"
 
+	"github.com/aeralia/errors/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -14,6 +17,7 @@ func TestSlice(t *testing.T) {
 		value      any
 		expect     any
 		expectOk   bool
+		canConvert bool
 		error      any
 	}{
 		{
@@ -22,6 +26,15 @@ func TestSlice(t *testing.T) {
 			value:      []int{1, 2, 3, 4, 5},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
+		},
+		{
+			name:       "int",
+			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIteratorType[[]string]),
+			value:      1,
+			expect:     []int{1},
+			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name:       "str of ints, no iterators",
@@ -29,6 +42,7 @@ func TestSlice(t *testing.T) {
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     []int(nil),
 			expectOk:   false,
+			canConvert: false,
 		},
 		{
 			name:       "str of ints",
@@ -36,6 +50,7 @@ func TestSlice(t *testing.T) {
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name:       "str of ints, reflect []str",
@@ -43,6 +58,7 @@ func TestSlice(t *testing.T) {
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name:       "str of ints, reflect [5]str",
@@ -50,6 +66,7 @@ func TestSlice(t *testing.T) {
 			value:      [5]string{"1", "2", "3", "4", "5"},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name: "str of ints, multi iterator, []str",
@@ -57,9 +74,10 @@ func TestSlice(t *testing.T) {
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
 			)),
-			value:    []string{"1", "2", "3", "4", "5"},
-			expect:   []int{1, 2, 3, 4, 5},
-			expectOk: true,
+			value:      []string{"1", "2", "3", "4", "5"},
+			expect:     []int{1, 2, 3, 4, 5},
+			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name: "str of ints, multi iterator, [5]int",
@@ -67,9 +85,51 @@ func TestSlice(t *testing.T) {
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
 			)),
-			value:    [5]int{1, 2, 3, 4, 5},
-			expect:   []int{1, 2, 3, 4, 5},
-			expectOk: true,
+			value:      [5]int{1, 2, 3, 4, 5},
+			expect:     []int{1, 2, 3, 4, 5},
+			expectOk:   true,
+			canConvert: true,
+		},
+		{
+			name: "any of ints, multi iterator, [5]int",
+			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIterators(
+				SliceIteratorType[[]string],
+				SliceIteratorReflect,
+			)),
+			value:      []any{1, 2, 3, 4, 5},
+			expect:     []int{1, 2, 3, 4, 5},
+			expectOk:   true,
+			canConvert: true,
+		},
+		{
+			name: "any of ints, 1 error, multi iterator, [5]int",
+			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIterators(
+				SliceIteratorType[[]string],
+				SliceIteratorReflect,
+			)),
+			value:      []any{1, 2, "a", 4, 5},
+			expect:     []int(nil),
+			expectOk:   false,
+			canConvert: true,
+			error: errors.Map{
+				2: &strconv.NumError{
+					Func: "Atoi",
+					Num:  "a",
+					Err:  errors2.New("invalid syntax"),
+				},
+			},
+		},
+		{
+			name: "any of ints, 1 error, multi iterator, [5]int",
+			conversion: NewSlices[[]int](NewNumberFromString[int](), SliceIterators(
+				SliceIteratorType[[]string],
+				SliceIteratorReflect,
+			)),
+			value:      []any{1, 2, []string{}, 4, 5},
+			expect:     []int(nil),
+			expectOk:   false,
+			canConvert: false,
+			error:      nil,
 		},
 	}
 
@@ -77,6 +137,7 @@ func TestSlice(t *testing.T) {
 
 		t.Run(testCase.name, func(t *testing.T) {
 
+			assert.Equal(t, testCase.canConvert, testCase.conversion.CanConvert(testCase.value))
 			converted, ok, err := testCase.conversion.ConvertT(testCase.value)
 			assert.Equal(t, testCase.expectOk, ok)
 			assert.Equal(t, testCase.expect, converted)
@@ -98,6 +159,7 @@ func TestSliceTyped(t *testing.T) {
 		value      any
 		expect     any
 		expectOk   bool
+		canConvert bool
 		error      any
 	}{
 		{
@@ -106,6 +168,7 @@ func TestSliceTyped(t *testing.T) {
 			value:      []int{1, 2, 3, 4, 5},
 			expect:     Ints([]int{1, 2, 3, 4, 5}),
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name:       "Ints",
@@ -113,6 +176,7 @@ func TestSliceTyped(t *testing.T) {
 			value:      Ints{1, 2, 3, 4, 5},
 			expect:     Ints{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name:       "str of ints, no iterators",
@@ -120,6 +184,7 @@ func TestSliceTyped(t *testing.T) {
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     Ints(nil),
 			expectOk:   false,
+			canConvert: false,
 		},
 		{
 			name:       "[]str of ints",
@@ -127,6 +192,7 @@ func TestSliceTyped(t *testing.T) {
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     Ints{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name:       "Strs of ints",
@@ -134,6 +200,7 @@ func TestSliceTyped(t *testing.T) {
 			value:      Strs{"1", "2", "3", "4", "5"},
 			expect:     Ints{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name:       "str of ints, reflect []str",
@@ -141,6 +208,7 @@ func TestSliceTyped(t *testing.T) {
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     Ints{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name:       "str of ints, reflect [5]str",
@@ -148,6 +216,7 @@ func TestSliceTyped(t *testing.T) {
 			value:      [5]string{"1", "2", "3", "4", "5"},
 			expect:     Ints{1, 2, 3, 4, 5},
 			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name: "str of ints, multi iterator, []str",
@@ -155,9 +224,10 @@ func TestSliceTyped(t *testing.T) {
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
 			)),
-			value:    []string{"1", "2", "3", "4", "5"},
-			expect:   Ints{1, 2, 3, 4, 5},
-			expectOk: true,
+			value:      []string{"1", "2", "3", "4", "5"},
+			expect:     Ints{1, 2, 3, 4, 5},
+			expectOk:   true,
+			canConvert: true,
 		},
 		{
 			name: "str of ints, multi iterator, [5]int",
@@ -165,9 +235,10 @@ func TestSliceTyped(t *testing.T) {
 				SliceIteratorType[[]string],
 				SliceIteratorReflect,
 			)),
-			value:    [5]int{1, 2, 3, 4, 5},
-			expect:   Ints{1, 2, 3, 4, 5},
-			expectOk: true,
+			value:      [5]int{1, 2, 3, 4, 5},
+			expect:     Ints{1, 2, 3, 4, 5},
+			expectOk:   true,
+			canConvert: true,
 		},
 	}
 
@@ -175,6 +246,7 @@ func TestSliceTyped(t *testing.T) {
 
 		t.Run(testCase.name, func(t *testing.T) {
 
+			assert.Equal(t, testCase.canConvert, testCase.conversion.CanConvert(testCase.value))
 			converted, ok, err := testCase.conversion.ConvertT(testCase.value)
 			assert.Equal(t, testCase.expectOk, ok)
 			assert.Equal(t, testCase.expect, converted)

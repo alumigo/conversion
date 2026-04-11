@@ -56,17 +56,6 @@ func (n *BooleanFromString) Set(values []string, bool bool) {
 	}
 }
 
-//func (n *BooleanFromString) CanConvert(value any) (ok bool) {
-//
-//	_, ok = value.(string)
-//	return ok
-//}
-
-//func (n *BooleanFromString) Convert(value any) (any, bool, error) {
-//
-//	return n.ConvertT(value)
-//}
-
 func (n *BooleanFromString) ConvertT(value any) (result bool, ok bool, err error) {
 
 	var str string

@@ -4,11 +4,11 @@ import (
 	"iter"
 )
 
-func SliceIteratorType[S ~[]Type, Type any](value any) (bool, iter.Seq2[int, any]) {
+func SliceIteratorType[S ~[]Type, Type any](value any) (bool, int, iter.Seq2[int, any]) {
 
 	switch slice := value.(type) {
 	case []Type:
-		return true, func(yield func(int, any) bool) {
+		return true, len(slice), func(yield func(int, any) bool) {
 
 			for i, data := range slice {
 				if !yield(i, data) {
@@ -17,7 +17,7 @@ func SliceIteratorType[S ~[]Type, Type any](value any) (bool, iter.Seq2[int, any
 			}
 		}
 	case S:
-		return true, func(yield func(int, any) bool) {
+		return true, len(slice), func(yield func(int, any) bool) {
 
 			for i, data := range slice {
 				if !yield(i, data) {
@@ -28,5 +28,5 @@ func SliceIteratorType[S ~[]Type, Type any](value any) (bool, iter.Seq2[int, any
 
 	}
 
-	return false, nil
+	return false, 0, nil
 }
