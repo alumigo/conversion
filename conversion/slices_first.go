@@ -50,34 +50,6 @@ func (n *SlicesFirst[Value]) GetConversion() *[]Conversion {
 	return n.conversions
 }
 
-//func (n *SlicesFirst[Value]) Conversion() ConversionsT[Value] {
-//
-//	if n.conversions != nil {
-//		return n.conversions
-//	}
-//
-//	if n.convertibles == nil {
-//		return ConversionsT[Value]{}
-//	}
-//
-//	n.conversions = arrutil.Map(*n.convertibles, func(input Conversion) (ConversionT[Value], bool) {
-//
-//		parser, valid := input.(ConversionT[Value])
-//
-//		if valid {
-//
-//			self, ok := wrapper.Unwraps[*SlicesFirst[Value]](input)
-//			if ok && self == n {
-//				return n, false
-//			}
-//		}
-//
-//		return parser, valid
-//	})
-//
-//	return n.conversions
-//}
-
 func (n *SlicesFirst[Value]) CanConvert(value any) (ok bool) {
 
 	_, ok = n.convertMode(value)

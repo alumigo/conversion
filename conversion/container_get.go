@@ -26,11 +26,6 @@ func (this *ContainerGet[T]) CanConvert(value any) (ok bool) {
 	return ok || this.Value.CanConvert(value)
 }
 
-//func (this *ContainerGet) Convert(value any) (any, bool, error) {
-//
-//	return this.ConvertT(value)
-//}
-
 func (this *ContainerGet[T]) ConvertT(value any) (T, bool, error) {
 
 	cont, ok := value.(container.Get)

@@ -8,21 +8,6 @@ import (
 
 type ConversionsT[Type any] []ConversionT[Type]
 
-//func (this *ConversionsT[Type]) FilterConversions(convertibles []Conversion) []ConversionT[Type] {
-//
-//	return arrutil.Map(convertibles, func(input Conversion) (target ConversionT[Type], ok bool) {
-//
-//		target, ok = input.(ConversionT[Type])
-//		if !ok {
-//
-//			return NewWrapAssertTarget[Type](input)
-//
-//		}
-//
-//		return
-//	})
-//}
-
 func (this ConversionsT[Type]) ConversionLength() int {
 
 	return len(this)
@@ -90,14 +75,3 @@ func (this ConversionsT[Type]) ConvertT(value any) (result Type, ok bool, err er
 
 	return
 }
-
-//func (receiver conversions[data]) Call(value any) (result data, ok bool) {
-//
-//	for _, parse := range receiver {
-//		result, ok = parse(value)
-//		if ok {
-//			return result, ok
-//		}
-//	}
-//	return result, false
-//}

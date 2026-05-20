@@ -19,7 +19,6 @@ func NewBooleanFromStringParameter(true []string, false []string) *BooleanFromSt
 	result := &BooleanFromString{
 		list: make(map[string]bool, len(true)+len(false)),
 	}
-	//result.CanConvert()
 	result.SetTrue(true)
 	result.SetFalse(false)
 	result.ComposeConversion = ComposeConversion[bool]{

@@ -23,18 +23,6 @@ func generateAllFromInt[Int number.Integer](v Int) []any {
 		uint64(v),
 		float32(v),
 		float64(v),
-		//lo.ToPtr(int(v)),
-		//lo.ToPtr(int8(v)),
-		//lo.ToPtr(int16(v)),
-		//lo.ToPtr(int32(v)),
-		//lo.ToPtr(int64(v)),
-		//lo.ToPtr(uint(v)),
-		//lo.ToPtr(uint8(v)),
-		//lo.ToPtr(uint16(v)),
-		//lo.ToPtr(uint32(v)),
-		//lo.ToPtr(uint64(v)),
-		//lo.ToPtr(float32(v)),
-		//lo.ToPtr(float64(v)),
 	}
 }
 

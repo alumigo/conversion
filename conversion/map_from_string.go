@@ -29,11 +29,6 @@ func (this *MapFromString) CanConvert(value any) (ok bool) {
 	return ok
 }
 
-//func (this *MapFromString) Convert(value any) (any, bool, error) {
-//
-//	return this.ConvertT(value)
-//}
-
 func (this *MapFromString) ConvertT(value any) (map[string]string, bool, error) {
 
 	if !this.CanConvert(value) {

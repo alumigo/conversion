@@ -9,7 +9,7 @@ type Conversion interface {
 	ToTarget(any) (any, bool)
 	Target() any
 	TargetType() reflect.Type
-	// ConvertAny attempts to convert the given value to another type
+	// Convert attempts to convert the given value to another type
 	// The specific target type depends on the implementation.
 	//
 	// Parameters:
@@ -29,7 +29,7 @@ type Conversion interface {
 type ConversionT[Data any] interface {
 	Conversion
 
-	// Convert
+	// ConvertT
 	// Typed  version of Conversion.ConvertAny
 	ConvertT(value any) (Data, bool, error)
 }
