@@ -21,7 +21,6 @@ func NewWrapAssertTarget[T any](
 			return nil, false
 		}
 	}
-	//reflect.TypeOf()
 	result := &WrapAssertTarget[T]{
 		Conversion: conversion,
 	}
@@ -42,9 +41,6 @@ func (this *WrapAssertTarget[T]) ConvertT(value any) (result T, ok bool, err err
 	if !ok || err != nil {
 		return result, false, err
 	}
-
-	//vr := reflect.ValueOf(converted)
-	//_ = vr
 
 	result, ok = converted.(T)
 	if ok {

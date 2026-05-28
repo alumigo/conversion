@@ -19,13 +19,6 @@ func NewNumberFromString[Value number.Number]() *NumberFromString[Value] {
 	return result
 }
 
-//
-//func (n *NumberFromString[Value]) Parsable(value any) (ok bool) {
-//
-//	_, ok = value.(Value)
-//	return ok
-//}
-
 func (n *NumberFromString[Value]) CanConvert(value any) (ok bool) {
 
 	switch value.(type) {

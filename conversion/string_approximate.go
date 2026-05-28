@@ -29,9 +29,3 @@ func (n *StringApproximate[Value]) Convert(value any) (result Value, ok bool, er
 	}
 	return result, ok, nil
 }
-
-//func StringApproximate[Get ~string](value any) (result Get, ok bool) {
-//	var str string
-//	str, ok = value.(string)
-//	return Get(str), ok
-//}
