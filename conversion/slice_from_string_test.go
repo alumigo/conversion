@@ -1,0 +1,52 @@
+package conversion
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+)
+
+func TestSliceFromString(t *testing.T) {
+
+	testCases := []struct {
+		name            string
+		value           any
+		separator       string
+		expectCanCovert bool
+		expectValue     any
+		expectOk        bool
+		expectError     error
+	}{
+		{
+			name:      "valid",
+			value:     "data1:value1,data2:value2,data3:value3",
+			separator: ",",
+			expectValue: []string{
+				"data1:value1",
+				"data2:value2",
+				"data3:value3",
+			},
+			expectOk:        true,
+			expectCanCovert: true,
+			expectError:     nil,
+		},
+	}
+
+	for _, testCase := range testCases {
+
+		t.Run(testCase.name, func(t *testing.T) {
+
+			conversion := NewSliceFromStringDefault(testCase.separator)
+
+			ok := conversion.CanConvert(testCase.value)
+			assert.Equal(t, testCase.expectCanCovert, ok)
+
+			result, ok, err := conversion.Convert(testCase.value)
+			assert.Equal(t, testCase.expectValue, result)
+			assert.Equal(t, testCase.expectOk, ok)
+			assert.Equal(t, testCase.expectError, err)
+
+		})
+	}
+
+}

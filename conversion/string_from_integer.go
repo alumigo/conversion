@@ -7,20 +7,20 @@ import (
 	"github.com/aeralia/errors/errors"
 )
 
-type StringFromNumber struct {
+type StringFromInteger struct {
 	ComposeConversion[string]
 }
 
-func NewStringFromNumber() ConversionT[string] {
+func NewStringFromInteger() ConversionT[string] {
 
-	result := &StringFromNumber{}
+	result := &StringFromInteger{}
 	result.ComposeConversion = ComposeConversion[string]{
 		ComposeConversionPart: result,
 	}
 	return result
 }
 
-func (n *StringFromNumber) CanConvert(value any) bool {
+func (n *StringFromInteger) CanConvert(value any) bool {
 
 	switch value.(type) {
 	case string,
@@ -42,7 +42,7 @@ func (n *StringFromNumber) CanConvert(value any) bool {
 	}
 }
 
-func (n *StringFromNumber) ConvertT(value any) (result string, ok bool, err error) {
+func (n *StringFromInteger) ConvertT(value any) (result string, ok bool, err error) {
 
 	switch asserted := value.(type) {
 	case string:
@@ -67,10 +67,6 @@ func (n *StringFromNumber) ConvertT(value any) (result string, ok bool, err erro
 		return strconv.FormatUint(uint64(asserted), 10), true, nil
 	case uint64:
 		return strconv.FormatUint(asserted, 10), true, nil
-	case float64:
-		return strconv.FormatFloat(asserted, 'f', -1, 64), true, nil
-	case float32:
-		return strconv.FormatFloat(float64(asserted), 'f', -1, 64), true, nil
 	}
 
 	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value), nil)

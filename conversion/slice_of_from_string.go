@@ -4,31 +4,44 @@ import (
 	"github.com/aeralia/errors/errors"
 )
 
-type SliceOfFromString[Value any] struct {
-	SliceFromString
-	value ConversionT[Value]
+type SliceOfFromString[S ~[]Type, Type any] struct {
+	SliceFromString[[]string, string]
+	toValue ConversionT[Type]
 
-	ComposeConversion[[]Value]
+	ComposeConversion[S]
 }
 
-func NewSliceOfFromString[Value any](
+func NewSliceOfFromStringDefault[Type any](
 	separator string,
-	value ConversionT[Value],
-) *SliceOfFromString[Value] {
+	value ConversionT[Type],
+) *SliceOfFromString[[]Type, Type] {
 
-	result := &SliceOfFromString[Value]{
-		SliceFromString: *NewSliceFromString(separator),
-		value:           value,
+	return NewSliceOfFromString[[]Type, Type](separator, value)
+}
+
+func NewSliceOfFromString[S ~[]Type, Type any](
+	separator string,
+	value ConversionT[Type],
+) *SliceOfFromString[S, Type] {
+
+	result := &SliceOfFromString[S, Type]{
+		SliceFromString: *NewSliceFromString[[]string, string](separator),
+		toValue:         value,
 	}
 
-	result.ComposeConversion = ComposeConversion[[]Value]{
+	result.ComposeConversion = ComposeConversion[S]{
 		ComposeConversionPart: result,
 	}
 
 	return result
 }
 
-func (this *SliceOfFromString[Value]) ConvertT(value any) (result []Value, ok bool, err error) {
+func (this *SliceOfFromString[S, Value]) Convert(value any) (any, bool, error) {
+
+	return this.ComposeConversionPart.ConvertT(value)
+}
+
+func (this *SliceOfFromString[S, Value]) ConvertT(value any) (result S, ok bool, err error) {
 
 	var strings []string
 	strings, ok, err = this.SliceFromString.ConvertT(value)
@@ -37,10 +50,11 @@ func (this *SliceOfFromString[Value]) ConvertT(value any) (result []Value, ok bo
 	}
 
 	errs := make(errors.Errors, 0, len(strings))
+	result = make(S, 0, len(strings))
 	for i, val := range strings {
 
 		var v Value
-		v, ok, err = this.value.ConvertT(val)
+		v, ok, err = this.toValue.ConvertT(val)
 		if err != nil {
 			errs = append(errs, errors.NewWithKey(i, err))
 			continue

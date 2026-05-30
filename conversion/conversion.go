@@ -9,16 +9,16 @@ type Conversion interface {
 	ToTarget(any) (any, bool)
 	Target() any
 	TargetType() reflect.Type
-	// Convert attempts to convert the given value to another type
+	// Convert attempts to convert the given toValue to another type
 	// The specific target type depends on the implementation.
 	//
 	// Parameters:
-	//   - value: any value that needs to be converted
+	//   - toValue: any toValue that needs to be converted
 	//
 	// Returns:
-	//   - any: the converted value if successful, zero value otherwise
-	//   - bool: true if value was convertible and conversion succeeded
-	//           false if value type is not supported
+	//   - any: the converted toValue if successful, zero toValue otherwise
+	//   - bool: true if toValue was convertible and conversion succeeded
+	//           false if toValue type is not supported
 	//   - error: if type is supported but conversion failed, nil on success
 	//
 	// Implementation note: concrete types should document their specific

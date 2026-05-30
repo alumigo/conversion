@@ -26,7 +26,7 @@ func NewJsonUnmarshaler[Value json.Unmarshaler](factory func() Value) *JsonUnmar
 
 func (n *JsonUnmarshaler[Value]) CanConvert(value any) bool {
 
-	//switch value.(type) {
+	//switch toValue.(type) {
 	//case []byte, string:
 	//default:
 	//	return false
