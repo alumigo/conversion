@@ -3,8 +3,8 @@ package conversion
 import (
 	"testing"
 
-	errors2 "github.com/aeralia/number/errors"
-	"github.com/aeralia/number/number"
+	"github.com/alumigo/number"
+	errors2 "github.com/alumigo/number"
 	"github.com/stretchr/testify/assert"
 )
 

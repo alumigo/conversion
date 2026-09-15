@@ -1,7 +1,7 @@
 package conversion
 
 import (
-	"github.com/aeralia/number/number"
+	"github.com/alumigo/number"
 )
 
 type Number[Value number.Number] struct {

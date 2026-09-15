@@ -1,8 +1,6 @@
 package conversion
 
-import (
-	"github.com/aeralia/errors/errors"
-)
+import "github.com/alumigo/errors"
 
 type WrapAssertTarget[T any] struct {
 	Conversion

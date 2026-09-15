@@ -3,7 +3,7 @@ package conversion
 import (
 	"iter"
 
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 )
 
 type Slices[S ~[]Type, Type any] struct {

@@ -3,7 +3,7 @@ package conversion
 import (
 	"reflect"
 
-	"github.com/aeralia/errors/errors"
+	errors "github.com/alumigo/errors"
 )
 
 type Passthru[Value any] struct {

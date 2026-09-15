@@ -1,41 +1,43 @@
-module github.com/aeralia/conversion
+module github.com/alumigo/conversion
 
-go 1.24
+go 1.27
 
 replace (
-	github.com/aeralia/content_type v1.0.0 => ../content_type
-	github.com/aeralia/conversion v1.0.0 => ../conversion
-	github.com/aeralia/errors v1.0.0 => ../errors
-	github.com/aeralia/function v1.0.0 => ../function
-	github.com/aeralia/i18n v1.0.0 => ../i18n
-	github.com/aeralia/number v1.0.0 => ../number
-	github.com/aeralia/value v1.0.0 => ../value
-	github.com/aeralia/wrapper v1.0.0 => ../wrapper
+	github.com/alumigo/chi => ../chi
+	github.com/alumigo/container => ../container
+	github.com/alumigo/content_type => ../content_type
+	github.com/alumigo/conversion => ../conversion
+	github.com/alumigo/errors => ../errors
+	github.com/alumigo/factory => ../factory
+	github.com/alumigo/function => ../function
+	github.com/alumigo/http_binder => ../http_binder
+	github.com/alumigo/http_reflection => ../http_reflection
+	github.com/alumigo/http_server => ../http_server
+	github.com/alumigo/i18n => ../i18n
+	github.com/alumigo/number => ../number
+	github.com/alumigo/openapi => ../openapi
+	github.com/alumigo/reflection => ../reflection
+	github.com/alumigo/schema => ../schema
+	github.com/alumigo/types => ../types
+	github.com/alumigo/validator => ../validator
+	github.com/alumigo/value => ../value
+	github.com/alumigo/wrapper => ../wrapper
 )
 
 require (
-	github.com/aeralia/errors v1.0.0
-	github.com/aeralia/function v1.0.0
-	github.com/aeralia/number v1.0.0
-	github.com/aeralia/value v1.0.0
-	github.com/bytedance/sonic v1.14.0
+	github.com/alumigo/container v0.0.0-00010101000000-000000000000
+	github.com/alumigo/number v1.0.0
 	github.com/gookit/goutil v0.7.1
 	github.com/samber/lo v1.51.0
 	github.com/stretchr/testify v1.11.1
 )
 
 require (
-	github.com/bytedance/sonic/loader v0.3.0 // indirect
-	github.com/cloudwego/base64x v0.1.5 // indirect
+	github.com/alumigo/errors v0.0.0-00010101000000-000000000000 // indirect
+	github.com/alumigo/types v0.0.0-00010101000000-000000000000 // indirect
+	github.com/alumigo/value v1.0.0 // indirect
 	github.com/davecgh/go-spew v1.1.1 // indirect
-	github.com/klauspost/cpuid/v2 v2.0.9 // indirect
-	github.com/kr/text v0.2.0 // indirect
 	github.com/pmezard/go-difflib v1.0.0 // indirect
-	github.com/tidwall/gjson v1.18.0 // indirect
-	github.com/tidwall/match v1.1.1 // indirect
-	github.com/tidwall/pretty v1.2.1 // indirect
-	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
-	golang.org/x/arch v0.0.0-20210923205945-b76863e36670 // indirect
 	golang.org/x/text v0.27.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )

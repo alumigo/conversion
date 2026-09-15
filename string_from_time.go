@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 )
 
 type StringFromTime struct {

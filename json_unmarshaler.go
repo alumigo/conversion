@@ -2,19 +2,22 @@ package conversion
 
 import (
 	"encoding/json"
-
-	"github.com/bytedance/sonic"
 )
 
 type JsonUnmarshaler[Value json.Unmarshaler] struct {
 	ComposeConversion[Value]
-	factory func() Value
+	JsonMarshal func(any) ([]byte, error)
+	JsonToValue func() Value
 }
 
-func NewJsonUnmarshaler[Value json.Unmarshaler](factory func() Value) *JsonUnmarshaler[Value] {
+func NewJsonUnmarshaler[Value json.Unmarshaler](
+	jsonToValue func() Value,
+	jsonMarshal func(any) ([]byte, error),
+) *JsonUnmarshaler[Value] {
 
 	result := &JsonUnmarshaler[Value]{
-		factory: factory,
+		JsonToValue: jsonToValue,
+		JsonMarshal: jsonMarshal,
 	}
 
 	result.ComposeConversion = ComposeConversion[Value]{
@@ -37,12 +40,12 @@ func (n *JsonUnmarshaler[Value]) CanConvert(value any) bool {
 func (n *JsonUnmarshaler[Value]) ConvertT(value any) (result Value, _ bool, err error) {
 
 	var data []byte
-	data, err = sonic.ConfigFastest.Marshal(value)
+	data, err = n.JsonMarshal(value)
 	if err != nil {
 		return
 	}
 
-	result = n.factory()
+	result = n.JsonToValue()
 	err = result.UnmarshalJSON(data)
 	if err != nil {
 		return result, false, err

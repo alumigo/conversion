@@ -5,7 +5,6 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/aeralia/errors/errors"
 	"github.com/stretchr/testify/assert"
 )
 

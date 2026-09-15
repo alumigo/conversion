@@ -1,6 +1,6 @@
 package conversion
 
-import "github.com/aeralia/number/number"
+import "github.com/alumigo/number"
 
 type BooleanFromNumber struct {
 	ComposeConversion[bool]

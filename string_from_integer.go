@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"strconv"
 
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 )
 
 type StringFromInteger struct {

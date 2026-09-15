@@ -1,8 +1,6 @@
 package conversion
 
-import (
-	"github.com/aeralia/errors/errors"
-)
+import errors "github.com/alumigo/errors"
 
 type SliceOfFromString[S ~[]Type, Type any] struct {
 	SliceFromString[[]string, string]

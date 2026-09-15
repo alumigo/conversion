@@ -1,7 +1,7 @@
 package conversion
 
 import (
-	"github.com/aeralia/number/number"
+	"github.com/alumigo/number"
 )
 
 func NewInteger[Value number.Integer]() ConversionT[Value] {

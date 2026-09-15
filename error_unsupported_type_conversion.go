@@ -1,28 +1,29 @@
-package errors
+package conversion
 
 import (
 	"fmt"
-	"reflect"
 
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
+
+	"reflect"
 )
 
-type UnsupportedTypeConversion struct {
+type ErrorUnsupportedTypeConversion struct {
 	*errors.Type
 }
 
-func NewUnsupportedTypeConversion(
+func NewErrorUnsupportedTypeConversion(
 	expected reflect.Type,
 	given reflect.Type,
 	previous error,
 ) error {
 
-	return &UnsupportedTypeConversion{
+	return &ErrorUnsupportedTypeConversion{
 		Type: errors.NewType(expected, given, previous).(*errors.Type),
 	}
 }
 
-func (this *UnsupportedTypeConversion) Error() string {
+func (this *ErrorUnsupportedTypeConversion) Error() string {
 
 	return fmt.Sprintf("target type %s, given %s", this.Expected, this.Given)
 }

@@ -1,10 +1,10 @@
 package conversion
 
 import (
+	"github.com/alumigo/errors"
+
 	"reflect"
 	"strconv"
-
-	"github.com/aeralia/errors/errors"
 )
 
 type StringFromFloat struct {

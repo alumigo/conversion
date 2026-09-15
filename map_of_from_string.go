@@ -1,8 +1,6 @@
 package conversion
 
-import (
-	"github.com/aeralia/errors/errors"
-)
+import errors "github.com/alumigo/errors"
 
 type MapOfFromString[Key comparable, Value any] struct {
 	MapFromString
