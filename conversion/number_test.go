@@ -153,7 +153,7 @@ func TestNumber(t *testing.T) {
 			expectValue:     int8(0),
 			expectOk:        false,
 			expectCanCovert: true,
-			expectError:     errors2.NewOverflow(int8(0), 200),
+			expectError:     errors2.NewErrorOverflow(int8(0), 200),
 		},
 	}
 

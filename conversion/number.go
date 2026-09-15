@@ -16,7 +16,7 @@ func NewNumber[Value number.Number]() *Number[Value] {
 	result.ComposeConversion = ComposeConversion[Value]{
 		ComposeConversionPart: result,
 	}
-	result.conversion = number.NumberFactory[Value](false)
+	result.conversion = number.ToNumberFactory[Value](false)
 
 	return result
 }
