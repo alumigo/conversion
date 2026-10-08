@@ -2,21 +2,23 @@ package conversion
 
 type Conversions []Conversion
 
-func (this *Conversions) AddConversions(convertibles []Conversion) {
+//// TODO REMOVE IN FUTURE, USE PTR INSTEAD
+//func (this *Conversions) Add(convertibles []Conversion) {
+//
+//	*this = append(*this, convertibles...)
+//}
+//
+//// TODO REMOVE IN FUTURE, USE PTR INSTEAD
+//func (this *Conversions) Set(convertibles []Conversion) {
+//
+//	*this = convertibles
+//
+//}
 
-	*this = append(*this, convertibles...)
-}
-
-func (this *Conversions) SetConversions(convertibles []Conversion) {
-
-	*this = convertibles
-
-}
-
-func (this Conversions) Length() int {
-
-	return len(this)
-}
+//func (this Conversions) Length() int {
+//
+//	return len(this)
+//}
 
 //func (this Conversions) IsTarget(value any) bool {
 //
@@ -40,6 +42,22 @@ func (this Conversions) CanConvert(value any) bool {
 	}
 
 	return false
+}
+
+func (this Conversions) ConversionsT[Type any]() []ConversionT[Type] {
+
+	conversions := make([]ConversionT[Type], 0, len(this))
+
+	for _, convertible := range this {
+
+		asserted, ok := convertible.(ConversionT[Type])
+		if ok {
+			conversions = append(conversions, asserted)
+			continue
+		}
+	}
+
+	return conversions
 }
 
 func (this Conversions) Convert(value any) (any, bool, error) {

@@ -35,17 +35,18 @@ type Conversion interface {
 
 type ConversionT[Data any] interface {
 	Conversion
-
+	ComposeConversionPart[Data]
 	// ConvertT
 	// Typed  version of Conversion.ConvertAny
-	ConvertT(value any) (Data, bool, error)
+	//ConvertT(value any) (Data, bool, error)
 }
 
-type Containers interface {
-	Convertibles() []Conversion
-}
+//type Containers interface {
+//	Convertibles() []Conversion
+//}
 
 type ComposeConversionPart[Type any] interface {
+	//ConversionT[Type]
 	ConvertT(any) (Type, bool, error)
-	CanConvert(any) bool
+	//CanConvert(any) bool
 }

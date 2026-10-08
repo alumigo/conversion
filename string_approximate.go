@@ -21,7 +21,7 @@ func (n *StringApproximate[Value]) Parsable(value any) (ok bool) {
 	return ok
 }
 
-func (n *StringApproximate[Value]) Convert(value any) (result Value, ok bool, err error) {
+func (n *StringApproximate[Value]) ConvertT(value any) (result Value, ok bool, err error) {
 
 	str, ok := value.(string)
 	if ok {
