@@ -47,14 +47,15 @@ func (this *SliceOfFromString[S, Value]) ConvertT(value any) (result S, ok bool,
 		return result, false, err
 	}
 
-	errs := make(errors.Errors, 0, len(strings))
+	errs := make(errors.Map, len(strings))
 	result = make(S, 0, len(strings))
 	for i, val := range strings {
 
 		var v Value
 		v, ok, err = this.toValue.ConvertT(val)
 		if err != nil {
-			errs = append(errs, errors.NewWithKey(i, err))
+			//errs = append(errs, errors.NewWithKey(i, err))
+			errs[i] = errors.NewKey(i, err)
 			continue
 		}
 		if !ok {

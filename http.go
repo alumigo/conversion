@@ -13,7 +13,7 @@ func Http() []Conversion {
 
 		// boolean
 		NewBooleanFromNumber(),
-		NewBooleanFromString(),
+		NewBooleanFromStringDefault(),
 		NewSlicesFirst[bool](&parsers),
 
 		// number

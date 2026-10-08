@@ -1,23 +1,26 @@
 package conversion
 
+type CallbackCanConvert = func(any) bool
+type CallbackToTarget[Value any] = func(any) (Value, bool)
+type CallbackConvert[Value any] = func(any, CallbackCanConvert) (Value, bool, error)
+
 type Callback[Value any] struct {
 	ComposeConversion[Value]
-	canConvert func(value any) bool
-	toTarget   func(value any) (any, bool)
-	convert    func(value any) (Value, bool, error)
+	canConvert CallbackCanConvert
+	toTarget   CallbackToTarget[Value]
+	convert    CallbackConvert[Value]
 }
 
 func NewCallback[Value any](
-	canConvert func(value any) bool,
-	isTarget func(value any) (any, bool),
-	convert func(value any) (Value, bool, error),
-
+	canConvert CallbackCanConvert,
+	toTarget CallbackToTarget[Value],
+	convert CallbackConvert[Value],
 ) *Callback[Value] {
 
 	result := &Callback[Value]{
 		canConvert: canConvert,
 		convert:    convert,
-		toTarget:   isTarget,
+		toTarget:   toTarget,
 	}
 
 	result.ComposeConversion = ComposeConversion[Value]{
@@ -49,7 +52,7 @@ func (n *Callback[Value]) CanConvert(value any) bool {
 	return n.canConvert(value)
 }
 
-func (n *Callback[Value]) ConvertT(value any) (_ Value, _ bool, _ error) {
+func (n *Callback[Value]) ConvertT(value any) (Value, bool, error) {
 
-	return n.convert(value)
+	return n.convert(value, n.canConvert)
 }

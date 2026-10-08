@@ -2,6 +2,9 @@ package conversion
 
 import "github.com/alumigo/number"
 
+// BooleanFromNumber
+// converts numeric inputs to boolean values
+// 1 = true, otherwise = false
 type BooleanFromNumber struct {
 	ComposeConversion[bool]
 }
@@ -35,35 +38,7 @@ func (n *BooleanFromNumber) CanConvert(value any) (ok bool) {
 
 }
 
-func (n *BooleanFromNumber) ConvertT(value any) (result bool, ok bool, err error) {
-
-	switch asserted := value.(type) {
-	case int:
-		return BooleanFromNumberConvertT[int](asserted)
-	case int8:
-		return BooleanFromNumberConvertT[int8](asserted)
-	case int16:
-		return BooleanFromNumberConvertT[int16](asserted)
-	case int32:
-		return BooleanFromNumberConvertT[int32](asserted)
-	case int64:
-		return BooleanFromNumberConvertT[int64](asserted)
-	case uint:
-		return BooleanFromNumberConvertT[uint](asserted)
-	case uint8:
-		return BooleanFromNumberConvertT[uint8](asserted)
-	case uint16:
-		return BooleanFromNumberConvertT[uint16](asserted)
-	case uint32:
-		return BooleanFromNumberConvertT[uint32](asserted)
-	case uint64:
-		return BooleanFromNumberConvertT[uint64](asserted)
-	}
-
-	return false, false, nil
-}
-
-func BooleanFromNumberConvertT[T number.Number](value T) (result bool, ok bool, err error) {
+func (n *BooleanFromNumber) ConvertBoolean[T number.Number](value T) (result bool, ok bool, err error) {
 
 	switch value {
 	case 1:
@@ -73,4 +48,32 @@ func BooleanFromNumberConvertT[T number.Number](value T) (result bool, ok bool, 
 	default:
 		return false, false, nil
 	}
+}
+
+func (n *BooleanFromNumber) ConvertT(value any) (result bool, ok bool, err error) {
+
+	switch asserted := value.(type) {
+	case int:
+		return n.ConvertBoolean[int](asserted)
+	case int8:
+		return n.ConvertBoolean[int8](asserted)
+	case int16:
+		return n.ConvertBoolean[int16](asserted)
+	case int32:
+		return n.ConvertBoolean[int32](asserted)
+	case int64:
+		return n.ConvertBoolean[int64](asserted)
+	case uint:
+		return n.ConvertBoolean[uint](asserted)
+	case uint8:
+		return n.ConvertBoolean[uint8](asserted)
+	case uint16:
+		return n.ConvertBoolean[uint16](asserted)
+	case uint32:
+		return n.ConvertBoolean[uint32](asserted)
+	case uint64:
+		return n.ConvertBoolean[uint64](asserted)
+	}
+
+	return false, false, nil
 }

@@ -18,17 +18,17 @@ func (this Conversions) Length() int {
 	return len(this)
 }
 
-func (this Conversions) IsTarget(value any) bool {
-
-	for _, convertible := range this {
-
-		if IsTarget(convertible, value) {
-			return true
-		}
-	}
-
-	return false
-}
+//func (this Conversions) IsTarget(value any) bool {
+//
+//	for _, convertible := range this {
+//
+//		if IsTarget(convertible, value) {
+//			return true
+//		}
+//	}
+//
+//	return false
+//}
 
 func (this Conversions) CanConvert(value any) bool {
 

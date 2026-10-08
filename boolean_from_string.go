@@ -4,58 +4,73 @@ import (
 	"strings"
 )
 
+// BooleanFromString
+// convert string into boolean based on a configurable mapping.
 type BooleanFromString struct {
 	list map[string]bool
 	ComposeConversion[bool]
+	caseSensitive bool
 }
 
-func NewBooleanFromString() *BooleanFromString {
+func NewBooleanFromStringDefault() *BooleanFromString {
 
-	return NewBooleanFromStringParameter([]string{"true", "1"}, []string{"false", "0"})
+	return NewBooleanFromString(
+		[]string{"true", "1", "yes"},
+		[]string{"false", "0", "no"},
+		false,
+	)
 }
 
-func NewBooleanFromStringParameter(true []string, false []string) *BooleanFromString {
+func NewBooleanFromString(
+	true []string,
+	false []string,
+	caseSensitive bool,
+) *BooleanFromString {
 
 	result := &BooleanFromString{
-		list: make(map[string]bool, len(true)+len(false)),
+		list:          make(map[string]bool, len(true)+len(false)),
+		caseSensitive: caseSensitive,
 	}
+
 	result.SetTrue(true)
 	result.SetFalse(false)
-	result.ComposeConversion = ComposeConversion[bool]{
-		ComposeConversionPart: result,
-	}
+
+	result.ComposeConversion.ComposeConversionPart = result
+
 	return result
 }
 
-func (n *BooleanFromString) SetTrue(values []string) {
-	n.Set(values, true)
+func (this *BooleanFromString) SetTrue(values []string) {
+
+	this.Set(values, true)
 }
 
-func (n *BooleanFromString) SetFalse(values []string) {
-	n.Set(values, false)
+func (this *BooleanFromString) SetFalse(values []string) {
+
+	this.Set(values, false)
 }
 
-func (n *BooleanFromString) CanConvert(value any) bool {
+func (this *BooleanFromString) CanConvert(value any) bool {
 
 	_, ok := value.(string)
 
 	return ok
 }
 
-func (n *BooleanFromString) Set(values []string, bool bool) {
+func (this *BooleanFromString) Set(values []string, bool bool) {
 
-	for key := range n.list {
-		if n.list[key] == bool {
-			delete(n.list, key)
+	for key := range this.list {
+		if this.list[key] == bool {
+			delete(this.list, key)
 		}
 	}
 
 	for _, value := range values {
-		n.list[strings.ToLower(value)] = bool
+		this.list[strings.ToLower(value)] = bool
 	}
 }
 
-func (n *BooleanFromString) ConvertT(value any) (result bool, ok bool, err error) {
+func (this *BooleanFromString) ConvertT(value any) (result bool, ok bool, err error) {
 
 	var str string
 	str, ok = value.(string)
@@ -63,20 +78,24 @@ func (n *BooleanFromString) ConvertT(value any) (result bool, ok bool, err error
 		return false, false, nil
 	}
 
-	if result, ok = n.ConvertString(str); ok {
+	result, ok = this.ConvertString(str)
+	if ok {
 		return result, true, nil
 	}
 
-	if result, ok = n.ConvertString(strings.ToLower(str)); ok {
-		return result, true, nil
+	if !this.caseSensitive {
+		result, ok = this.ConvertString(strings.ToLower(str))
+		if ok {
+			return result, true, nil
+		}
 	}
 
 	return false, false, nil
 }
 
-func (n *BooleanFromString) ConvertString(value string) (bool, bool) {
+func (this *BooleanFromString) ConvertString(value string) (bool, bool) {
 
-	if val, ok := n.list[value]; ok {
+	if val, ok := this.list[value]; ok {
 		return val, true
 	}
 	return false, false

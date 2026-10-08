@@ -1,10 +1,11 @@
 package conversion
 
 import (
-	errors2 "errors"
+	"errors"
 	"strconv"
 	"testing"
 
+	errors2 "github.com/alumigo/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -110,11 +111,11 @@ func TestSlice(t *testing.T) {
 			expect:     []int(nil),
 			expectOk:   false,
 			canConvert: true,
-			error: errors.Map{
+			error: errors2.Map{
 				2: &strconv.NumError{
 					Func: "Atoi",
 					Num:  "a",
-					Err:  errors2.New("invalid syntax"),
+					Err:  errors.New("invalid syntax"),
 				},
 			},
 		},

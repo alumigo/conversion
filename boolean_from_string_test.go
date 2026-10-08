@@ -142,7 +142,7 @@ func TestNewBooleanFromString(t *testing.T) {
 
 		t.Run(testCase.name, func(t *testing.T) {
 
-			converter := NewBooleanFromString()
+			converter := NewBooleanFromStringDefault()
 
 			// Test CanConvert
 			canConvert := converter.CanConvert(testCase.value)
