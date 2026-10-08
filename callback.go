@@ -30,7 +30,7 @@ func NewCallback[Value any](
 	return result
 }
 
-func (n *Callback[Value]) ToTarget(value any) (any, bool) {
+func (n *Callback[Value]) ToResult(value any) (any, bool) {
 
 	if n.toTarget != nil {
 		result, ok := n.toTarget(value)
@@ -39,7 +39,7 @@ func (n *Callback[Value]) ToTarget(value any) (any, bool) {
 		}
 	}
 
-	result, ok := n.ComposeConversion.ToTarget(value)
+	result, ok := n.ComposeConversion.ToResult(value)
 	if ok {
 		return result, ok
 	}

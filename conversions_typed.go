@@ -2,16 +2,9 @@ package conversion
 
 import (
 	"slices"
-
-	"github.com/samber/lo"
 )
 
 type ConversionsTyped[Type any] []ConversionT[Type]
-
-//func (this ConversionsT[Type]) ConversionLength() int {
-//
-//	return len(this)
-//}
 
 func (this ConversionsTyped[Type]) IsTarget(value any) (ok bool) {
 
@@ -19,13 +12,19 @@ func (this ConversionsTyped[Type]) IsTarget(value any) (ok bool) {
 	return ok
 }
 
-func (this *ConversionsTyped[Type]) Add(convertibles []Conversion) {
+func (this ConversionsTyped[Type]) Target() any {
+
+	var target Type
+	return target
+}
+
+func (this *ConversionsTyped[Type]) AddConversions(convertibles []Conversion) {
 
 	filtered := FiltersT[Type](convertibles, nil)
 	*this = slices.Clip(append(*this, filtered...))
 }
 
-func (this *ConversionsTyped[Type]) Set(convertibles []Conversion) {
+func (this *ConversionsTyped[Type]) SetConversions(convertibles []Conversion) {
 
 	*this = FiltersT[Type](convertibles, nil)
 
@@ -33,9 +32,14 @@ func (this *ConversionsTyped[Type]) Set(convertibles []Conversion) {
 
 func (this ConversionsTyped[Type]) Conversions() []Conversion {
 
-	return lo.Map(this, func(item ConversionT[Type], _ int) Conversion {
-		return item
-	})
+	result := make([]Conversion, 0, len(this))
+
+	for _, item := range this {
+		result = append(result, item)
+	}
+
+	return result
+
 }
 
 func (this ConversionsTyped[Type]) CanConvert(value any) (ok bool) {
@@ -61,11 +65,12 @@ func (this ConversionsTyped[Type]) ConvertT(value any) (result Type, ok bool, er
 	if ok {
 		return
 	}
-	//if len(this) == 0 {
-	//	return
-	//}
 
 	for _, parser := range this {
+
+		if !parser.CanConvert(value) {
+			continue
+		}
 
 		result, ok, err = parser.ConvertT(value)
 		if ok || err != nil {

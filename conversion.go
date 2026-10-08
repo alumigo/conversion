@@ -5,16 +5,16 @@ type ConverterFn[Data any] func() (Data, bool, error)
 type Conversion interface {
 	CanConvert(any) bool
 
-	// ToTarget // TODO REMOVE IF POSSIBLE
+	// ToResult // TODO REMOVE IF POSSIBLE
 	// converts the input to the target type
 	// returns the converted value and a success flag
 	// used for filtering conversion by target type
-	ToTarget(any) (any, bool)
+	ToResult(any) (any, bool)
 
-	// Target // TODO REMOVE IF POSSIBLE
+	// Result // TODO REMOVE IF POSSIBLE
 	// returns the specific target type associated with the conversion instance.
 	// used to identify supported target types for conversion by target type.
-	Target() any
+	Result() any
 
 	// Convert attempts to convert the given toValue to another type
 	// The specific target type depends on the implementation.

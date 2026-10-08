@@ -84,10 +84,10 @@ func TestCallback(t *testing.T) {
 			assert.Equal(t, tc.expectValue, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err)
-			assert.Equal(t, tc.expectTarget, tc.conversion.Target())
+			assert.Equal(t, tc.expectTarget, tc.conversion.Result())
 
 			for _, value := range tc.toTarget {
-				r, ok1 := tc.conversion.ToTarget(value.param)
+				r, ok1 := tc.conversion.ToResult(value.param)
 				assert.Equal(t, value.expectValue, r)
 				assert.Equal(t, value.expectOk, ok1)
 			}

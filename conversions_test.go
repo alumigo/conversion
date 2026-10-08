@@ -50,6 +50,7 @@ func TestConversions(t *testing.T) {
 		})
 	}
 }
+
 func TestConversionsConversionsT(t *testing.T) {
 
 	t.Parallel()
@@ -60,13 +61,13 @@ func TestConversionsConversionsT(t *testing.T) {
 	}
 
 	{
-		conversionsT := conversions.ConversionsT[bool]()
+		conversionsT := conversions.ConversionsT[bool](nil)
 		assert.Equal(t, 1, len(conversionsT))
 		assert.Equal(t, conversionsT[0], conversions[0])
 	}
 
 	{
-		conversionsT := conversions.ConversionsT[bool]()
+		conversionsT := conversions.ConversionsT[bool](nil)
 		assert.Equal(t, 1, len(conversionsT))
 		assert.Equal(t, conversionsT[0], conversions[0])
 	}

@@ -2,18 +2,18 @@ package conversion
 
 type Conversions []Conversion
 
-//// TODO REMOVE IN FUTURE, USE PTR INSTEAD
-//func (this *Conversions) Add(convertibles []Conversion) {
-//
-//	*this = append(*this, convertibles...)
-//}
-//
-//// TODO REMOVE IN FUTURE, USE PTR INSTEAD
-//func (this *Conversions) Set(convertibles []Conversion) {
-//
-//	*this = convertibles
-//
-//}
+// TODO REMOVE IN FUTURE, USE PTR INSTEAD
+func (this *Conversions) AddConversions(convertibles []Conversion) {
+
+	*this = append(*this, convertibles...)
+}
+
+// TODO REMOVE IN FUTURE, USE PTR INSTEAD
+func (this *Conversions) SetConversions(convertibles []Conversion) {
+
+	*this = convertibles
+
+}
 
 //func (this Conversions) Length() int {
 //
@@ -44,20 +44,12 @@ func (this Conversions) CanConvert(value any) bool {
 	return false
 }
 
-func (this Conversions) ConversionsT[Type any]() []ConversionT[Type] {
+func (this Conversions) ConversionsT[Type any](
+	extraFilter func(Conversion) (ConversionT[Type], bool),
+) []ConversionT[Type] {
 
-	conversions := make([]ConversionT[Type], 0, len(this))
+	return FiltersT(this, extraFilter)
 
-	for _, convertible := range this {
-
-		asserted, ok := convertible.(ConversionT[Type])
-		if ok {
-			conversions = append(conversions, asserted)
-			continue
-		}
-	}
-
-	return conversions
 }
 
 func (this Conversions) Convert(value any) (any, bool, error) {

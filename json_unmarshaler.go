@@ -6,18 +6,18 @@ import (
 
 type JsonUnmarshaler[Value json.Unmarshaler] struct {
 	ComposeConversion[Value]
-	JsonMarshal func(any) ([]byte, error)
-	JsonToValue func() Value
+	Marshal   func(any) ([]byte, error)
+	Unmarshal func() Value
 }
 
 func NewJsonUnmarshaler[Value json.Unmarshaler](
-	jsonToValue func() Value,
-	jsonMarshal func(any) ([]byte, error),
+	unmarshal func() Value,
+	marshal func(any) ([]byte, error),
 ) *JsonUnmarshaler[Value] {
 
 	result := &JsonUnmarshaler[Value]{
-		JsonToValue: jsonToValue,
-		JsonMarshal: jsonMarshal,
+		Unmarshal: unmarshal,
+		Marshal:   marshal,
 	}
 
 	result.ComposeConversion = ComposeConversion[Value]{
@@ -29,23 +29,18 @@ func NewJsonUnmarshaler[Value json.Unmarshaler](
 
 func (n *JsonUnmarshaler[Value]) CanConvert(value any) bool {
 
-	//switch toValue.(type) {
-	//case []byte, string:
-	//default:
-	//	return false
-	//}
 	return true
 }
 
 func (n *JsonUnmarshaler[Value]) ConvertT(value any) (result Value, _ bool, err error) {
 
 	var data []byte
-	data, err = n.JsonMarshal(value)
+	data, err = n.Marshal(value)
 	if err != nil {
 		return
 	}
 
-	result = n.JsonToValue()
+	result = n.Unmarshal()
 	err = result.UnmarshalJSON(data)
 	if err != nil {
 		return result, false, err

@@ -1,9 +1,14 @@
 package conversion
 
+var jsonMemoize []Conversion
+
 func Json() []Conversion {
 
-	return []Conversion{
+	if jsonMemoize != nil {
+		return jsonMemoize
+	}
 
+	jsonMemoize = []Conversion{
 		// integer
 		NewInteger[int](),
 		NewInteger[int8](),
@@ -15,7 +20,6 @@ func Json() []Conversion {
 		NewInteger[uint16](),
 		NewInteger[uint32](),
 		NewInteger[uint64](),
-		//NewPointerDereference[time.Time](NewJsonUnmarshaler[*time.Time](function.New[time.Time]())),
 
 		// float
 		NewNumber[float32](),
@@ -24,4 +28,6 @@ func Json() []Conversion {
 		// time
 		NewTimeFromString(),
 	}
+
+	return jsonMemoize
 }

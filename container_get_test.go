@@ -44,7 +44,7 @@ func TestContainerGet(t *testing.T) {
 			assert.Equal(t, tc.expectValue, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err)
-			assert.Equal(t, tc.expectTarget, tc.conversion.Target())
+			assert.Equal(t, tc.expectTarget, tc.conversion.Result())
 			assert.Equal(t, tc.expectCanConvert, tc.conversion.CanConvert(tc.value))
 
 		})

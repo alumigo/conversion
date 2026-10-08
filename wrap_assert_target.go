@@ -10,7 +10,7 @@ func NewWrapAssertTarget[T any](
 	conversion Conversion,
 ) (*WrapAssertTarget[T], bool) {
 
-	_, ok := conversion.Target().(T)
+	_, ok := conversion.Result().(T)
 	if !ok {
 
 		var val T
@@ -46,7 +46,7 @@ func (this *WrapAssertTarget[T]) ConvertT(value any) (result T, ok bool, err err
 	}
 
 	var target any
-	target, ok = this.Conversion.ToTarget(converted)
+	target, ok = this.Conversion.ToResult(converted)
 	if ok {
 		result, ok = target.(T)
 		if ok {

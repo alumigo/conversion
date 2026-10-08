@@ -15,12 +15,12 @@ func NewToAny(conversion Conversion) *ToAny {
 	}
 }
 
-func (this *ToAny) ToTarget(value any) (any, bool) {
+func (this *ToAny) ToResult(value any) (any, bool) {
 
 	return value, true
 }
 
-func (this *ToAny) Target() (result any) {
+func (this *ToAny) Result() (result any) {
 
 	return result
 }

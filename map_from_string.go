@@ -42,7 +42,7 @@ func (this *MapFromString) ConvertT(value any) (map[string]string, bool, error) 
 
 	data := make(map[string]string, 4)
 
-	for _, part := range strings.Split(str, this.separator) {
+	for part := range strings.SplitSeq(str, this.separator) {
 
 		if len(part) == 0 {
 			continue
