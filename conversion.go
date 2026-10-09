@@ -11,6 +11,8 @@ type Conversion interface {
 	// used for filtering conversion by target type
 	ToResult(any) (any, bool)
 
+	//TargetType() reflect.Type
+
 	// Result // TODO REMOVE IF POSSIBLE
 	// returns the specific target type associated with the conversion instance.
 	// used to identify supported target types for conversion by target type.

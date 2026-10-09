@@ -4,6 +4,8 @@ import (
 	"strings"
 )
 
+// MapFromString
+// convert a delimited string into a map[string]string.
 type MapFromString struct {
 	separator string
 	keyValue  string

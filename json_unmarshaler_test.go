@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alumigo/function/function"
+	"github.com/alumigo/function"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -27,7 +27,7 @@ func TestJsonUnmarshaler(t *testing.T) {
 	}{
 		{
 			name:       "success",
-			conversion: NewJsonUnmarshaler[*time.Time](function.New[time.Time](), json.Marshal),
+			conversion: NewJsonUnmarshaler[*time.Time](function.New[time.Time], json.Marshal),
 
 			value:            "2026-01-02T15:04:05-08:00",
 			expectCanConvert: true,
