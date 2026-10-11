@@ -2,35 +2,16 @@ package conversion
 
 type Conversions []Conversion
 
-// TODO REMOVE IN FUTURE, USE PTR INSTEAD
 func (this *Conversions) AddConversions(convertibles []Conversion) {
 
 	*this = append(*this, convertibles...)
 }
 
-// TODO REMOVE IN FUTURE, USE PTR INSTEAD
 func (this *Conversions) SetConversions(convertibles []Conversion) {
 
 	*this = convertibles
 
 }
-
-//func (this Conversions) Length() int {
-//
-//	return len(this)
-//}
-
-//func (this Conversions) IsTarget(value any) bool {
-//
-//	for _, convertible := range this {
-//
-//		if IsTarget(convertible, value) {
-//			return true
-//		}
-//	}
-//
-//	return false
-//}
 
 func (this Conversions) CanConvert(value any) bool {
 
