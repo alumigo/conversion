@@ -54,6 +54,6 @@ func (this *WrapAssertTarget[T]) ConvertT(value any) (result T, ok bool, err err
 		}
 	}
 
-	return result, false, errors.NewTypeFromValue(result, converted, nil)
+	return result, false, errors.NewTypeFromValue(result, converted)
 
 }

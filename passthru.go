@@ -32,5 +32,5 @@ func (n *Passthru[Value]) ConvertT(value any) (res Value, ok bool, _ error) {
 		return
 	}
 
-	return res, false, errors.NewType(reflect.TypeOf(res), reflect.TypeOf(value), nil)
+	return res, false, errors.NewType(reflect.TypeOf(res), reflect.TypeOf(value))
 }

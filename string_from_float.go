@@ -53,5 +53,5 @@ func (n *StringFromFloat) ConvertT(value any) (result string, ok bool, err error
 		return strconv.FormatFloat(float64(asserted), 'f', n.precision, 64), true, nil
 	}
 
-	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value), nil)
+	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value))
 }

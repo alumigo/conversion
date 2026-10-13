@@ -50,5 +50,5 @@ func (n *StringFromTime) ConvertT(value any) (result string, ok bool, err error)
 		return n.ConvertT(*asserted)
 	}
 
-	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value), nil)
+	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value))
 }

@@ -69,5 +69,5 @@ func (n *StringFromInteger) ConvertT(value any) (result string, ok bool, err err
 		return strconv.FormatUint(asserted, 10), true, nil
 	}
 
-	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value), nil)
+	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value))
 }
