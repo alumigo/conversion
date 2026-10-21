@@ -1,8 +1,8 @@
 package conversion
 
-func NumberAll() []Conversion {
+func NumberAll() []ConversionAny {
 
-	return []Conversion{
+	return []ConversionAny{
 		NewNumber[int](),
 		NewNumber[int8](),
 		NewNumber[int16](),

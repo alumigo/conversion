@@ -40,10 +40,10 @@ func TestMapFromString(t *testing.T) {
 
 			conversion := NewMapFromString(testCase.separator, testCase.keyValue)
 
-			ok := conversion.CanConvert(testCase.value)
+			ok := conversion.AcceptAny(testCase.value)
 			assert.Equal(t, testCase.expectCanCovert, ok)
 
-			result, ok, err := conversion.Convert(testCase.value)
+			result, ok, err := conversion.ConvertAny(testCase.value)
 			assert.Equal(t, testCase.expectValue, result)
 			assert.Equal(t, testCase.expectOk, ok)
 			assert.Equal(t, testCase.expectError, err)

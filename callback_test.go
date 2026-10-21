@@ -7,6 +7,36 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestCallbackCompatibility(t *testing.T) {
+
+	callback := NewCallback[string, int](
+		func(value any) bool {
+			return true
+		},
+		func(value any) (int, bool) {
+
+			v, ok := value.(int)
+			return v, ok
+		},
+		func(value string, canConvert CallbackCanConvert) (int, bool, error) {
+
+			if !canConvert(value) {
+				return 0, false, nil
+			}
+
+			v, err := strconv.Atoi(value)
+			return v, err == nil, err
+		},
+	)
+
+	var _ ConversionAny = callback
+	var _ SourceAny = callback
+	var _ Source[string] = callback
+	var _ TargetAny = callback
+	var _ Target[int] = callback
+	var _ Conversion[string, int] = callback
+}
+
 func TestCallback(t *testing.T) {
 	t.Parallel()
 
@@ -14,7 +44,7 @@ func TestCallback(t *testing.T) {
 		name  string
 		value any
 
-		conversion Conversion
+		conversion ConversionAny
 
 		toTarget []struct {
 			param       any
@@ -30,7 +60,7 @@ func TestCallback(t *testing.T) {
 	}{
 		{
 			name: "success",
-			conversion: NewCallback[int](
+			conversion: NewCallback[any, int](
 				func(value any) bool {
 					_, ok := value.(string)
 					return ok
@@ -58,7 +88,7 @@ func TestCallback(t *testing.T) {
 			}{
 				{
 					param:       "1",
-					expectValue: nil,
+					expectValue: 0,
 					expectOk:    false,
 				},
 				{
@@ -80,16 +110,16 @@ func TestCallback(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			result, ok, err := tc.conversion.Convert(tc.value)
+			result, ok, err := tc.conversion.ConvertAny(tc.value)
 			assert.Equal(t, tc.expectValue, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err)
-			assert.Equal(t, tc.expectTarget, tc.conversion.Result())
+			assert.Equal(t, tc.expectTarget, tc.conversion.ZeroTargetAny())
 
-			for _, value := range tc.toTarget {
-				r, ok1 := tc.conversion.ToResult(value.param)
-				assert.Equal(t, value.expectValue, r)
-				assert.Equal(t, value.expectOk, ok1)
+			for i, value := range tc.toTarget {
+				r, ok1 := tc.conversion.ToTargetAny(value.param)
+				assert.Equal(t, value.expectValue, r, i)
+				assert.Equal(t, value.expectOk, ok1, i)
 			}
 		})
 	}

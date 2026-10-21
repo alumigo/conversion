@@ -1,30 +1,37 @@
 package conversion
 
 import (
-	"reflect"
 	"strconv"
-
-	"github.com/alumigo/errors"
 )
 
 type StringFromInteger struct {
-	ComposeConversion[string]
+	//ComposeConvertTo[string]
+	ComposeConvertToType[any, string]
+	ComposeTargetType[string]
+	ComposeIterableSelf[Conversion[any, string]]
 }
 
-func NewStringFromInteger() ConversionT[string] {
+func NewStringFromInteger() *StringFromInteger {
 
 	result := &StringFromInteger{}
-	result.ComposeConversion = ComposeConversion[string]{
-		ComposeConversionPart: result,
-	}
+	//result.ComposeConvertTo = ComposeConvertTo[string]{
+	//	ComposeConversionPart: result,
+	//}
+	result.ComposeConvertToType.Conversion = result
+	result.ComposeIterableSelf.Conversion = result
+
 	return result
 }
 
-func (n *StringFromInteger) CanConvert(value any) bool {
+func (this StringFromInteger) Accept(to any) bool {
+
+	return this.AcceptAny(to)
+}
+
+func (this *StringFromInteger) AcceptAny(value any) bool {
 
 	switch value.(type) {
-	case string,
-		int,
+	case int,
 		int8,
 		int16,
 		int32,
@@ -42,11 +49,9 @@ func (n *StringFromInteger) CanConvert(value any) bool {
 	}
 }
 
-func (n *StringFromInteger) ConvertT(value any) (result string, ok bool, err error) {
+func (this *StringFromInteger) Convert(value any) (result string, ok bool, err error) {
 
 	switch asserted := value.(type) {
-	case string:
-		return asserted, true, nil
 	case int:
 		return strconv.Itoa(asserted), true, nil
 	case int8:
@@ -69,5 +74,5 @@ func (n *StringFromInteger) ConvertT(value any) (result string, ok bool, err err
 		return strconv.FormatUint(asserted, 10), true, nil
 	}
 
-	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value))
+	return result, false, nil
 }

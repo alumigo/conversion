@@ -31,7 +31,7 @@ func TestNumber(t *testing.T) {
 	testCases := []struct {
 		name            string
 		values          []any
-		conversion      Conversion
+		conversion      ConversionAny
 		expectCanCovert bool
 		expectValue     any
 		expectOk        bool
@@ -163,10 +163,10 @@ func TestNumber(t *testing.T) {
 
 			for _, value := range testCase.values {
 
-				ok := testCase.conversion.CanConvert(value)
+				ok := testCase.conversion.AcceptAny(value)
 				assert.Equal(t, testCase.expectCanCovert, ok)
 
-				result, ok, err := testCase.conversion.Convert(value)
+				result, ok, err := testCase.conversion.ConvertAny(value)
 				assert.Equal(t, testCase.expectValue, result)
 				assert.Equal(t, testCase.expectOk, ok)
 				assert.Equal(t, testCase.expectError, err)

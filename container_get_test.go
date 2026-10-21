@@ -7,6 +7,16 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestContainerGetCompatibility(t *testing.T) {
+
+	var _ ConversionAny = NewContainerGet[bool](NewBooleanFromNumber())
+	var _ SourceAny = NewContainerGet[bool](NewBooleanFromNumber())
+	var _ Source[container.Get] = NewContainerGet[bool](NewBooleanFromNumber())
+	var _ TargetAny = NewContainerGet[bool](NewBooleanFromNumber())
+	var _ Target[bool] = NewContainerGet[bool](NewBooleanFromNumber())
+	var _ Conversion[container.Get, bool] = NewContainerGet[bool](NewBooleanFromNumber())
+}
+
 func TestContainerGet(t *testing.T) {
 
 	t.Parallel()
@@ -15,7 +25,7 @@ func TestContainerGet(t *testing.T) {
 		name  string
 		value any
 
-		conversion Conversion
+		conversion ConversionAny
 
 		expectCanConvert any
 		expectValue      any
@@ -25,7 +35,7 @@ func TestContainerGet(t *testing.T) {
 	}{
 		{
 			name:       "success",
-			conversion: NewContainerGet(NewBooleanFromNumber()),
+			conversion: NewContainerGet[bool](NewBooleanFromNumber()),
 
 			value:            container.NewPrimitive(1),
 			expectCanConvert: true,
@@ -40,12 +50,12 @@ func TestContainerGet(t *testing.T) {
 
 		t.Run(tc.name, func(t *testing.T) {
 
-			result, ok, err := tc.conversion.Convert(tc.value)
+			result, ok, err := tc.conversion.ConvertAny(tc.value)
 			assert.Equal(t, tc.expectValue, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err)
-			assert.Equal(t, tc.expectTarget, tc.conversion.Result())
-			assert.Equal(t, tc.expectCanConvert, tc.conversion.CanConvert(tc.value))
+			assert.Equal(t, tc.expectTarget, tc.conversion.ZeroTargetAny())
+			assert.Equal(t, tc.expectCanConvert, tc.conversion.AcceptAny(tc.value))
 
 		})
 	}

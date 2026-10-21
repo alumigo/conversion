@@ -1,7 +1,7 @@
 package conversion
 
-func IsTarget(conversion Conversion, value any) (ok bool) {
+func IsTarget(conversion ConversionAny, value any) (ok bool) {
 
-	_, ok = conversion.ToResult(value)
+	_, ok = conversion.ToTargetAny(value)
 	return
 }

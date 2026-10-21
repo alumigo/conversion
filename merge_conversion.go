@@ -2,7 +2,7 @@ package conversion
 
 import "slices"
 
-func MergeConversion(c1 []Conversion, c2 []Conversion) []Conversion {
+func MergeConversion(c1 []ConversionAny, c2 []ConversionAny) []ConversionAny {
 
 	if len(c1) == 0 {
 		return c2

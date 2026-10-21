@@ -8,32 +8,42 @@ import (
 )
 
 type StringFromFloat struct {
-	ComposeConversion[string]
+	//ComposeConvertTo[string]
+	ComposeConvertToType[any, string]
+	ComposeTargetType[string]
+	ComposeIterableSelf[Conversion[any, string]]
 	precision int
 }
 
-func NewStringFromFloatAll() ConversionT[string] {
+func NewStringFromFloatAll() *StringFromFloat {
 
 	return NewStringFromFloat(-1)
 }
 
 func NewStringFromFloat(
 	precision int,
-) ConversionT[string] {
+) *StringFromFloat {
 
 	result := &StringFromFloat{
 		precision: precision,
 	}
-	result.ComposeConversion = ComposeConversion[string]{
-		ComposeConversionPart: result,
-	}
+	//result.ComposeConvertTo = ComposeConvertTo[string]{
+	//	ComposeConversionPart: result,
+	//}
+	result.ComposeIterableSelf.Conversion = result
+	result.ComposeConvertToType.Conversion = result
+
 	return result
 }
 
-func (n *StringFromFloat) CanConvert(value any) bool {
+func (n *StringFromFloat) AcceptAny(value any) bool {
+
+	return n.Accept(value)
+}
+func (n *StringFromFloat) Accept(value any) bool {
 
 	switch value.(type) {
-	case string,
+	case
 		float64,
 		float32:
 		return true
@@ -42,11 +52,9 @@ func (n *StringFromFloat) CanConvert(value any) bool {
 	}
 }
 
-func (n *StringFromFloat) ConvertT(value any) (result string, ok bool, err error) {
+func (n *StringFromFloat) Convert(value any) (result string, ok bool, err error) {
 
 	switch asserted := value.(type) {
-	case string:
-		return asserted, true, nil
 	case float64:
 		return strconv.FormatFloat(asserted, 'f', n.precision, 64), true, nil
 	case float32:

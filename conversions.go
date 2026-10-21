@@ -1,23 +1,24 @@
 package conversion
 
-type Conversions []Conversion
+import "slices"
 
-func (this *Conversions) AddConversions(convertibles []Conversion) {
+type Conversions[F any, T any] []Conversion[F, T]
 
-	*this = append(*this, convertibles...)
+func (this Conversions[F, T]) AcceptAny(value any) bool {
+
+	asserted, ok := value.(F)
+	if ok {
+		return this.Accept(asserted)
+	}
+	return false
 }
 
-func (this *Conversions) SetConversions(convertibles []Conversion) {
+func (this Conversions[F, T]) Accept(value F) bool {
 
-	*this = convertibles
+	for _, v := range this {
 
-}
-
-func (this Conversions) CanConvert(value any) bool {
-
-	for _, convertible := range this {
-
-		if convertible.CanConvert(value) {
+		ok := v.Accept(value)
+		if ok {
 			return true
 		}
 	}
@@ -25,32 +26,117 @@ func (this Conversions) CanConvert(value any) bool {
 	return false
 }
 
-func (this Conversions) ConversionsT[Type any](
-	extraFilter func(Conversion) (ConversionT[Type], bool),
-) []ConversionT[Type] {
+func (this Conversions[F, T]) ZeroTargetAny() any {
 
-	return FiltersT(this, extraFilter)
+	return this.ZeroTarget()
+}
+
+func (this Conversions[F, T]) ZeroTarget() T {
+
+	var t T
+	return t
+}
+
+func (this *Conversions[F, T]) AddAny(convertibles []ConversionAny) {
+
+	filtered := FiltersFromAny[F, T](convertibles, nil)
+	*this = slices.Clip(append(*this, filtered...))
+}
+
+func (this *Conversions[F, T]) SetAny(convertibles []ConversionAny) {
+
+	*this = FiltersFromAny[F, T](convertibles, nil)
 
 }
 
-func (this Conversions) Convert(value any) (any, bool, error) {
+func (this *Conversions[F, T]) Add(convertibles []Conversion[F, T]) {
+
+	*this = append(*this, convertibles...)
+
+}
+
+func (this *Conversions[F, T]) Set(convertibles []Conversion[F, T]) {
+
+	*this = convertibles
+
+}
+
+//func (this Conversions[F, T]) ToAny() []ConversionAny {
+//
+//	results := make([]ConversionAny, len(this))
+//
+//	for i, value := range this {
+//
+//		results[i] = value
+//	}
+//
+//	return results
+//}
+
+func (this Conversions[F, T]) ToTarget(val any) (T, bool) {
+
+	asserted, ok := val.(T)
+	return asserted, ok
+}
+
+func (this Conversions[F, T]) ToTargetAny(val any) (any, bool) {
+
+	return this.ToTarget(val)
+}
+
+//func (this Conversions[F, T]) ToValue() T {
+//
+//	var t T
+//	return t
+//}
+
+func (this Conversions[F, T]) Iterate(yield func(conversion Conversion[F, T]) bool) {
+
+	for _, value := range this {
+
+		for value2 := range value.Iterate {
+
+			if !yield(value2) {
+				return
+			}
+		}
+	}
+
+}
+
+func (this Conversions[F, T]) IterateAny(fn func(conversion ConversionAny) bool) {
+
+	this.Iterate(func(conversion Conversion[F, T]) bool {
+		return fn(conversion)
+	})
+}
+
+func (this Conversions[F, T]) ConvertAny(value any) (any, bool, error) {
+
+	return IterateConvertAny(this.Iterate, value)
+
+}
+
+func (this Conversions[F, T]) Convert(value F) (result T, ok bool, err error) {
 
 	if len(this) == 0 {
-		return value, false, nil
+		return
 	}
 
 	for _, parser := range this {
 
-		if !parser.CanConvert(value) {
-			continue
-		}
-
-		result, ok, err := parser.Convert(value)
+		result, ok, err = parser.Convert(value)
 
 		if ok || err != nil {
 			return result, ok, err
 		}
 	}
 
-	return nil, false, nil
+	return
 }
+
+//func (this ConversionsTo[T]) AddConversionsz(convertibles []To[T]) {
+//
+//	a := len(this)
+//	//any(this).(*Conversions[To[T]]).AddConversions(convertibles)
+//}

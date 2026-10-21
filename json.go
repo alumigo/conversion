@@ -1,14 +1,15 @@
 package conversion
 
-var jsonMemoize []Conversion
+//var jsonMemoize []ConversionAny
 
-func Json() []Conversion {
+func Json() []ConversionAny {
 
-	if jsonMemoize != nil {
-		return jsonMemoize
-	}
+	//if jsonMemoize != nil {
+	//	return jsonMemoize
+	//}
 
-	jsonMemoize = []Conversion{
+	return []ConversionAny{
+		NewAssert[string](),
 		// integer
 		NewInteger[int](),
 		NewInteger[int8](),
@@ -29,5 +30,5 @@ func Json() []Conversion {
 		NewTimeFromString(),
 	}
 
-	return jsonMemoize
+	//return jsonMemoize
 }

@@ -4,8 +4,8 @@ import (
 	"github.com/alumigo/number"
 )
 
-func NewInteger[Value number.Integer]() ConversionT[Value] {
+func NewInteger[To number.Integer]() *Number[To] {
 
-	return NewNumber[Value]()
+	return NewNumber[To]()
 
 }

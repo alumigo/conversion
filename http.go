@@ -4,18 +4,13 @@ import (
 	"time"
 )
 
-var httpMemoize []Conversion
+func Http() []ConversionAny {
 
-func Http() []Conversion {
-
-	if httpMemoize != nil {
-		return httpMemoize
-	}
-
-	parsers := make([]Conversion, 0, 43)
+	parsers := make(ConversionsAny, 0, 43)
 	ref := &parsers
 
 	parsers = append(parsers,
+		NewAssert[string](),
 
 		NewContainerGet[string](NewPassthru[string]()),
 
@@ -25,14 +20,12 @@ func Http() []Conversion {
 
 		// time
 		NewTimeFromString(),
-		NewSlicesFirst[time.Time](ref),
+		NewListAt[time.Time](0, ref),
 	)
 
 	parsers = append(parsers, NumberFromStringAll()...)
 	parsers = append(parsers, NumberAll()...)
 
-	*ref = append(parsers, SliceFirstAllPrimitive(ref)...)
-
-	httpMemoize = *ref
-	return httpMemoize
+	parsers = append(parsers, NewListAtAllPrimitive(ref)...)
+	return parsers
 }

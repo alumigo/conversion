@@ -1,24 +1,40 @@
 package conversion
 
-type ConverterFn[Data any] func() (Data, bool, error)
+//type ConverterFn[Data any] func() (Data, bool, error)
 
-type Conversion interface {
-	CanConvert(any) bool
+type SourceAny interface {
+	AcceptAny(any) bool
+}
 
-	// ToResult
-	// assert input to result type
-	// returns the assert value and a success flag
+type Source[Source any] interface {
+	Accept(Source) bool
+}
+
+type TargetAny interface {
+
+	// SourceCastAny
+	// attempts to cast the input to the result type
+	// returns the cast value and a success flag
 	// used for filtering conversion by target type
-	ToResult(any) (any, bool)
+	ToTargetAny(any) (any, bool)
 
-	//TargetType() reflect.Type
-
-	// Result
+	// ValueToAny
 	// returns result type associated with the conversion instance.
 	// used to identify supported target types for filtering by target type.
-	Result() any
+	ZeroTargetAny() any
+}
 
-	// Convert attempts to convert the given toValue to another type
+type Target[Target any] interface {
+	ToTarget(any) (Target, bool)
+	ZeroTarget() Target
+}
+
+type ConversionAny interface {
+	SourceAny
+	TargetAny
+	IterateAny(func(ConversionAny) bool)
+
+	// ConvertAny attempts to convert the given toValue to another type
 	// The specific target type depends on the implementation.
 	//
 	// Parameters:
@@ -32,33 +48,26 @@ type Conversion interface {
 	//
 	// Implementation note: concrete types should document their specific
 	// conversion rules and supported target types.
-	Convert(value any) (any, bool, error)
+	ConvertAny(value any) (any, bool, error)
 }
 
-type ConversionT[Data any] interface {
-	Conversion
-	ComposeConversionPart[Data]
+type Conversion[S, T any] interface {
+	Source[S]
+	Target[T]
+	Iterate(func(Conversion[S, T]) bool)
+	Convert(S) (T, bool, error)
+	ConversionAny
 }
 
-type ComposeConversionPart[Type any] interface {
-	ConvertT(any) (Type, bool, error)
+type ListAny interface {
+	ConversionAny
+	AddAny(convertibles []ConversionAny)
+	SetAny(convertibles []ConversionAny)
 }
 
-// ParameterT
-// additional interface for conversion with typed Parameter and typed return
-type ParameterT[Param any, Result any] interface {
-	ComposeParamTPart[Param, Result]
-	Parameter[Param]
-}
-
-// Parameter
-// additional interface for conversion with typed Parameter
-type Parameter[Parameter any] interface {
-	Conversion
-	ConvertParam(Parameter) (any, error)
-}
-
-type ComposeParamTPart[Param any, Result any] interface {
-	ConversionT[Result]
-	ConvertParamT(Param) (Result, error)
+type List[S, T any] interface {
+	ListAny
+	Conversion[S, T]
+	Add(convertibles []Conversion[S, T])
+	Set(convertibles []Conversion[S, T])
 }

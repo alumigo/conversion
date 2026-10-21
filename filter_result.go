@@ -2,7 +2,7 @@ package conversion
 
 import "github.com/gookit/goutil/arrutil"
 
-func FilterResult[T ~[]C, C Conversion](conversion T, value any) T {
+func FilterResult[T ~[]C, C ConversionAny](conversion T, value any) T {
 
 	return arrutil.Filter(conversion, func(input C) bool {
 

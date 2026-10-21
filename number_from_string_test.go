@@ -10,7 +10,7 @@ func TestNumberFromString(t *testing.T) {
 
 	testCases := []struct {
 		name        string
-		conversion  Conversion
+		conversion  ConversionAny
 		value       string
 		expectOk    bool
 		expectError error
@@ -118,12 +118,12 @@ func TestNumberFromString(t *testing.T) {
 
 		t.Run(testCase.name, func(t *testing.T) {
 
-			ok := testCase.conversion.CanConvert(testCase.value)
+			ok := testCase.conversion.AcceptAny(testCase.value)
 			assert.Equal(t, testCase.expectOk, ok)
 
 			if ok {
 
-				result, ok, err := testCase.conversion.Convert(testCase.value)
+				result, ok, err := testCase.conversion.ConvertAny(testCase.value)
 				assert.Equal(t, testCase.expectOk, ok)
 				assert.Equal(t, testCase.expectValue, result)
 				assert.Equal(t, testCase.expectError, err)

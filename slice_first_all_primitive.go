@@ -1,22 +1,22 @@
 package conversion
 
-func SliceFirstAllPrimitive(conversions *[]Conversion) []Conversion {
+func NewListAtAllPrimitive(conversions ConversionAny) []ConversionAny {
 
-	return []Conversion{
-		NewSlicesFirst[string](conversions),
-		NewSlicesFirst[bool](conversions),
-		NewSlicesFirst[int](conversions),
-		NewSlicesFirst[int8](conversions),
-		NewSlicesFirst[int16](conversions),
-		NewSlicesFirst[int32](conversions),
-		NewSlicesFirst[int64](conversions),
-		NewSlicesFirst[uint](conversions),
-		NewSlicesFirst[uint8](conversions),
-		NewSlicesFirst[uint16](conversions),
-		NewSlicesFirst[uint32](conversions),
-		NewSlicesFirst[uint64](conversions),
-		NewSlicesFirst[float32](conversions),
-		NewSlicesFirst[float64](conversions),
+	return []ConversionAny{
+		NewListAt[string](0, conversions),
+		NewListAt[bool](0, conversions),
+		NewListAt[int](0, conversions),
+		NewListAt[int8](0, conversions),
+		NewListAt[int16](0, conversions),
+		NewListAt[int32](0, conversions),
+		NewListAt[int64](0, conversions),
+		NewListAt[uint](0, conversions),
+		NewListAt[uint8](0, conversions),
+		NewListAt[uint16](0, conversions),
+		NewListAt[uint32](0, conversions),
+		NewListAt[uint64](0, conversions),
+		NewListAt[float32](0, conversions),
+		NewListAt[float64](0, conversions),
 	}
 
 }

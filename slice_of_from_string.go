@@ -4,14 +4,15 @@ import errors "github.com/alumigo/errors"
 
 type SliceOfFromString[S ~[]Type, Type any] struct {
 	SliceFromString[[]string, string]
-	toValue ConversionT[Type]
+	toValue Conversion[any, Type]
 
-	ComposeConversion[S]
+	//ComposeConvertTo[S]
+	ComposeConvertToType[string, S]
 }
 
 func NewSliceOfFromStringDefault[Type any](
 	separator string,
-	value ConversionT[Type],
+	value Conversion[any, Type],
 ) *SliceOfFromString[[]Type, Type] {
 
 	return NewSliceOfFromString[[]Type, Type](separator, value)
@@ -19,7 +20,7 @@ func NewSliceOfFromStringDefault[Type any](
 
 func NewSliceOfFromString[S ~[]Type, Type any](
 	separator string,
-	value ConversionT[Type],
+	value Conversion[any, Type],
 ) *SliceOfFromString[S, Type] {
 
 	result := &SliceOfFromString[S, Type]{
@@ -27,22 +28,24 @@ func NewSliceOfFromString[S ~[]Type, Type any](
 		toValue:         value,
 	}
 
-	result.ComposeConversion = ComposeConversion[S]{
-		ComposeConversionPart: result,
-	}
+	result.ComposeConvertToType.Conversion = result
+
+	//result.ComposeConvertTo = ComposeConvertTo[S]{
+	//	ComposeConversionPart: result,
+	//}
 
 	return result
 }
 
-func (this *SliceOfFromString[S, Value]) Convert(value any) (any, bool, error) {
+//func (this *SliceOfFromString[S, Value]) Convert(value any) (any, bool, error) {
+//
+//	return this.ComposeConversionPart.ConvertTo(value)
+//}
 
-	return this.ComposeConversionPart.ConvertT(value)
-}
-
-func (this *SliceOfFromString[S, Value]) ConvertT(value any) (result S, ok bool, err error) {
+func (this *SliceOfFromString[S, Value]) Convert(value string) (result S, ok bool, err error) {
 
 	var strings []string
-	strings, ok, err = this.SliceFromString.ConvertT(value)
+	strings, ok, err = this.SliceFromString.Convert(value)
 	if !ok || err != nil {
 		return result, false, err
 	}
@@ -52,9 +55,8 @@ func (this *SliceOfFromString[S, Value]) ConvertT(value any) (result S, ok bool,
 	for i, val := range strings {
 
 		var v Value
-		v, ok, err = this.toValue.ConvertT(val)
+		v, ok, err = this.toValue.Convert(val)
 		if err != nil {
-			//errs = append(errs, errors.NewWithKey(i, err))
 			errs[i] = errors.NewKey(i, err)
 			continue
 		}

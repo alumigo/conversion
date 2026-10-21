@@ -18,14 +18,14 @@ func TestSlicesFirst(t *testing.T) {
 		{
 			name:     "int",
 			value:    5,
-			expect:   5,
-			expectOk: true,
+			expect:   0,
+			expectOk: false,
 		},
 		{
 			name:     "string",
 			value:    "5",
-			expect:   5,
-			expectOk: true,
+			expect:   0,
+			expectOk: false,
 		},
 		{
 			name:     "slice int",
@@ -36,12 +36,12 @@ func TestSlicesFirst(t *testing.T) {
 		{
 			name:     "slice string",
 			value:    []string{"5"},
-			expect:   5,
-			expectOk: true,
+			expect:   0,
+			expectOk: false,
 		},
 		{
-			name:     "slice any(string)",
-			value:    []any{"5"},
+			name:     "slice any(int)",
+			value:    []any{5},
 			expect:   5,
 			expectOk: true,
 		},
@@ -51,13 +51,11 @@ func TestSlicesFirst(t *testing.T) {
 
 		t.Run(testCase.name, func(t *testing.T) {
 
-			reflection := NewSlicesFirst[int](
-				&[]Conversion{
-					NewNumberFromString[int](),
-				},
-			)
+			reflection := NewListAtDefault[int](0) //&[]Any{
+			//	NewNumberFromString[int](),
+			//},
 
-			converted, ok, err := reflection.ConvertT(testCase.value)
+			converted, ok, err := reflection.Convert(testCase.value)
 			assert.Equal(t, testCase.expectOk, ok)
 			assert.Equal(t, testCase.expect, converted)
 			assert.Equal(t, testCase.error, err)

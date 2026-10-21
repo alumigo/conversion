@@ -1,36 +1,27 @@
 package conversion
 
-import (
-	"reflect"
-
-	errors "github.com/alumigo/errors"
-)
-
-type Passthru[Value any] struct {
-	ComposeConversion[Value]
+type Passthru[F any] struct {
+	ComposeTargetType[F]
+	ComposeConvertToType[F, F]
+	ComposeAcceptType[F]
+	ComposeIterableSelf[Conversion[F, F]]
 }
 
-func NewPassthru[Value any]() *Passthru[Value] {
+func NewPassthru[F any]() *Passthru[F] {
 
-	result := &Passthru[Value]{}
-	result.ComposeConversion = ComposeConversion[Value]{
-		ComposeConversionPart: result,
-	}
+	result := &Passthru[F]{}
+	result.ComposeConvertToType.Conversion = result
+	result.ComposeIterableSelf.Conversion = result
 	return result
 }
 
-func (n *Passthru[Value]) CanConvert(value any) (ok bool) {
+//func (n *Passthru[F]) Accept(F) (ok bool) {
+//
+//	return true
+//}
 
-	_, ok = value.(Value)
-	return
-}
+func (n *Passthru[F]) Convert(value F) (res F, ok bool, _ error) {
 
-func (n *Passthru[Value]) ConvertT(value any) (res Value, ok bool, _ error) {
+	return value, true, nil
 
-	res, ok = value.(Value)
-	if ok {
-		return
-	}
-
-	return res, false, errors.NewType(reflect.TypeOf(res), reflect.TypeOf(value))
 }

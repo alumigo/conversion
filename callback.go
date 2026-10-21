@@ -2,57 +2,64 @@ package conversion
 
 type CallbackCanConvert = func(any) bool
 type CallbackToTarget[Value any] = func(any) (Value, bool)
-type CallbackConvert[Value any] = func(any, CallbackCanConvert) (Value, bool, error)
+type CallbackConvert[From any, Value any] = func(From, CallbackCanConvert) (Value, bool, error)
 
-type Callback[Value any] struct {
-	ComposeConversion[Value]
+type Callback[From any, To any] struct {
 	canConvert CallbackCanConvert
-	toTarget   CallbackToTarget[Value]
-	convert    CallbackConvert[Value]
+	toTarget   CallbackToTarget[To]
+	convert    CallbackConvert[From, To]
+
+	ComposeTargetType[To]
+	ComposeConvertToType[From, To]
+	ComposeIterableSelf[Conversion[From, To]]
 }
 
-func NewCallback[Value any](
+func NewCallback[From any, To any](
 	canConvert CallbackCanConvert,
-	toTarget CallbackToTarget[Value],
-	convert CallbackConvert[Value],
-) *Callback[Value] {
+	toTarget CallbackToTarget[To],
+	convert CallbackConvert[From, To],
+) *Callback[From, To] {
 
-	result := &Callback[Value]{
+	result := &Callback[From, To]{
 		canConvert: canConvert,
 		convert:    convert,
 		toTarget:   toTarget,
 	}
 
-	result.ComposeConversion = ComposeConversion[Value]{
-		ComposeConversionPart: result,
-	}
+	result.ComposeConvertToType.Conversion = result
+	result.ComposeIterableSelf.Conversion = result
 
 	return result
 }
 
-func (n *Callback[Value]) ToResult(value any) (any, bool) {
+//func (n *Callback[From, To]) AssertTo(value any) (any, bool) {
+//
+//	if n.toTarget != nil {
+//		result, ok := n.toTarget(value)
+//		if ok {
+//			return result, ok
+//		}
+//	}
+//
+//	result, ok := n.ComposeTo.AssertTo(value)
+//	if ok {
+//		return result, ok
+//	}
+//
+//	return nil, false
+//}
 
-	if n.toTarget != nil {
-		result, ok := n.toTarget(value)
-		if ok {
-			return result, ok
-		}
-	}
-
-	result, ok := n.ComposeConversion.ToResult(value)
-	if ok {
-		return result, ok
-	}
-
-	return nil, false
-}
-
-func (n *Callback[Value]) CanConvert(value any) bool {
+func (n *Callback[From, To]) AcceptAny(value any) bool {
 
 	return n.canConvert(value)
 }
 
-func (n *Callback[Value]) ConvertT(value any) (Value, bool, error) {
+func (n *Callback[From, To]) Accept(value From) bool {
+
+	return n.canConvert(value)
+}
+
+func (n *Callback[From, To]) Convert(value From) (To, bool, error) {
 
 	return n.convert(value, n.canConvert)
 }

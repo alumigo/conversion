@@ -1,8 +1,8 @@
 package conversion
 
-func NumberFromStringAll() []Conversion {
+func NumberFromStringAll() []ConversionAny {
 
-	return []Conversion{
+	return []ConversionAny{
 		NewNumberFromString[int](),
 		NewNumberFromString[int8](),
 		NewNumberFromString[int16](),

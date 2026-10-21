@@ -10,7 +10,7 @@ func TestSliceOfFromString(t *testing.T) {
 
 	testCases := []struct {
 		name            string
-		value           any
+		value           string
 		separator       string
 		expectCanCovert bool
 		expectValue     any
@@ -34,7 +34,7 @@ func TestSliceOfFromString(t *testing.T) {
 
 			conversion := NewSliceOfFromStringDefault[int](testCase.separator, NewNumberFromString[int]())
 
-			ok := conversion.CanConvert(testCase.value)
+			ok := conversion.AcceptAny(testCase.value)
 			assert.Equal(t, testCase.expectCanCovert, ok)
 
 			result, ok, err := conversion.Convert(testCase.value)

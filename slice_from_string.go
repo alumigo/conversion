@@ -4,9 +4,11 @@ import (
 	"strings"
 )
 
-type SliceFromString[S ~[]Type, Type string] struct {
+type SliceFromString[Slice ~[]String, String string] struct {
 	separator string
-	ComposeConversion[S]
+	//ComposeConvertTo[S]
+	ComposeTargetType[Slice]
+	ComposeConvertToType[string, Slice]
 }
 
 func NewSliceFromStringDefault(separator string) *SliceFromString[[]string, string] {
@@ -19,38 +21,39 @@ func NewSliceFromString[S ~[]Type, Type string](separator string) *SliceFromStri
 	result := &SliceFromString[S, Type]{
 		separator: separator,
 	}
-	result.ComposeConversion = ComposeConversion[S]{
-		ComposeConversionPart: result,
-	}
+	result.ComposeConvertToType.Conversion = result
+	//result.ComposeConvertTo = ComposeConvertTo[S]{
+	//	ComposeConversionPart: result,
+	//}
 	return result
 }
 
-func (this *SliceFromString[S, Type]) CanConvert(value any) (ok bool) {
+func (this *SliceFromString[Slice, String]) AcceptAny(value any) (ok bool) {
 	_, ok = value.(string)
 	return ok
 }
 
-func (this *SliceFromString[S, Type]) Convert(value any) (any, bool, error) {
+//func (this *SliceFromString[Slice, String]) ConvertAny(value any) (any, bool, error) {
+//
+//	return this.Convert(value)
+//}
 
-	return this.ConvertT(value)
-}
+func (this *SliceFromString[Slice, String]) Convert(value string) (Slice, bool, error) {
 
-func (this *SliceFromString[S, Type]) ConvertT(value any) (S, bool, error) {
-
-	if !this.CanConvert(value) {
+	if !this.AcceptAny(value) {
 		return nil, false, nil
 	}
 
-	str := value.(string)
-	if len(str) == 0 {
-		return nil, false, nil
+	if len(value) == 0 {
+		var s Slice
+		return s, true, nil
 	}
 
-	parts := strings.Split(str, this.separator)
-	results := make(S, len(parts))
+	parts := strings.Split(value, this.separator)
+	results := make(Slice, len(parts))
 
 	for i, part := range parts {
-		results[i] = Type(part)
+		results[i] = String(part)
 	}
 
 	return results, true, nil

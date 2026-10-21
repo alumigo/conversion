@@ -1,12 +1,100 @@
 package conversion
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
 
-func TestNewBooleanFromString(t *testing.T) {
+func TestBooleanFromStringCompatibility(t *testing.T) {
+
+	var _ ConversionAny = NewBooleanFromStringDefault()
+	var _ SourceAny = NewBooleanFromStringDefault()
+	var _ Source[string] = NewBooleanFromStringDefault()
+	var _ TargetAny = NewBooleanFromStringDefault()
+	var _ Target[bool] = NewBooleanFromStringDefault()
+	var _ Conversion[string, bool] = NewBooleanFromStringDefault()
+}
+
+func TestBooleanFromStringIntegrity(t *testing.T) {
+
+	result := NewBooleanFromStringDefault()
+
+	{
+		iterate := slices.Collect(result.IterateAny)
+		assert.Equal(t, 1, len(iterate))
+		assert.Equal(t, result, iterate[0])
+
+	}
+	{
+		iterate := slices.Collect(result.Iterate)
+		assert.Equal(t, 1, len(iterate))
+		assert.Equal(t, result, iterate[0])
+	}
+
+	{
+		assert.Equal(t, false, result.ZeroTarget())
+		assert.Equal(t, false, result.ZeroTargetAny())
+	}
+}
+
+func TestBooleanFromStringAssert(t *testing.T) {
+
+	testCases := []struct {
+		name           string
+		value          any
+		expectValue    bool
+		expectValueAny any
+		expectOk       bool
+	}{
+		{
+			name:           "true",
+			value:          true,
+			expectValue:    true,
+			expectValueAny: true,
+			expectOk:       true,
+		},
+		{
+			name:           "false",
+			value:          false,
+			expectValue:    false,
+			expectValueAny: false,
+			expectOk:       true,
+		},
+		{
+			name:           "1",
+			value:          1,
+			expectValue:    false,
+			expectValueAny: false,
+			expectOk:       false,
+		},
+	}
+
+	for _, testCase := range testCases {
+
+		t.Run(testCase.name, func(t *testing.T) {
+
+			result := NewBooleanFromStringDefault()
+
+			{
+				converted, ok := result.ToTarget(testCase.value)
+				assert.Equal(t, testCase.expectOk, ok)
+				assert.Equal(t, testCase.expectValue, converted)
+			}
+
+			{
+				converted, ok := result.ToTargetAny(testCase.value)
+				assert.Equal(t, testCase.expectOk, ok)
+				assert.Equal(t, testCase.expectValueAny, converted)
+			}
+
+		})
+	}
+
+}
+
+func TestBooleanFromString(t *testing.T) {
 
 	testCases := []struct {
 		name        string
@@ -145,11 +233,11 @@ func TestNewBooleanFromString(t *testing.T) {
 			converter := NewBooleanFromStringDefault()
 
 			// Test CanConvert
-			canConvert := converter.CanConvert(testCase.value)
+			canConvert := converter.AcceptAny(testCase.value)
 			assert.Equal(t, testCase.canConvert, canConvert)
 
 			// Test ConvertT
-			result, ok, err := converter.ConvertT(testCase.value)
+			result, ok, err := converter.ConvertAny(testCase.value)
 			assert.Equal(t, testCase.expectValue, result)
 			assert.Equal(t, testCase.expectOk, ok)
 			assert.Equal(t, testCase.expectError, err)

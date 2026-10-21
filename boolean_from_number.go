@@ -6,19 +6,25 @@ import "github.com/alumigo/number"
 // converts numeric inputs to boolean values
 // 1 = true, otherwise = false
 type BooleanFromNumber struct {
-	ComposeConversion[bool]
+	ComposeConvertAnyDirect[bool]
+	ComposeTargetType[bool]
+	ComposeIterableSelf[Conversion[any, bool]]
 }
 
-func NewBooleanFromNumber() ConversionT[bool] {
+func NewBooleanFromNumber() *BooleanFromNumber {
 
 	result := &BooleanFromNumber{}
-	result.ComposeConversion = ComposeConversion[bool]{
-		ComposeConversionPart: result,
-	}
+	result.ComposeConvertAnyDirect.Conversion = result
+	result.ComposeIterableSelf.Conversion = result
 	return result
 }
 
-func (n *BooleanFromNumber) CanConvert(value any) (ok bool) {
+func (n *BooleanFromNumber) AcceptAny(value any) (ok bool) {
+
+	return n.Accept(value)
+}
+
+func (n *BooleanFromNumber) Accept(value any) (ok bool) {
 
 	switch value.(type) {
 	case int,
@@ -35,10 +41,9 @@ func (n *BooleanFromNumber) CanConvert(value any) (ok bool) {
 	default:
 		return false
 	}
-
 }
 
-func (n *BooleanFromNumber) ConvertBoolean[T number.Number](value T) (result bool, ok bool, err error) {
+func (n *BooleanFromNumber) ConvertNumber[T number.Number](value T) (result bool, ok bool, err error) {
 
 	switch value {
 	case 1:
@@ -50,29 +55,29 @@ func (n *BooleanFromNumber) ConvertBoolean[T number.Number](value T) (result boo
 	}
 }
 
-func (n *BooleanFromNumber) ConvertT(value any) (result bool, ok bool, err error) {
+func (n *BooleanFromNumber) Convert(value any) (result bool, ok bool, err error) {
 
 	switch asserted := value.(type) {
 	case int:
-		return n.ConvertBoolean[int](asserted)
+		return n.ConvertNumber[int](asserted)
 	case int8:
-		return n.ConvertBoolean[int8](asserted)
+		return n.ConvertNumber[int8](asserted)
 	case int16:
-		return n.ConvertBoolean[int16](asserted)
+		return n.ConvertNumber[int16](asserted)
 	case int32:
-		return n.ConvertBoolean[int32](asserted)
+		return n.ConvertNumber[int32](asserted)
 	case int64:
-		return n.ConvertBoolean[int64](asserted)
+		return n.ConvertNumber[int64](asserted)
 	case uint:
-		return n.ConvertBoolean[uint](asserted)
+		return n.ConvertNumber[uint](asserted)
 	case uint8:
-		return n.ConvertBoolean[uint8](asserted)
+		return n.ConvertNumber[uint8](asserted)
 	case uint16:
-		return n.ConvertBoolean[uint16](asserted)
+		return n.ConvertNumber[uint16](asserted)
 	case uint32:
-		return n.ConvertBoolean[uint32](asserted)
+		return n.ConvertNumber[uint32](asserted)
 	case uint64:
-		return n.ConvertBoolean[uint64](asserted)
+		return n.ConvertNumber[uint64](asserted)
 	}
 
 	return false, false, nil

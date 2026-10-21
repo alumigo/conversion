@@ -17,7 +17,7 @@ func TestJsonUnmarshaler(t *testing.T) {
 		name  string
 		value any
 
-		conversion Conversion
+		conversion Conversion[any, *time.Time]
 
 		expectCanConvert any
 		expectValue      any
@@ -46,12 +46,13 @@ func TestJsonUnmarshaler(t *testing.T) {
 
 		t.Run(tc.name, func(t *testing.T) {
 
+			assert.Equal(t, tc.expectTarget, tc.conversion.ZeroTarget())
+			assert.Equal(t, tc.expectCanConvert, tc.conversion.Accept(tc.value))
+
 			result, ok, err := tc.conversion.Convert(tc.value)
 			assert.Equal(t, tc.expectValue, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err)
-			assert.Equal(t, tc.expectTarget, tc.conversion.Result())
-			assert.Equal(t, tc.expectCanConvert, tc.conversion.CanConvert(tc.value))
 
 		})
 	}
