@@ -14,6 +14,7 @@ func TestConversionsCompatibility(t *testing.T) {
 	var _ Source[any] = Conversions[any, string]{}
 	var _ Target[string] = Conversions[any, string]{}
 	var _ Conversion[any, string] = Conversions[any, string]{}
+	var _ List[any, string] = &Conversions[any, string]{}
 }
 
 func TestConversionsIntegrity(t *testing.T) {
