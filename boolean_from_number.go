@@ -9,6 +9,7 @@ type BooleanFromNumber struct {
 	ComposeConvertAnyDirect[bool]
 	ComposeTargetType[bool]
 	ComposeIterableSelf[Conversion[any, bool]]
+	ComposeAcceptAnyToAny
 }
 
 func NewBooleanFromNumber() *BooleanFromNumber {
@@ -16,12 +17,8 @@ func NewBooleanFromNumber() *BooleanFromNumber {
 	result := &BooleanFromNumber{}
 	result.ComposeConvertAnyDirect.Conversion = result
 	result.ComposeIterableSelf.Conversion = result
+	result.ComposeAcceptAnyToAny.Conversion = result
 	return result
-}
-
-func (n *BooleanFromNumber) AcceptAny(value any) (ok bool) {
-
-	return n.Accept(value)
 }
 
 func (n *BooleanFromNumber) Accept(value any) (ok bool) {

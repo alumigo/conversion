@@ -1,15 +1,12 @@
 package conversion
 
-//var jsonMemoize []ConversionAny
-
 func Json() []ConversionAny {
 
-	//if jsonMemoize != nil {
-	//	return jsonMemoize
-	//}
-
 	return []ConversionAny{
+		// direct set
+		NewAssert[bool](),
 		NewAssert[string](),
+
 		// integer
 		NewInteger[int](),
 		NewInteger[int8](),

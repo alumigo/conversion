@@ -2,7 +2,6 @@ package conversion
 
 type PointerDereference[Value any] struct {
 	conversion Conversion[*Value, *Value]
-	//ComposeConvertTo[Value]
 
 	ComposeTargetType[*Value]
 	ComposeConvertToType[*Value, Value]
@@ -17,9 +16,6 @@ func NewPointerDereference[Value any](
 	}
 	result.ComposeConvertToType.Conversion = result
 
-	//result.ComposeConvertTo = ComposeConvertTo[Value]{
-	//	ComposeConversionPart: result,
-	//}
 	return result
 
 }

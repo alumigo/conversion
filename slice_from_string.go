@@ -4,11 +4,12 @@ import (
 	"strings"
 )
 
-type SliceFromString[Slice ~[]String, String string] struct {
+type SliceFromString[ST ~[]T, T string] struct {
 	separator string
-	//ComposeConvertTo[S]
-	ComposeTargetType[Slice]
-	ComposeConvertToType[string, Slice]
+	ComposeTargetType[ST]
+	ComposeConvertToType[string, ST]
+	ComposeAcceptType[string]
+	ComposeIterableSelf[Conversion[string, ST]]
 }
 
 func NewSliceFromStringDefault(separator string) *SliceFromString[[]string, string] {
@@ -22,38 +23,23 @@ func NewSliceFromString[S ~[]Type, Type string](separator string) *SliceFromStri
 		separator: separator,
 	}
 	result.ComposeConvertToType.Conversion = result
-	//result.ComposeConvertTo = ComposeConvertTo[S]{
-	//	ComposeConversionPart: result,
-	//}
+	result.ComposeIterableSelf.Conversion = result
+
 	return result
 }
 
-func (this *SliceFromString[Slice, String]) AcceptAny(value any) (ok bool) {
-	_, ok = value.(string)
-	return ok
-}
-
-//func (this *SliceFromString[Slice, String]) ConvertAny(value any) (any, bool, error) {
-//
-//	return this.Convert(value)
-//}
-
-func (this *SliceFromString[Slice, String]) Convert(value string) (Slice, bool, error) {
-
-	if !this.AcceptAny(value) {
-		return nil, false, nil
-	}
+func (this *SliceFromString[ST, T]) Convert(value string) (ST, bool, error) {
 
 	if len(value) == 0 {
-		var s Slice
+		var s ST
 		return s, true, nil
 	}
 
 	parts := strings.Split(value, this.separator)
-	results := make(Slice, len(parts))
+	results := make(ST, len(parts))
 
 	for i, part := range parts {
-		results[i] = String(part)
+		results[i] = T(part)
 	}
 
 	return results, true, nil

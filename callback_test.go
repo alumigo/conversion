@@ -1,6 +1,7 @@
 package conversion
 
 import (
+	"slices"
 	"strconv"
 	"testing"
 
@@ -35,6 +36,112 @@ func TestCallbackCompatibility(t *testing.T) {
 	var _ TargetAny = callback
 	var _ Target[int] = callback
 	var _ Conversion[string, int] = callback
+}
+
+func TestCallbackIntegrity(t *testing.T) {
+
+	result := NewCallback[string, int](
+		func(value any) bool {
+			return true
+		},
+		func(value any) (int, bool) {
+
+			v, ok := value.(int)
+			return v, ok
+		},
+		func(value string, canConvert CallbackCanConvert) (int, bool, error) {
+
+			if !canConvert(value) {
+				return 0, false, nil
+			}
+
+			v, err := strconv.Atoi(value)
+			return v, err == nil, err
+		},
+	)
+
+	{
+		iterate := slices.Collect(result.IterateAny)
+		assert.Equal(t, 1, len(iterate))
+		assert.Equal(t, result, iterate[0])
+
+	}
+	{
+		iterate := slices.Collect(result.Iterate)
+		assert.Equal(t, 1, len(iterate))
+		assert.Equal(t, result, iterate[0])
+	}
+
+	{
+		assert.Equal(t, 0, result.ZeroTarget())
+		assert.Equal(t, 0, result.ZeroTargetAny())
+	}
+}
+
+func TestCallbackTarget(t *testing.T) {
+
+	testCases := []struct {
+		name           string
+		value          any
+		expectValue    any
+		expectValueAny any
+		expectOk       bool
+	}{
+		{
+			name:           "int 1",
+			value:          1,
+			expectValue:    1,
+			expectValueAny: 1,
+			expectOk:       true,
+		},
+		{
+			name:           "str 1",
+			value:          "1",
+			expectValue:    0,
+			expectValueAny: 0,
+			expectOk:       false,
+		},
+	}
+
+	for _, testCase := range testCases {
+
+		t.Run(testCase.name, func(t *testing.T) {
+
+			result := NewCallback[string, int](
+				func(value any) bool {
+					return true
+				},
+				func(value any) (int, bool) {
+
+					v, ok := value.(int)
+					return v, ok
+				},
+				func(value string, canConvert CallbackCanConvert) (int, bool, error) {
+
+					if !canConvert(value) {
+						return 0, false, nil
+					}
+
+					v, err := strconv.Atoi(value)
+					return v, err == nil, err
+				},
+			)
+
+			{
+				converted, ok := result.ToTarget(testCase.value)
+				assert.Equal(t, testCase.expectOk, ok)
+				assert.Equal(t, testCase.expectValue, converted)
+			}
+
+			{
+				converted, ok := result.ToTargetAny(testCase.value)
+				assert.Equal(t, testCase.expectOk, ok)
+				assert.Equal(t, testCase.expectValueAny, converted)
+			}
+
+		})
+	}
+
 }
 
 func TestCallback(t *testing.T) {

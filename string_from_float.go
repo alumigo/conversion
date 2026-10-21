@@ -1,17 +1,14 @@
 package conversion
 
 import (
-	"github.com/alumigo/errors"
-
-	"reflect"
 	"strconv"
 )
 
 type StringFromFloat struct {
-	//ComposeConvertTo[string]
 	ComposeConvertToType[any, string]
 	ComposeTargetType[string]
 	ComposeIterableSelf[Conversion[any, string]]
+	ComposeAcceptAnyToAny
 	precision int
 }
 
@@ -27,19 +24,14 @@ func NewStringFromFloat(
 	result := &StringFromFloat{
 		precision: precision,
 	}
-	//result.ComposeConvertTo = ComposeConvertTo[string]{
-	//	ComposeConversionPart: result,
-	//}
+
 	result.ComposeIterableSelf.Conversion = result
 	result.ComposeConvertToType.Conversion = result
+	result.ComposeAcceptAnyToAny.Conversion = result
 
 	return result
 }
 
-func (n *StringFromFloat) AcceptAny(value any) bool {
-
-	return n.Accept(value)
-}
 func (n *StringFromFloat) Accept(value any) bool {
 
 	switch value.(type) {
@@ -61,5 +53,5 @@ func (n *StringFromFloat) Convert(value any) (result string, ok bool, err error)
 		return strconv.FormatFloat(float64(asserted), 'f', n.precision, 64), true, nil
 	}
 
-	return result, false, errors.NewType(reflect.TypeOf(result), reflect.TypeOf(value))
+	return
 }

@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestBooleanCompatibility(t *testing.T) {
+func TestBooleanFromNumberCompatibility(t *testing.T) {
 
 	var _ ConversionAny = NewBooleanFromNumber()
 	var _ SourceAny = NewBooleanFromNumber()
@@ -17,7 +17,7 @@ func TestBooleanCompatibility(t *testing.T) {
 	var _ Conversion[any, bool] = NewBooleanFromNumber()
 }
 
-func TestBooleanIntegrity(t *testing.T) {
+func TestBooleanFromNumberIntegrity(t *testing.T) {
 
 	result := NewBooleanFromNumber()
 
@@ -39,7 +39,7 @@ func TestBooleanIntegrity(t *testing.T) {
 	}
 }
 
-func TestBooleanFromNumberAssert(t *testing.T) {
+func TestBooleanFromNumberTarget(t *testing.T) {
 
 	testCases := []struct {
 		name           string

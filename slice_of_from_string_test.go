@@ -6,6 +6,16 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestSliceOfFromStringCompatibility(t *testing.T) {
+
+	var _ ConversionAny = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
+	var _ SourceAny = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
+	var _ TargetAny = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
+	var _ Source[string] = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
+	var _ Target[[]int] = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
+	var _ Conversion[string, []int] = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
+}
+
 func TestSliceOfFromString(t *testing.T) {
 
 	testCases := []struct {

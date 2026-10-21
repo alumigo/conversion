@@ -32,23 +32,6 @@ func NewCallback[From any, To any](
 	return result
 }
 
-//func (n *Callback[From, To]) AssertTo(value any) (any, bool) {
-//
-//	if n.toTarget != nil {
-//		result, ok := n.toTarget(value)
-//		if ok {
-//			return result, ok
-//		}
-//	}
-//
-//	result, ok := n.ComposeTo.AssertTo(value)
-//	if ok {
-//		return result, ok
-//	}
-//
-//	return nil, false
-//}
-
 func (n *Callback[From, To]) AcceptAny(value any) bool {
 
 	return n.canConvert(value)

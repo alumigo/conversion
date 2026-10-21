@@ -4,15 +4,18 @@ import errors "github.com/alumigo/errors"
 
 type SliceOfFromString[S ~[]Type, Type any] struct {
 	SliceFromString[[]string, string]
-	toValue Conversion[any, Type]
+	toValue ConversionAny
 
-	//ComposeConvertTo[S]
 	ComposeConvertToType[string, S]
+
+	ComposeTargetType[S]
+	ComposeAcceptType[string]
+	ComposeIterableSelf[Conversion[string, S]]
 }
 
 func NewSliceOfFromStringDefault[Type any](
 	separator string,
-	value Conversion[any, Type],
+	value ConversionAny,
 ) *SliceOfFromString[[]Type, Type] {
 
 	return NewSliceOfFromString[[]Type, Type](separator, value)
@@ -20,7 +23,7 @@ func NewSliceOfFromStringDefault[Type any](
 
 func NewSliceOfFromString[S ~[]Type, Type any](
 	separator string,
-	value Conversion[any, Type],
+	value ConversionAny,
 ) *SliceOfFromString[S, Type] {
 
 	result := &SliceOfFromString[S, Type]{
@@ -30,17 +33,8 @@ func NewSliceOfFromString[S ~[]Type, Type any](
 
 	result.ComposeConvertToType.Conversion = result
 
-	//result.ComposeConvertTo = ComposeConvertTo[S]{
-	//	ComposeConversionPart: result,
-	//}
-
 	return result
 }
-
-//func (this *SliceOfFromString[S, Value]) Convert(value any) (any, bool, error) {
-//
-//	return this.ComposeConversionPart.ConvertTo(value)
-//}
 
 func (this *SliceOfFromString[S, Value]) Convert(value string) (result S, ok bool, err error) {
 
@@ -55,7 +49,9 @@ func (this *SliceOfFromString[S, Value]) Convert(value string) (result S, ok boo
 	for i, val := range strings {
 
 		var v Value
-		v, ok, err = this.toValue.Convert(val)
+		//converted, ok, err := ConvertAnyToTarget[T](this.Conversion, item)
+		//v, ok, err = this.toValue.Convert(val)
+		v, ok, err = ConvertAnyToTarget[Value](this.toValue, val)
 		if err != nil {
 			errs[i] = errors.NewKey(i, err)
 			continue

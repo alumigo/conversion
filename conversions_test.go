@@ -168,7 +168,7 @@ func TestConversions(t *testing.T) {
 			name: "constructor same type",
 			conversion: Conversions[any, int]{
 				NewNumber[int](),
-				NewNumberFromString[int](),
+				NewWrapFromAny[string, int](NewNumberFromString[int]()),
 			},
 			value:            1,
 			expectCanConvert: true,
@@ -180,7 +180,7 @@ func TestConversions(t *testing.T) {
 			name: "constructor convert",
 			conversion: Conversions[any, int]{
 				NewNumber[int](),
-				NewNumberFromString[int](),
+				NewWrapFromAny[string, int](NewNumberFromString[int]()),
 			},
 			value:            "1",
 			expectCanConvert: true,

@@ -13,16 +13,12 @@ const (
 )
 
 type ListAt[Type any] struct {
-	//convertibles []Conversion
-	conversions ConversionAny
-	//ComposeConvertTo[Value]
 	ComposeConvertToType[any, Type]
-
 	ComposeTargetType[Type]
-	//ComposeAcceptAssertAny[Type]
 	ComposeIterableSelf[Conversion[any, Type]]
 
-	index int
+	conversions ConversionAny
+	index       int
 }
 
 func NewListAtDefault[Type any](

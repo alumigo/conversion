@@ -5,7 +5,6 @@ import (
 )
 
 type StringFromInteger struct {
-	//ComposeConvertTo[string]
 	ComposeConvertToType[any, string]
 	ComposeTargetType[string]
 	ComposeIterableSelf[Conversion[any, string]]
@@ -14,9 +13,7 @@ type StringFromInteger struct {
 func NewStringFromInteger() *StringFromInteger {
 
 	result := &StringFromInteger{}
-	//result.ComposeConvertTo = ComposeConvertTo[string]{
-	//	ComposeConversionPart: result,
-	//}
+
 	result.ComposeConvertToType.Conversion = result
 	result.ComposeIterableSelf.Conversion = result
 

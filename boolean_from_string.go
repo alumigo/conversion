@@ -80,19 +80,6 @@ func (this *BooleanFromString) SetFalse(values []string) {
 	this.Set(values, false)
 }
 
-//func (this *BooleanFromString) IsCompatibleFromAny(value any) bool {
-//
-//	switch value.(type) {
-//	case string:
-//		return true
-//	case bool:
-//		return true
-//	default:
-//		return false
-//	}
-//
-//}
-
 func (this *BooleanFromString) Set(values []string, bool bool) {
 
 	for _, key := range values {

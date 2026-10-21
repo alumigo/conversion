@@ -1,12 +1,12 @@
 package conversion
 
-type ComposeAcceptAnyToAny[To any] struct {
+type ComposeAcceptAnyToAny struct {
 	Conversion interface {
 		Accept(any) bool
 	}
 }
 
-func (this ComposeAcceptAnyToAny[Type]) AcceptAny(value any) (ok bool) {
+func (this ComposeAcceptAnyToAny) AcceptAny(value any) (ok bool) {
 
 	return this.Conversion.Accept(value)
 }

@@ -2,19 +2,11 @@ package conversion
 
 import "github.com/alumigo/errors"
 
-//	type WrapAssertTargetAny interface {
-//		CanConvert(any) bool
-//		//AssertTo(any) (any, bool)
-//		Convert(any) (any, bool, error)
-//	}
 type WrapAssertTarget[From any, To any] struct {
-
-	// TODO NARROW DOWN TYPE
 	ConversionAny ConversionAny
 	ComposeConvertToType[From, To]
 	ComposeIterableSelf[Conversion[From, To]]
 	ComposeAcceptAnyToType[From]
-	//ComposeTo[To]
 }
 
 func NewWrapAssertTarget[From any, To any](
@@ -35,15 +27,22 @@ func NewWrapAssertTarget[From any, To any](
 		return nil, false
 	}
 
-	ok = conversion.AcceptAny(source)
-	if !ok {
-		return nil, false
+	// check if From is any
+	// skip accept if From is any
+	sourceAny := any(nil) == any(source)
+	if !sourceAny {
+		ok = conversion.AcceptAny(source)
+		if !ok {
+			return nil, false
+		}
 	}
 
 	result := &WrapAssertTarget[From, To]{
 		ConversionAny: conversion,
 	}
 	result.ComposeAcceptAnyToType.Conversion = result
+	result.ComposeIterableSelf.Conversion = result
+	result.ComposeConvertToType.Conversion = result
 
 	return result, true
 
@@ -101,10 +100,10 @@ func (this *WrapAssertTarget[From, To]) Convert(value From) (result To, ok bool,
 		return result, false, err
 	}
 
-	result, ok = converted.(To)
-	if ok {
-		return result, ok, nil
-	}
+	//result, ok = converted.(To)
+	//if ok {
+	//	return result, ok, nil
+	//}
 
 	var target any
 	target, ok = this.ConversionAny.ToTargetAny(converted)

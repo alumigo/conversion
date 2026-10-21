@@ -5,14 +5,10 @@ import (
 )
 
 type JsonUnmarshaler[Value json.Unmarshaler] struct {
-	//ComposeConvertTo[Value]
 	Marshal   func(any) ([]byte, error)
 	Unmarshal func() Value
 	ComposeIterableSelf[Conversion[any, Value]]
 	ComposeTargetType[Value]
-	//ComposeIsCompatibleFromType[Value]
-
-	//ComposeConvertAny[any, Value]
 }
 
 func NewJsonUnmarshaler[Value json.Unmarshaler](
@@ -25,24 +21,8 @@ func NewJsonUnmarshaler[Value json.Unmarshaler](
 		Marshal:   marshal,
 	}
 
-	//result.ComposeConvertTo = ComposeConvertTo[Value]{
-	//	ComposeConversionPart: result,
-	//}
-
-	//result.ComposeConvertAny.Conversion = result
-
 	return result
 }
-
-//func (this *JsonUnmarshaler[Value]) IsCompatibleFromAny(value any) bool {
-//
-//	return true
-//}
-//
-//func (this *JsonUnmarshaler[Value]) IsCompatibleFrom(to Value) bool {
-//
-//	return true
-//}
 
 func (this *JsonUnmarshaler[Value]) Accept(any) bool {
 

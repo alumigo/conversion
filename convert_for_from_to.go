@@ -12,13 +12,6 @@ func ConvertFromAny[From any, To any](
 		return translator.Convert(asserted)
 	}
 
-	//switch asserted := from.(type) {
-	////case To:
-	////	return asserted, true, nil
-	//case From:
-	//	return translator.Convert(asserted)
-	//}
-
 	var to To
 	return to, false, nil
 }

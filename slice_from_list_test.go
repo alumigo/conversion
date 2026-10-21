@@ -55,7 +55,7 @@ func TestArrayToSlice(t *testing.T) {
 			name: "[]any to []int, mixed",
 			conversion: NewSliceFromList[[]int](
 				Conversions[any, int]{
-					NewNumberFromString[int](),
+					NewWrapFromAny[string, int](NewNumberFromString[int]()),
 					NewWrapFromAny[int, int](NewPassthru[int]()),
 				},
 			),
@@ -68,7 +68,7 @@ func TestArrayToSlice(t *testing.T) {
 			name: "[5]string to []int",
 			conversion: NewSliceFromList[[]int](
 				Conversions[any, int]{
-					NewNumberFromString[int](),
+					NewWrapFromAny[string, int](NewNumberFromString[int]()),
 					//NewArrayToSlice[[]int](NewNumberFromString[int]()),
 				},
 				/*, SliceIteratorReflect*/
@@ -91,7 +91,7 @@ func TestArrayToSlice(t *testing.T) {
 			conversion: NewSliceFromList[[]int](
 				Conversions[any, int]{
 					NewWrapFromAny[int, int](NewPassthru[int]()),
-					NewNumberFromString[int](),
+					NewWrapFromAny[string, int](NewNumberFromString[int]()),
 				},
 			),
 			value:      [5]any{1, "2", 3, "4", 5},
@@ -104,7 +104,7 @@ func TestArrayToSlice(t *testing.T) {
 			conversion: NewSliceFromList[[]int](
 				Conversions[any, int]{
 					NewWrapFromAny[int, int](NewPassthru[int]()),
-					NewNumberFromString[int](),
+					NewWrapFromAny[string, int](NewNumberFromString[int]()),
 				},
 			),
 			value:      1,

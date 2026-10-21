@@ -9,23 +9,20 @@ type Number[Value number.Number] struct {
 	ComposeConvertToType[any, Value]
 	conversion func(value any) (Value, error)
 	ComposeIterableSelf[Conversion[any, Value]]
+	ComposeAcceptAnyToAny
 }
 
 func NewNumber[Value number.Number]() *Number[Value] {
 
-	result := &Number[Value]{}
+	result := &Number[Value]{
+		conversion: number.ToNumberFactory[Value](false),
+	}
 
 	result.ComposeConvertToType.Conversion = result
 	result.ComposeIterableSelf.Conversion = result
-
-	result.conversion = number.ToNumberFactory[Value](false)
+	result.ComposeAcceptAnyToAny.Conversion = result
 
 	return result
-}
-
-func (n *Number[Value]) AcceptAny(value any) bool {
-
-	return n.Accept(value)
 }
 
 func (n *Number[Value]) Accept(value any) bool {

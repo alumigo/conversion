@@ -15,11 +15,6 @@ func NewPassthru[F any]() *Passthru[F] {
 	return result
 }
 
-//func (n *Passthru[F]) Accept(F) (ok bool) {
-//
-//	return true
-//}
-
 func (n *Passthru[F]) Convert(value F) (res F, ok bool, _ error) {
 
 	return value, true, nil

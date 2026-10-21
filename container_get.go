@@ -6,11 +6,9 @@ import "github.com/alumigo/container"
 // convert .Get() value from an interface container.Get
 // or directly convert given value as fallback
 type ContainerGet[T any] struct {
-	//ComposeConvertFromTo[any, container.Get, bool]
 	ComposeTargetType[bool]
-
 	ComposeIterableSelf[Conversion[container.Get, T]]
-	//ComposeConvertTo[T]
+
 	Value ConversionAny
 }
 
@@ -45,12 +43,6 @@ func (this *ContainerGet[T]) ConvertAny(value any) (any, bool, error) {
 
 	return nil, false, nil
 }
-
-//func (this *ContainerGet[T]) ConvertFrom(value container.Get) (any, bool, error) {
-//
-//	return this.ConvertFromTo(value)
-//
-//}
 
 func (this *ContainerGet[T]) Convert(value container.Get) (T, bool, error) {
 
