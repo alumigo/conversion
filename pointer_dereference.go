@@ -1,35 +1,42 @@
 package conversion
 
-type PointerDereference[Value any] struct {
-	conversion Conversion[*Value, *Value]
+type PointerDereference[From, Value any] struct {
+	conversion Conversion[From, *Value]
 
-	ComposeTargetType[*Value]
-	ComposeConvertToType[*Value, Value]
+	ComposeTargetType[Value]
+	ComposeConvertToType[From, Value]
+	ComposeIterableSelf[Conversion[From, Value]]
 }
 
-func NewPointerDereference[Value any](
-	conversion Conversion[*Value, *Value],
-) *PointerDereference[Value] {
+func NewPointerDereference[From, Value any](
+	conversion Conversion[From, *Value],
+) *PointerDereference[From, Value] {
 
-	result := &PointerDereference[Value]{
+	result := &PointerDereference[From, Value]{
 		conversion: conversion,
 	}
 	result.ComposeConvertToType.Conversion = result
+	result.ComposeIterableSelf.Conversion = result
 
 	return result
 
 }
 
-func (n *PointerDereference[Value]) AcceptAny(value any) bool {
+func (this *PointerDereference[From, Value]) Accept(value From) bool {
 
-	return n.conversion.AcceptAny(value)
+	return this.conversion.Accept(value)
 }
 
-func (n *PointerDereference[Value]) Convert(value *Value) (Value, bool, error) {
+func (this *PointerDereference[From, Value]) AcceptAny(value any) bool {
+
+	return this.conversion.AcceptAny(value)
+}
+
+func (this *PointerDereference[From, Value]) Convert(value From) (Value, bool, error) {
 
 	var result Value
 
-	ptrResult, ok, err := n.conversion.Convert(value)
+	ptrResult, ok, err := this.conversion.Convert(value)
 	if !ok || err != nil {
 
 		return result, ok, err

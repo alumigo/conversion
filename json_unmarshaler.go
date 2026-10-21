@@ -39,6 +39,7 @@ func (this *JsonUnmarshaler[Value]) ConvertAny(value any) (any, bool, error) {
 	return this.Convert(value)
 
 }
+
 func (this *JsonUnmarshaler[Value]) Convert(value any) (result Value, _ bool, err error) {
 
 	var data []byte
