@@ -11,10 +11,10 @@ func TestContainerGetCompatibility(t *testing.T) {
 
 	var _ ConversionAny = NewContainerGet[bool](NewBooleanFromNumber())
 	var _ SourceAny = NewContainerGet[bool](NewBooleanFromNumber())
-	var _ Source[container.Get] = NewContainerGet[bool](NewBooleanFromNumber())
+	var _ Source[container.GetAny] = NewContainerGet[bool](NewBooleanFromNumber())
 	var _ TargetAny = NewContainerGet[bool](NewBooleanFromNumber())
 	var _ Target[bool] = NewContainerGet[bool](NewBooleanFromNumber())
-	var _ Conversion[container.Get, bool] = NewContainerGet[bool](NewBooleanFromNumber())
+	var _ Conversion[container.GetAny, bool] = NewContainerGet[bool](NewBooleanFromNumber())
 }
 
 func TestContainerGet(t *testing.T) {
