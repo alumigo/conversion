@@ -1,11 +1,25 @@
 package conversion
 
-import "github.com/gookit/goutil/arrutil"
+func FilterResultFromValue[T ~[]C, C ConversionAny](
+	conversion T,
+	value any,
+	extraFilter func(ConversionAny, any) bool,
+) T {
 
-func FilterResult[T ~[]C, C ConversionAny](conversion T, value any) T {
+	results := make(T, 0, len(conversion))
 
-	return arrutil.Filter(conversion, func(input C) bool {
+	for _, conv := range conversion {
 
-		return IsTarget(input, value)
-	})
+		if IsTarget(conv, value) {
+			results = append(results, conv)
+			continue
+		}
+
+		if extraFilter != nil && extraFilter(conv, value) {
+			results = append(results, conv)
+			continue
+		}
+	}
+
+	return results
 }

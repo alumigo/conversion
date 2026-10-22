@@ -21,6 +21,8 @@ func NewJsonUnmarshaler[Value json.Unmarshaler](
 		Marshal:   marshal,
 	}
 
+	result.ComposeIterableSelf.Conversion = result
+
 	return result
 }
 

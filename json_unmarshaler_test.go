@@ -2,12 +2,46 @@ package conversion
 
 import (
 	"encoding/json"
+	"slices"
 	"testing"
 	"time"
 
 	"github.com/alumigo/function"
 	"github.com/stretchr/testify/assert"
 )
+
+func TestJsonUnmarshalerCompatibility(t *testing.T) {
+
+	var _ ConversionAny = NewJsonUnmarshaler[*time.Time](function.New[time.Time], json.Marshal)
+	var _ SourceAny = NewJsonUnmarshaler[*time.Time](function.New[time.Time], json.Marshal)
+	var _ TargetAny = NewJsonUnmarshaler[*time.Time](function.New[time.Time], json.Marshal)
+	var _ Source[any] = NewJsonUnmarshaler[*time.Time](function.New[time.Time], json.Marshal)
+	var _ Target[*time.Time] = NewJsonUnmarshaler[*time.Time](function.New[time.Time], json.Marshal)
+	var _ Conversion[any, *time.Time] = NewJsonUnmarshaler[*time.Time](function.New[time.Time], json.Marshal)
+}
+
+func TestJsonUnmarshalerIntegrity(t *testing.T) {
+
+	result := NewJsonUnmarshaler[*time.Time](function.New[time.Time], json.Marshal)
+
+	{
+		iterate := slices.Collect(result.IterateAny)
+		assert.Equal(t, 1, len(iterate))
+		assert.Equal(t, result, iterate[0])
+
+	}
+	{
+		iterate := slices.Collect(result.Iterate)
+		assert.Equal(t, 1, len(iterate))
+		assert.Equal(t, result, iterate[0])
+	}
+
+	{
+		var tm *time.Time
+		assert.Equal(t, tm, result.ZeroTarget())
+		assert.Equal(t, tm, result.ZeroTargetAny())
+	}
+}
 
 func TestJsonUnmarshaler(t *testing.T) {
 

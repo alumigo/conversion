@@ -9,33 +9,69 @@ type WrapAssertTarget[From any, To any] struct {
 	ComposeAcceptAnyToType[From]
 }
 
+func NewWrapAssertTargetSource[From any](conversion ConversionAny) bool {
+
+	var source From
+	// check if From is any
+	// skip accept if From is any
+	if any(nil) == any(source) {
+		return true
+	}
+
+	if conversion.AcceptAny(source) {
+		return true
+	}
+
+	return false
+}
+
+func NewWrapAssertTargetTargetParam[To any](conversion ConversionAny) bool {
+
+	zeroTarget := conversion.ZeroTargetAny()
+	_, ok := zeroTarget.(To)
+	if ok {
+		return true
+	}
+
+	var target To
+	_, ok = conversion.ToTargetAny(target)
+	if ok {
+		return true
+	}
+
+	return false
+}
+
 func NewWrapAssertTarget[From any, To any](
 	conversion ConversionAny,
 ) (*WrapAssertTarget[From, To], bool) {
 
-	var source From
-	var target To
-
-	zeroTarget := conversion.ZeroTargetAny()
-	_, ok := zeroTarget.(To)
-	if !ok {
+	if !NewWrapAssertTargetSource[From](conversion) || !NewWrapAssertTargetTargetParam[To](conversion) {
 		return nil, false
 	}
-
-	_, ok = conversion.ToTargetAny(target)
-	if !ok {
-		return nil, false
-	}
-
-	// check if From is any
-	// skip accept if From is any
-	sourceAny := any(nil) == any(source)
-	if !sourceAny {
-		ok = conversion.AcceptAny(source)
-		if !ok {
-			return nil, false
-		}
-	}
+	//var source From
+	//var target To
+	//
+	//zeroTarget := conversion.ZeroTargetAny()
+	//_, ok := zeroTarget.(To)
+	//if !ok {
+	//	return nil, false
+	//}
+	//
+	//_, ok = conversion.ToTargetAny(target)
+	//if !ok {
+	//	return nil, false
+	//}
+	//
+	//// check if From is any
+	//// skip accept if From is any
+	//sourceAny := any(nil) == any(source)
+	//if !sourceAny {
+	//	ok = conversion.AcceptAny(source)
+	//	if !ok {
+	//		return nil, false
+	//	}
+	//}
 
 	result := &WrapAssertTarget[From, To]{
 		ConversionAny: conversion,

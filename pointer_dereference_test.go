@@ -9,17 +9,17 @@ import (
 
 func TestPointerDereferenceCompatibility(t *testing.T) {
 
-	var _ ConversionAny = NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
-	var _ SourceAny = NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
-	var _ TargetAny = NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
-	var _ Source[any] = NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
-	var _ Target[string] = NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
-	var _ Conversion[any, string] = NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
+	var _ ConversionAny = NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
+	var _ SourceAny = NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
+	var _ TargetAny = NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
+	var _ Source[any] = NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
+	var _ Target[string] = NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
+	var _ Conversion[any, string] = NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
 }
 
 func TestPointerDereferenceIntegrity(t *testing.T) {
 
-	result := NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
+	result := NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
 
 	{
 		iterate := slices.Collect(result.IterateAny)
@@ -76,7 +76,7 @@ func TestPointerDereferenceTarget(t *testing.T) {
 
 		t.Run(testCase.name, func(t *testing.T) {
 
-			result := NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
+			result := NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
 
 			{
 				converted, ok := result.ToTarget(testCase.value)
@@ -119,7 +119,7 @@ func TestPointerDereferenceConvert(t *testing.T) {
 
 		t.Run(testCase.name, func(t *testing.T) {
 
-			converter := NewPointerDereference[any, string](NewWrapFromAny[*string, *string](NewPassthru[*string]()))
+			converter := NewPointerDereference[any, string](NewWrapAnySource[*string, *string](NewPassthru[*string]()))
 
 			// Test CanConvert
 			canConvert := converter.AcceptAny(testCase.value)

@@ -49,6 +49,15 @@ func (this *Conversions[F, T]) SetAny(convertibles []ConversionAny) {
 
 }
 
+func (this Conversions[F, T]) ToAnys() []ConversionAny {
+
+	result := make([]ConversionAny, 0, len(this))
+	for _, value := range this {
+		result = append(result, value)
+	}
+	return result
+}
+
 func (this *Conversions[F, T]) Add(convertibles []Conversion[F, T]) {
 
 	*this = append(*this, convertibles...)
@@ -96,7 +105,6 @@ func (this Conversions[F, T]) IterateAny(fn func(conversion ConversionAny) bool)
 func (this Conversions[F, T]) ConvertAny(value any) (any, bool, error) {
 
 	return IterateConvertAny(this.Iterate, value)
-
 }
 
 func (this Conversions[F, T]) Convert(value F) (result T, ok bool, err error) {
