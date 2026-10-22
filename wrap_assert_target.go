@@ -49,29 +49,6 @@ func NewWrapAssertTarget[From any, To any](
 	if !NewWrapAssertTargetSource[From](conversion) || !NewWrapAssertTargetTargetParam[To](conversion) {
 		return nil, false
 	}
-	//var source From
-	//var target To
-	//
-	//zeroTarget := conversion.ZeroTargetAny()
-	//_, ok := zeroTarget.(To)
-	//if !ok {
-	//	return nil, false
-	//}
-	//
-	//_, ok = conversion.ToTargetAny(target)
-	//if !ok {
-	//	return nil, false
-	//}
-	//
-	//// check if From is any
-	//// skip accept if From is any
-	//sourceAny := any(nil) == any(source)
-	//if !sourceAny {
-	//	ok = conversion.AcceptAny(source)
-	//	if !ok {
-	//		return nil, false
-	//	}
-	//}
 
 	result := &WrapAssertTarget[From, To]{
 		ConversionAny: conversion,
@@ -135,11 +112,6 @@ func (this *WrapAssertTarget[From, To]) Convert(value From) (result To, ok bool,
 	if !ok || err != nil {
 		return result, false, err
 	}
-
-	//result, ok = converted.(To)
-	//if ok {
-	//	return result, ok, nil
-	//}
 
 	var target any
 	target, ok = this.ConversionAny.ToTargetAny(converted)

@@ -8,12 +8,12 @@ import (
 
 func TestArrayToSliceCompatibility(t *testing.T) {
 
-	var _ ConversionAny = NewSliceFromList[[]int](NewNumberFromString[int]() /*, nil*/)
-	var _ SourceAny = NewSliceFromList[[]int](NewNumberFromString[int]() /*, nil*/)
-	var _ Source[any] = NewSliceFromList[[]int](NewNumberFromString[int]() /*, nil*/)
-	var _ TargetAny = NewSliceFromList[[]int](NewNumberFromString[int]() /*, nil*/)
-	var _ Target[[]int] = NewSliceFromList[[]int](NewNumberFromString[int]() /*, nil*/)
-	var _ Conversion[any, []int] = NewSliceFromList[[]int](NewNumberFromString[int]() /*, nil*/)
+	var _ ConversionAny = NewSliceFromList[[]int](NewNumberFromString[int]())
+	var _ SourceAny = NewSliceFromList[[]int](NewNumberFromString[int]())
+	var _ Source[any] = NewSliceFromList[[]int](NewNumberFromString[int]())
+	var _ TargetAny = NewSliceFromList[[]int](NewNumberFromString[int]())
+	var _ Target[[]int] = NewSliceFromList[[]int](NewNumberFromString[int]())
+	var _ Conversion[any, []int] = NewSliceFromList[[]int](NewNumberFromString[int]())
 }
 
 func TestArrayToSlice(t *testing.T) {
@@ -29,7 +29,7 @@ func TestArrayToSlice(t *testing.T) {
 	}{
 		{
 			name:       "[]int to []int, same type",
-			conversion: NewSliceFromList[[]int](NewWrapAnySource[int, int](NewPassthru[int]()) /*NewNumberFromString[int](), SliceIteratorType[[]string]*/),
+			conversion: NewSliceFromList[[]int](NewWrapAnySource[int, int](NewPassthru[int]())),
 			value:      []int{1, 2, 3, 4, 5},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
@@ -69,9 +69,7 @@ func TestArrayToSlice(t *testing.T) {
 			conversion: NewSliceFromList[[]int](
 				Conversions[any, int]{
 					NewWrapAnySource[string, int](NewNumberFromString[int]()),
-					//NewArrayToSlice[[]int](NewNumberFromString[int]()),
 				},
-				/*, SliceIteratorReflect*/
 			),
 			value:      [5]string{"1", "2", "3", "4", "5"},
 			expect:     []int{1, 2, 3, 4, 5},
