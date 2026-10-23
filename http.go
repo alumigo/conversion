@@ -27,6 +27,6 @@ func Http() []ConversionAny {
 	parsers = append(parsers, NumberFromStringAll()...)
 	parsers = append(parsers, NumberAll()...)
 
-	parsers = append(parsers, NewListAtAllPrimitive(ref)...)
+	parsers = append(parsers, ListAtAllPrimitive(ref)...)
 	return parsers
 }

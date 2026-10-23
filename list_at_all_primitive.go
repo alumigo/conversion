@@ -1,6 +1,6 @@
 package conversion
 
-func NewListAtAllPrimitive(conversions ConversionAny) []ConversionAny {
+func ListAtAllPrimitive(conversions ConversionAny) []ConversionAny {
 
 	return []ConversionAny{
 		NewListAt[string](0, conversions),
