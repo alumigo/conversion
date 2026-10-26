@@ -2,6 +2,9 @@ package conversion
 
 type StringApproximate[Value ~string] struct {
 	ComposeConvertToType[string, Value]
+	ComposeAcceptType[string]
+	ComposeTargetType[Value]
+	ComposeIterableSelf[Conversion[string, Value]]
 }
 
 func NewStringApproximate[Value ~string]() *StringApproximate[Value] {
@@ -9,6 +12,7 @@ func NewStringApproximate[Value ~string]() *StringApproximate[Value] {
 	result := &StringApproximate[Value]{}
 
 	result.ComposeConvertToType.Conversion = result
+	result.ComposeIterableSelf.Conversion = result
 
 	return result
 }
