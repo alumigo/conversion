@@ -1,7 +1,7 @@
 package conversion
 
 func ConvertFromAny[From any, To any](
-	translator interface {
+	converter interface {
 		Convert(From) (To, bool, error)
 	},
 	from any,
@@ -9,7 +9,7 @@ func ConvertFromAny[From any, To any](
 
 	asserted, ok := from.(From)
 	if ok {
-		return translator.Convert(asserted)
+		return converter.Convert(asserted)
 	}
 
 	var to To
