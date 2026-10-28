@@ -68,8 +68,6 @@ func (this *SliceFromList[TS, T]) Convert(value any) (TS, bool, error) {
 	for i := range l {
 
 		item := rv.Index(i).Interface()
-		//return ConvertAnyToTarget[T](this.Conversion, item)
-		//converted, ok, err := this.Conversion.Convert(item)
 		converted, ok, err := ConvertAnyToTarget[T](this.Conversion, item)
 		if !ok || err != nil {
 			return nil, ok, err

@@ -49,8 +49,6 @@ func (this *SliceOfFromString[S, Value]) Convert(value string) (result S, ok boo
 	for i, val := range strings {
 
 		var v Value
-		//converted, ok, err := ConvertAnyToTarget[T](this.Conversion, item)
-		//v, ok, err = this.toValue.Convert(val)
 		v, ok, err = ConvertAnyToTarget[Value](this.toValue, val)
 		if err != nil {
 			errs[i] = errors.NewKey(i, err)

@@ -42,7 +42,6 @@ func (this *MapOfFromString[Key, Value]) Convert(value string) (result map[Key]V
 
 	result = make(map[Key]Value, len(strings))
 
-	//errs := make(errors.Errors, 0, len(strings))
 	errs := make(errors.Map, len(strings))
 
 	for key, val := range strings {
@@ -56,7 +55,6 @@ func (this *MapOfFromString[Key, Value]) Convert(value string) (result map[Key]V
 				continue
 			}
 			if err != nil {
-				//errs = append(errs, errors.NewKey(key, err))
 				errs[key] = errors.NewKey(key, err)
 				continue
 			}
@@ -68,7 +66,6 @@ func (this *MapOfFromString[Key, Value]) Convert(value string) (result map[Key]V
 				continue
 			}
 			if err != nil {
-				//errs = append(errs, errors.NewWithKey(key, err))
 				errs[key] = errors.NewValue(val, err)
 
 				continue

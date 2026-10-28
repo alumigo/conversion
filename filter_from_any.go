@@ -35,25 +35,5 @@ func FiltersFromAny[From any, To any](
 	}
 
 	return result
-	//
-	//return arrutil.Map(convertibles, func(input ConversionAny) (target Conversion[From, To], ok bool) {
-	//
-	//	//var _ encoding.TextUnmarshaler = time.Time{}
-	//
-	//	target, ok = input.(Conversion[From, To])
-	//	if ok {
-	//		return
-	//	}
-	//
-	//	target, ok = NewWrapAssertTarget[From, To](input)
-	//	if ok {
-	//		return
-	//	}
-	//
-	//	if extra != nil {
-	//		return extra(input)
-	//	}
-	//
-	//	return
-	//})
+
 }
