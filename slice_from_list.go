@@ -8,15 +8,15 @@ type SliceFromList[TS ~[]T, T any] struct {
 	ComposeTargetType[TS]
 	ComposeIterableSelf[Conversion[any, TS]]
 
-	Conversion ConversionAny
+	itemConversion ConversionAny
 }
 
 func NewSliceFromList[TS ~[]T, T any](
-	conversion ConversionAny,
+	itemConversion ConversionAny,
 ) *SliceFromList[TS, T] {
 
 	result := &SliceFromList[TS, T]{
-		Conversion: conversion,
+		itemConversion: itemConversion,
 	}
 
 	result.ComposeIterableSelf.Conversion = result
@@ -52,7 +52,7 @@ func (this *SliceFromList[TS, T]) ConvertAny(value any) (any, bool, error) {
 
 func (this *SliceFromList[TS, T]) Convert(value any) (TS, bool, error) {
 
-	if this.Conversion == nil {
+	if this.itemConversion == nil {
 		return nil, false, nil
 	}
 
@@ -68,7 +68,7 @@ func (this *SliceFromList[TS, T]) Convert(value any) (TS, bool, error) {
 	for i := range l {
 
 		item := rv.Index(i).Interface()
-		converted, ok, err := ConvertAnyToTarget[T](this.Conversion, item)
+		converted, ok, err := ConvertAnyToTarget[T](this.itemConversion, item)
 		if !ok || err != nil {
 			return nil, ok, err
 		}
