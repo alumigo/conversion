@@ -8,6 +8,7 @@ type listAtMode int
 
 const (
 	listAtModeInvalid listAtMode = iota
+	listAtModeEqual
 	listAtModeSlice
 	listAtModeReflection
 )
@@ -56,9 +57,11 @@ func (n *ListAt[Type]) Accept(value any) bool {
 
 func (n *ListAt[Type]) paramMode(value any) listAtMode {
 
-	_, ok := value.([]Type)
-	if ok {
+	switch value.(type) {
+	case []Type:
 		return listAtModeSlice
+	case Type:
+		return listAtModeEqual
 	}
 
 	rt := reflect.TypeOf(value)
@@ -85,12 +88,14 @@ func (n *ListAt[Type]) Convert(value any) (Type, bool, error) {
 
 	case listAtModeInvalid:
 
+	case listAtModeEqual:
+		return value.(Type), true, nil
+
 	case listAtModeSlice:
 
-		slice := value.([]Type)
-
-		if len(slice) > n.index {
-			return ConvertAnyToTarget[Type](n.conversions, slice[n.index])
+		asserted := value.([]Type)
+		if len(asserted) > 0 {
+			return asserted[0], true, nil
 		}
 
 	case listAtModeReflection:
@@ -99,6 +104,12 @@ func (n *ListAt[Type]) Convert(value any) (Type, bool, error) {
 		if rv.Len() > n.index {
 
 			item := rv.Index(n.index).Interface()
+
+			result, ok := n.ToTarget(item)
+			if ok {
+				return result, true, nil
+			}
+
 			return ConvertAnyToTarget[Type](n.conversions, item)
 		}
 	}

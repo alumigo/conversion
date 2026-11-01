@@ -1,6 +1,7 @@
 package conversion
 
 import (
+	"mime/multipart"
 	"time"
 )
 
@@ -13,7 +14,7 @@ func Http() []ConversionAny {
 		// direct set
 		NewAssert[string](),
 
-		NewContainerGet[string](NewPassthru[string]()),
+		//NewContainerGet[string](NewPassthru[string]()),
 
 		// boolean
 		NewBooleanFromNumber(),
@@ -22,6 +23,7 @@ func Http() []ConversionAny {
 		// time
 		NewTimeFromString(),
 		NewListAt[time.Time](0, ref),
+		NewListAt[*multipart.FileHeader](0, ref),
 	)
 
 	parsers = append(parsers, NumberFromStringAll()...)

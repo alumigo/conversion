@@ -47,8 +47,8 @@ func TestArrayToSlice(t *testing.T) {
 			name:       "[]int to []int, no conversion",
 			conversion: NewSliceFromList[[]int](nil),
 			value:      []int{1, 2, 3, 4, 5},
-			expect:     []int(nil),
-			expectOk:   false,
+			expect:     []int{1, 2, 3, 4, 5},
+			expectOk:   true,
 			canConvert: true,
 		},
 		{

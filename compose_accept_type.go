@@ -11,9 +11,5 @@ func (this ComposeAcceptType[To]) Accept(to To) bool {
 func (this ComposeAcceptType[To]) AcceptAny(to any) bool {
 
 	_, ok := to.(To)
-	if !ok {
-		return false
-	}
-
 	return ok
 }

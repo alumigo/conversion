@@ -209,11 +209,11 @@ func TestBooleanFromString(t *testing.T) {
 			expectError: nil,
 		},
 		{
-			name:        "bool - not convertible",
+			name:        "bool - passthru",
 			value:       true,
-			canConvert:  false,
-			expectValue: false,
-			expectOk:    false,
+			canConvert:  true,
+			expectValue: true,
+			expectOk:    true,
 			expectError: nil,
 		},
 		{

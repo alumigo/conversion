@@ -15,6 +15,10 @@ func NewSliceFromList[TS ~[]T, T any](
 	itemConversion ConversionAny,
 ) *SliceFromList[TS, T] {
 
+	if itemConversion == nil {
+		itemConversion = NewWrapAnySource[T, T](NewPassthru[T]())
+	}
+
 	result := &SliceFromList[TS, T]{
 		itemConversion: itemConversion,
 	}
@@ -31,6 +35,11 @@ func (this *SliceFromList[TS, T]) AcceptAny(value any) bool {
 }
 
 func (this *SliceFromList[TS, T]) Accept(value any) bool {
+
+	_, ok := value.(TS)
+	if ok {
+		return true
+	}
 
 	rt := reflect.TypeOf(value)
 	if rt == nil {
@@ -52,8 +61,9 @@ func (this *SliceFromList[TS, T]) ConvertAny(value any) (any, bool, error) {
 
 func (this *SliceFromList[TS, T]) Convert(value any) (TS, bool, error) {
 
-	if this.itemConversion == nil {
-		return nil, false, nil
+	asserted, ok := value.(TS)
+	if ok {
+		return asserted, true, nil
 	}
 
 	if !this.Accept(value) {

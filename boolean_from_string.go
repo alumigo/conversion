@@ -8,7 +8,6 @@ import (
 // convert string into boolean based on a configurable mapping.
 type BooleanFromString struct {
 	ComposeTargetType[bool]
-	ComposeConvertToType[string, bool]
 	ComposeIterableSelf[Conversion[string, bool]]
 	ComposeAcceptType[string]
 
@@ -30,7 +29,6 @@ func NewBooleanFromString(
 	result.SetFalse(false)
 	result.SetCaseSensitive(caseSensitive)
 
-	result.ComposeConvertToType.Conversion = result
 	result.ComposeIterableSelf.Conversion = result
 
 	return result
@@ -98,6 +96,30 @@ func (this *BooleanFromString) Set(values []string, bool bool) {
 		if this.lowerCase != nil {
 			this.original[strings.ToLower(value)] = bool
 		}
+	}
+}
+
+func (this *BooleanFromString) AcceptAny(value any) bool {
+
+	switch value.(type) {
+	case string:
+		return true
+	case bool:
+		return true
+	default:
+		return false
+	}
+}
+
+func (this *BooleanFromString) ConvertAny(value any) (any, bool, error) {
+
+	switch asserted := value.(type) {
+	case string:
+		return this.Convert(asserted)
+	case bool:
+		return asserted, true, nil
+	default:
+		return false, false, nil
 	}
 }
 

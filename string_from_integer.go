@@ -28,7 +28,9 @@ func (this StringFromInteger) Accept(to any) bool {
 func (this *StringFromInteger) AcceptAny(value any) bool {
 
 	switch value.(type) {
-	case int,
+	case
+		string,
+		int,
 		int8,
 		int16,
 		int32,
@@ -49,6 +51,8 @@ func (this *StringFromInteger) AcceptAny(value any) bool {
 func (this *StringFromInteger) Convert(value any) (result string, ok bool, err error) {
 
 	switch asserted := value.(type) {
+	case string:
+		return asserted, true, nil
 	case int:
 		return strconv.Itoa(asserted), true, nil
 	case int8:

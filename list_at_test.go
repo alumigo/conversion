@@ -18,8 +18,8 @@ func TestSlicesFirst(t *testing.T) {
 		{
 			name:     "int",
 			value:    5,
-			expect:   0,
-			expectOk: false,
+			expect:   5,
+			expectOk: true,
 		},
 		{
 			name:     "string",

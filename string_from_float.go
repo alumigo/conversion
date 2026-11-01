@@ -36,6 +36,7 @@ func (n *StringFromFloat) Accept(value any) bool {
 
 	switch value.(type) {
 	case
+		string,
 		float64,
 		float32:
 		return true
@@ -47,6 +48,8 @@ func (n *StringFromFloat) Accept(value any) bool {
 func (n *StringFromFloat) Convert(value any) (result string, ok bool, err error) {
 
 	switch asserted := value.(type) {
+	case string:
+		return asserted, true, nil
 	case float64:
 		return strconv.FormatFloat(asserted, 'f', n.precision, 64), true, nil
 	case float32:

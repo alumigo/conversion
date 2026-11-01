@@ -10,6 +10,7 @@ type MapFromString struct {
 	separator string
 	keyValue  string
 	ComposeConvertToType[string, map[string]string]
+	ComposeAcceptType[string]
 }
 
 func NewMapFromString(separator string, keyValue string) *MapFromString {
@@ -22,11 +23,6 @@ func NewMapFromString(separator string, keyValue string) *MapFromString {
 	result.ComposeConvertToType.Conversion = result
 
 	return result
-}
-
-func (this *MapFromString) AcceptAny(value any) (ok bool) {
-	_, ok = value.(string)
-	return ok
 }
 
 func (this *MapFromString) Convert(value string) (map[string]string, bool, error) {

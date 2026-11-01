@@ -3,7 +3,7 @@ package conversion
 import errors "github.com/alumigo/errors"
 
 type SliceOfFromString[S ~[]Type, Type any] struct {
-	SliceFromString[[]string, string]
+	*SliceFromString[[]string, string]
 	toValue ConversionAny
 
 	ComposeConvertToType[string, S]
@@ -26,8 +26,12 @@ func NewSliceOfFromString[S ~[]Type, Type any](
 	value ConversionAny,
 ) *SliceOfFromString[S, Type] {
 
+	if value == nil {
+		value = NewWrapAnySource[Type, Type](NewPassthru[Type]())
+	}
+
 	result := &SliceOfFromString[S, Type]{
-		SliceFromString: *NewSliceFromString[[]string, string](separator),
+		SliceFromString: NewSliceFromString[[]string, string](separator),
 		toValue:         value,
 	}
 

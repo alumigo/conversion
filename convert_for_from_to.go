@@ -7,8 +7,10 @@ func ConvertFromAny[From any, To any](
 	from any,
 ) (To, bool, error) {
 
-	asserted, ok := from.(From)
-	if ok {
+	switch asserted := from.(type) {
+	case To:
+		return asserted, true, nil
+	case From:
 		return converter.Convert(asserted)
 	}
 

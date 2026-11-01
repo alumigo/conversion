@@ -36,6 +36,18 @@ func (this *PointerDereference[From, Value]) Convert(value From) (Value, bool, e
 
 	var result Value
 
+	switch assert := any(value).(type) {
+
+	case Value:
+		return assert, true, nil
+
+	case *Value:
+		if assert == nil {
+			return result, false, nil
+		}
+		return *assert, true, nil
+	}
+
 	ptrResult, ok, err := this.conversion.Convert(value)
 	if !ok || err != nil {
 

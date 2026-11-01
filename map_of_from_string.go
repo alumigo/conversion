@@ -7,6 +7,7 @@ type MapOfFromString[Key comparable, Value any] struct {
 	key   Conversion[string, Key]
 	value Conversion[string, Value]
 	ComposeConvertToType[string, map[Key]Value]
+	ComposeAcceptType[string]
 }
 
 func NewMapOfFromString[Key comparable, Value any](
@@ -25,11 +26,6 @@ func NewMapOfFromString[Key comparable, Value any](
 	result.ComposeConvertToType.Conversion = result
 
 	return result
-}
-
-func (this *MapOfFromString[Key, Value]) AcceptAny(value any) (ok bool) {
-	_, ok = value.(string)
-	return ok
 }
 
 func (this *MapOfFromString[Key, Value]) Convert(value string) (result map[Key]Value, ok bool, err error) {

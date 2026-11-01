@@ -24,7 +24,8 @@ func NewBooleanFromNumber() *BooleanFromNumber {
 func (n *BooleanFromNumber) Accept(value any) (ok bool) {
 
 	switch value.(type) {
-	case int,
+	case bool,
+		int,
 		int8,
 		int16,
 		int32,
@@ -55,6 +56,8 @@ func (n *BooleanFromNumber) ConvertNumber[T number.Number](value T) (result bool
 func (n *BooleanFromNumber) Convert(value any) (result bool, ok bool, err error) {
 
 	switch asserted := value.(type) {
+	case bool:
+		return asserted, true, nil
 	case int:
 		return n.ConvertNumber[int](asserted)
 	case int8:
