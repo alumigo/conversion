@@ -9,12 +9,12 @@ import (
 
 func TestContainerGetCompatibility(t *testing.T) {
 
-	var _ ConversionAny = NewContainerGet[bool](NewBooleanFromNumber())
-	var _ SourceAny = NewContainerGet[bool](NewBooleanFromNumber())
-	var _ Source[container.GetAny] = NewContainerGet[bool](NewBooleanFromNumber())
-	var _ TargetAny = NewContainerGet[bool](NewBooleanFromNumber())
-	var _ Target[bool] = NewContainerGet[bool](NewBooleanFromNumber())
-	var _ Conversion[container.GetAny, bool] = NewContainerGet[bool](NewBooleanFromNumber())
+	var _ ConversionAny = NewContainerGet[bool](&[]ConversionAny{NewBooleanFromNumber()})
+	var _ SourceAny = NewContainerGet[bool](&[]ConversionAny{NewBooleanFromNumber()})
+	var _ Source[container.GetAny] = NewContainerGet[bool](&[]ConversionAny{NewBooleanFromNumber()})
+	var _ TargetAny = NewContainerGet[bool](&[]ConversionAny{NewBooleanFromNumber()})
+	var _ Target[bool] = NewContainerGet[bool](&[]ConversionAny{NewBooleanFromNumber()})
+	var _ Conversion[container.GetAny, bool] = NewContainerGet[bool](&[]ConversionAny{NewBooleanFromNumber()})
 }
 
 func TestContainerGet(t *testing.T) {
@@ -35,7 +35,7 @@ func TestContainerGet(t *testing.T) {
 	}{
 		{
 			name:       "success",
-			conversion: NewContainerGet[bool](NewBooleanFromNumber()),
+			conversion: NewContainerGet[bool](&[]ConversionAny{NewBooleanFromNumber()}),
 
 			value:            container.NewPrimitive(1),
 			expectCanConvert: true,

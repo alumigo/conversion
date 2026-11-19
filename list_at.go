@@ -18,7 +18,7 @@ type ListAt[Type any] struct {
 	ComposeTargetType[Type]
 	ComposeIterableSelf[Conversion[any, Type]]
 
-	conversions ConversionAny
+	conversions *[]ConversionAny
 	index       int
 }
 
@@ -26,12 +26,23 @@ func NewListAtDefault[Type any](
 	index int,
 ) *ListAt[Type] {
 
-	return NewListAt[Type](index, NewWrapAnySource[Type, Type](NewPassthru[Type]()))
+	var list []ConversionAny
+	conversions := &list
+
+	return NewListAtBind[Type](index, conversions)
 }
 
 func NewListAt[Type any](
 	index int,
-	conversions ConversionAny,
+	conversions ...ConversionAny,
+) *ListAt[Type] {
+
+	return NewListAtBind[Type](index, &conversions)
+}
+
+func NewListAtBind[Type any](
+	index int,
+	conversions *[]ConversionAny,
 ) *ListAt[Type] {
 
 	result := &ListAt[Type]{
@@ -110,7 +121,7 @@ func (n *ListAt[Type]) Convert(value any) (Type, bool, error) {
 				return result, true, nil
 			}
 
-			return ConvertAnyToTarget[Type](n.conversions, item)
+			return ConvertAnyToTarget[Type](*n.conversions, item)
 		}
 	}
 

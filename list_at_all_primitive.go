@@ -1,22 +1,22 @@
 package conversion
 
-func ListAtAllPrimitive(conversions ConversionAny) []ConversionAny {
+func ListAtAllPrimitiveBind(conversions *[]ConversionAny) []ConversionAny {
 
 	return []ConversionAny{
-		NewListAt[string](0, conversions),
-		NewListAt[bool](0, conversions),
-		NewListAt[int](0, conversions),
-		NewListAt[int8](0, conversions),
-		NewListAt[int16](0, conversions),
-		NewListAt[int32](0, conversions),
-		NewListAt[int64](0, conversions),
-		NewListAt[uint](0, conversions),
-		NewListAt[uint8](0, conversions),
-		NewListAt[uint16](0, conversions),
-		NewListAt[uint32](0, conversions),
-		NewListAt[uint64](0, conversions),
-		NewListAt[float32](0, conversions),
-		NewListAt[float64](0, conversions),
+		NewListAtBind[string](0, conversions),
+		NewListAtBind[bool](0, conversions),
+		NewListAtBind[int](0, conversions),
+		NewListAtBind[int8](0, conversions),
+		NewListAtBind[int16](0, conversions),
+		NewListAtBind[int32](0, conversions),
+		NewListAtBind[int64](0, conversions),
+		NewListAtBind[uint](0, conversions),
+		NewListAtBind[uint8](0, conversions),
+		NewListAtBind[uint16](0, conversions),
+		NewListAtBind[uint32](0, conversions),
+		NewListAtBind[uint64](0, conversions),
+		NewListAtBind[float32](0, conversions),
+		NewListAtBind[float64](0, conversions),
 	}
 
 }

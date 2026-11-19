@@ -8,12 +8,12 @@ import (
 
 func TestSliceOfFromStringCompatibility(t *testing.T) {
 
-	var _ ConversionAny = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
-	var _ SourceAny = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
-	var _ TargetAny = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
-	var _ Source[string] = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
-	var _ Target[[]int] = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
-	var _ Conversion[string, []int] = NewSliceOfFromString[[]int](",", NewNumberFromString[int]())
+	var _ ConversionAny = NewSliceOfFromString[[]int](",", &[]ConversionAny{NewNumberFromString[int]()})
+	var _ SourceAny = NewSliceOfFromString[[]int](",", &[]ConversionAny{NewNumberFromString[int]()})
+	var _ TargetAny = NewSliceOfFromString[[]int](",", &[]ConversionAny{NewNumberFromString[int]()})
+	var _ Source[string] = NewSliceOfFromString[[]int](",", &[]ConversionAny{NewNumberFromString[int]()})
+	var _ Target[[]int] = NewSliceOfFromString[[]int](",", &[]ConversionAny{NewNumberFromString[int]()})
+	var _ Conversion[string, []int] = NewSliceOfFromString[[]int](",", &[]ConversionAny{NewNumberFromString[int]()})
 }
 
 func TestSliceOfFromString(t *testing.T) {
@@ -42,7 +42,7 @@ func TestSliceOfFromString(t *testing.T) {
 
 		t.Run(testCase.name, func(t *testing.T) {
 
-			conversion := NewSliceOfFromStringDefault[int](testCase.separator, NewNumberFromString[int]())
+			conversion := NewSliceOfFromStringDefault[int](testCase.separator, &[]ConversionAny{NewNumberFromString[int]()})
 
 			ok := conversion.AcceptAny(testCase.value)
 			assert.Equal(t, testCase.expectCanCovert, ok)

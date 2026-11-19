@@ -10,17 +10,17 @@ import (
 
 func TestTimeFromStringCompatibility(t *testing.T) {
 
-	var _ ConversionAny = NewTimeFromString()
-	var _ SourceAny = NewTimeFromString()
-	var _ TargetAny = NewTimeFromString()
-	var _ Source[string] = NewTimeFromString()
-	var _ Target[time.Time] = NewTimeFromString()
-	var _ Conversion[string, time.Time] = NewTimeFromString()
+	var _ ConversionAny = NewTimeFromStringDefault()
+	var _ SourceAny = NewTimeFromStringDefault()
+	var _ TargetAny = NewTimeFromStringDefault()
+	var _ Source[string] = NewTimeFromStringDefault()
+	var _ Target[time.Time] = NewTimeFromStringDefault()
+	var _ Conversion[string, time.Time] = NewTimeFromStringDefault()
 }
 
 func TestTimeFromStringIntegrity(t *testing.T) {
 
-	result := NewTimeFromString()
+	result := NewTimeFromStringDefault()
 
 	{
 		iterate := slices.Collect(result.IterateAny)

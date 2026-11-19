@@ -9,11 +9,11 @@ type ContainerGet[T any] struct {
 	ComposeTargetType[bool]
 	ComposeIterableSelf[Conversion[container.GetAny, T]]
 
-	Value ConversionAny
+	Value *[]ConversionAny
 }
 
 func NewContainerGet[T any](
-	value ConversionAny,
+	value *[]ConversionAny,
 ) *ContainerGet[T] {
 
 	result := &ContainerGet[T]{
@@ -46,6 +46,6 @@ func (this *ContainerGet[T]) ConvertAny(value any) (any, bool, error) {
 
 func (this *ContainerGet[T]) Convert(value container.GetAny) (T, bool, error) {
 
-	return ConvertAnyToTarget[T](this.Value, value.GetAny())
+	return ConvertAnyToTarget[T](*this.Value, value.GetAny())
 
 }

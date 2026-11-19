@@ -32,7 +32,7 @@ type Target[Target any] interface {
 type ConversionAny interface {
 	SourceAny
 	TargetAny
-	IterateAny(func(ConversionAny) bool)
+	//IterateAny(func(ConversionAny) bool)
 
 	// ConvertAny attempts to convert the given toValue to another type
 	// The specific target type depends on the implementation.
@@ -54,7 +54,7 @@ type ConversionAny interface {
 type Conversion[S, T any] interface {
 	Source[S]
 	Target[T]
-	Iterate(func(Conversion[S, T]) bool)
+	//Iterate(func(Conversion[S, T]) bool)
 	Convert(S) (T, bool, error)
 	ConversionAny
 }

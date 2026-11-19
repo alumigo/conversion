@@ -25,10 +25,10 @@ func NewWrapAssertTargetSource[From any](conversion ConversionAny) bool {
 	return false
 }
 
-func NewWrapAssertTargetTargetParam[To any](conversion ConversionAny) bool {
+func NewWrapAssertTargetTargetParam[To any](conversion ConversionAny) (ok bool) {
 
 	zeroTarget := conversion.ZeroTargetAny()
-	_, ok := zeroTarget.(To)
+	_, ok = zeroTarget.(To)
 	if ok {
 		return true
 	}

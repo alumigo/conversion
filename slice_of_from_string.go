@@ -4,7 +4,7 @@ import errors "github.com/alumigo/errors"
 
 type SliceOfFromString[S ~[]Type, Type any] struct {
 	*SliceFromString[[]string, string]
-	toValue ConversionAny
+	toValue *[]ConversionAny
 
 	ComposeConvertToType[string, S]
 
@@ -15,7 +15,7 @@ type SliceOfFromString[S ~[]Type, Type any] struct {
 
 func NewSliceOfFromStringDefault[Type any](
 	separator string,
-	value ConversionAny,
+	value *[]ConversionAny,
 ) *SliceOfFromString[[]Type, Type] {
 
 	return NewSliceOfFromString[[]Type, Type](separator, value)
@@ -23,12 +23,12 @@ func NewSliceOfFromStringDefault[Type any](
 
 func NewSliceOfFromString[S ~[]Type, Type any](
 	separator string,
-	value ConversionAny,
+	value *[]ConversionAny,
 ) *SliceOfFromString[S, Type] {
 
-	if value == nil {
-		value = NewWrapAnySource[Type, Type](NewPassthru[Type]())
-	}
+	//if value == nil {
+	//	value = NewWrapAnySource[Type, Type](NewPassthru[Type]())
+	//}
 
 	result := &SliceOfFromString[S, Type]{
 		SliceFromString: NewSliceFromString[[]string, string](separator),
@@ -53,7 +53,7 @@ func (this *SliceOfFromString[S, Value]) Convert(value string) (result S, ok boo
 	for i, val := range strings {
 
 		var v Value
-		v, ok, err = ConvertAnyToTarget[Value](this.toValue, val)
+		v, ok, err = ConvertAnyToTarget[Value](*this.toValue, val)
 		if err != nil {
 			errs[i] = errors.NewKey(i, err)
 			continue

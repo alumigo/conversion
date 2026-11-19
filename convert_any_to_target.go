@@ -1,14 +1,14 @@
 package conversion
 
 func ConvertAnyToTarget[T any](
-	conversion ConversionAny,
+	conversions []ConversionAny,
 	value any,
 ) (result T, ok bool, err error) {
 
 	var target Target[T]
 	var data any
 
-	for conv := range conversion.IterateAny {
+	for _, conv := range conversions {
 
 		target, ok = conv.(Target[T])
 		if !ok {

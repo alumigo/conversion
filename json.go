@@ -24,8 +24,7 @@ func Json() []ConversionAny {
 		NewNumber[float64](),
 
 		// time
-		NewTimeFromString(),
+		NewTimeFromStringDefault(),
 	}
 
-	//return jsonMemoize
 }

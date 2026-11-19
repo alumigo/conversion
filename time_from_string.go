@@ -4,6 +4,13 @@ import (
 	"time"
 )
 
+var timeFromStringDefaultFormat = []string{
+	time.RFC3339Nano,
+	time.RFC3339,
+	"2006-01-02T15:04:05",
+	"2006-01-02",
+}
+
 type TimeFromString struct {
 	format []string
 	ComposeConvertToType[string, time.Time]
@@ -12,17 +19,12 @@ type TimeFromString struct {
 	ComposeAcceptType[string]
 }
 
-func NewTimeFromString() *TimeFromString {
+func NewTimeFromStringDefault() *TimeFromString {
 
-	return NewTimeFromStringParameter([]string{
-		time.RFC3339Nano,
-		time.RFC3339,
-		"2006-01-02T15:04:05",
-		"2006-01-02",
-	})
+	return NewTimeFromString(timeFromStringDefaultFormat)
 }
 
-func NewTimeFromStringParameter(format []string) *TimeFromString {
+func NewTimeFromString(format []string) *TimeFromString {
 
 	result := &TimeFromString{
 		format: format,

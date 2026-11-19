@@ -1,16 +1,14 @@
 package conversion
 
-import "iter"
+func IterateConvertAny[C ConversionAny](iterable []C, value any) (any, bool, error) {
 
-func IterateConvertAny[C ConversionAny](iterable iter.Seq[C], value any) (any, bool, error) {
+	for i := range iterable {
 
-	for parser := range iterable {
-
-		if !parser.AcceptAny(value) {
+		if !iterable[i].AcceptAny(value) {
 			continue
 		}
 
-		result, ok, err := parser.ConvertAny(value)
+		result, ok, err := iterable[i].ConvertAny(value)
 
 		if ok || err != nil {
 			return result, ok, err

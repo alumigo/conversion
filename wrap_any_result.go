@@ -21,21 +21,21 @@ func (this *WrapAnyResult[F, T]) ZeroTarget() any {
 	return this.Conversion.ZeroTarget()
 }
 
-func (this *WrapAnyResult[F, T]) IterateAny(yield func(conversionAny ConversionAny) bool) {
-
-	this.Iterate(func(c Conversion[F, any]) bool {
-		return yield(c)
-	})
-}
-
-func (this *WrapAnyResult[F, T]) Iterate(yield func(Conversion[F, any]) bool) {
-
-	this.Conversion.Iterate(func(conversion Conversion[F, T]) bool {
-
-		return yield(NewWrapAnyResult[F, T](conversion))
-
-	})
-}
+//func (this *WrapAnyResult[F, T]) IterateAny(yield func(conversionAny ConversionAny) bool) {
+//
+//	this.Iterate(func(c Conversion[F, any]) bool {
+//		return yield(c)
+//	})
+//}
+//
+//func (this *WrapAnyResult[F, T]) Iterate(yield func(Conversion[F, any]) bool) {
+//
+//	this.Conversion.Iterate(func(conversion Conversion[F, T]) bool {
+//
+//		return yield(NewWrapAnyResult[F, T](conversion))
+//
+//	})
+//}
 
 func (this *WrapAnyResult[F, T]) Convert(from F) (any, bool, error) {
 

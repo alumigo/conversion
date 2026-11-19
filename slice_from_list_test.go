@@ -8,12 +8,12 @@ import (
 
 func TestArrayToSliceCompatibility(t *testing.T) {
 
-	var _ ConversionAny = NewSliceFromList[[]int](NewNumberFromString[int]())
-	var _ SourceAny = NewSliceFromList[[]int](NewNumberFromString[int]())
-	var _ Source[any] = NewSliceFromList[[]int](NewNumberFromString[int]())
-	var _ TargetAny = NewSliceFromList[[]int](NewNumberFromString[int]())
-	var _ Target[[]int] = NewSliceFromList[[]int](NewNumberFromString[int]())
-	var _ Conversion[any, []int] = NewSliceFromList[[]int](NewNumberFromString[int]())
+	var _ ConversionAny = NewSliceFromListBind[[]int](&[]ConversionAny{NewNumberFromString[int]()})
+	var _ SourceAny = NewSliceFromListBind[[]int](&[]ConversionAny{NewNumberFromString[int]()})
+	var _ Source[any] = NewSliceFromListBind[[]int](&[]ConversionAny{NewNumberFromString[int]()})
+	var _ TargetAny = NewSliceFromListBind[[]int](&[]ConversionAny{NewNumberFromString[int]()})
+	var _ Target[[]int] = NewSliceFromListBind[[]int](&[]ConversionAny{NewNumberFromString[int]()})
+	var _ Conversion[any, []int] = NewSliceFromListBind[[]int](&[]ConversionAny{NewNumberFromString[int]()})
 }
 
 func TestArrayToSlice(t *testing.T) {
@@ -28,16 +28,24 @@ func TestArrayToSlice(t *testing.T) {
 		error      any
 	}{
 		{
-			name:       "[]int to []int, same type",
-			conversion: NewSliceFromList[[]int](NewWrapAnySource[int, int](NewPassthru[int]())),
+			name: "[]int to []int, same type",
+			conversion: NewSliceFromListBind[[]int](
+				&[]ConversionAny{
+					NewWrapAnySource[int, int](NewPassthru[int]()),
+				},
+			),
 			value:      []int{1, 2, 3, 4, 5},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
 			canConvert: true,
 		},
 		{
-			name:       "[]string to []int",
-			conversion: NewSliceFromList[[]int](NewNumberFromString[int]()),
+			name: "[]string to []int",
+			conversion: NewSliceFromListBind[[]int](
+				&[]ConversionAny{
+					NewNumberFromString[int](),
+				},
+			),
 			value:      []string{"1", "2", "3", "4", "5"},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
@@ -45,7 +53,7 @@ func TestArrayToSlice(t *testing.T) {
 		},
 		{
 			name:       "[]int to []int, no conversion",
-			conversion: NewSliceFromList[[]int](nil),
+			conversion: NewSliceFromListBind[[]int](nil),
 			value:      []int{1, 2, 3, 4, 5},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
@@ -53,8 +61,8 @@ func TestArrayToSlice(t *testing.T) {
 		},
 		{
 			name: "[]any to []int, mixed",
-			conversion: NewSliceFromList[[]int](
-				Conversions[any, int]{
+			conversion: NewSliceFromListBind[[]int](
+				&[]ConversionAny{
 					NewWrapAnySource[string, int](NewNumberFromString[int]()),
 					NewWrapAnySource[int, int](NewPassthru[int]()),
 				},
@@ -66,8 +74,8 @@ func TestArrayToSlice(t *testing.T) {
 		},
 		{
 			name: "[5]string to []int",
-			conversion: NewSliceFromList[[]int](
-				Conversions[any, int]{
+			conversion: NewSliceFromListBind[[]int](
+				&[]ConversionAny{
 					NewWrapAnySource[string, int](NewNumberFromString[int]()),
 				},
 			),
@@ -77,8 +85,12 @@ func TestArrayToSlice(t *testing.T) {
 			canConvert: true,
 		},
 		{
-			name:       "[5]int to []int",
-			conversion: NewSliceFromList[[]int](NewWrapAnySource[int, int](NewPassthru[int]())),
+			name: "[5]int to []int",
+			conversion: NewSliceFromListBind[[]int](
+				&[]ConversionAny{
+					NewWrapAnySource[int, int](NewPassthru[int]()),
+				},
+			),
 			value:      [5]int{1, 2, 3, 4, 5},
 			expect:     []int{1, 2, 3, 4, 5},
 			expectOk:   true,
@@ -86,8 +98,8 @@ func TestArrayToSlice(t *testing.T) {
 		},
 		{
 			name: "[5]any to []int",
-			conversion: NewSliceFromList[[]int](
-				Conversions[any, int]{
+			conversion: NewSliceFromListBind[[]int](
+				&[]ConversionAny{
 					NewWrapAnySource[int, int](NewPassthru[int]()),
 					NewWrapAnySource[string, int](NewNumberFromString[int]()),
 				},
@@ -99,8 +111,8 @@ func TestArrayToSlice(t *testing.T) {
 		},
 		{
 			name: "1 to []int, fail",
-			conversion: NewSliceFromList[[]int](
-				Conversions[any, int]{
+			conversion: NewSliceFromListBind[[]int](
+				&[]ConversionAny{
 					NewWrapAnySource[int, int](NewPassthru[int]()),
 					NewWrapAnySource[string, int](NewNumberFromString[int]()),
 				},
