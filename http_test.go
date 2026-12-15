@@ -12,25 +12,25 @@ func testHttpConversionTyped[T any]() []func([]ConversionAny) (any, bool, error)
 		// http style
 		func(anys []ConversionAny) (any, bool, error) {
 			conversions := Conversions[any, T]{}
-			conversions.AddAny(anys)
+			conversions.AddAny(anys...)
 			return conversions.Convert([]string{"1"})
 		},
 		// http style
 		func(anys []ConversionAny) (any, bool, error) {
 			conversions := Conversions[any, T]{}
-			conversions.AddAny(anys)
+			conversions.AddAny(anys...)
 			return conversions.ConvertAny([]string{"1"})
 		},
 		// normal
 		func(anys []ConversionAny) (any, bool, error) {
 			conversions := Conversions[any, T]{}
-			conversions.AddAny(anys)
+			conversions.AddAny(anys...)
 			return conversions.Convert("1")
 		},
 		// normal
 		func(anys []ConversionAny) (any, bool, error) {
 			conversions := Conversions[any, T]{}
-			conversions.AddAny(anys)
+			conversions.AddAny(anys...)
 			return conversions.ConvertAny("1")
 		},
 	}

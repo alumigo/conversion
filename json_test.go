@@ -11,12 +11,12 @@ func testJsonConversionTyped[T any, V any](value V) []func([]ConversionAny) (any
 	return []func([]ConversionAny) (any, bool, error){
 		func(anys []ConversionAny) (any, bool, error) {
 			conversions := Conversions[any, T]{}
-			conversions.AddAny(anys)
+			conversions.AddAny(anys...)
 			return conversions.Convert(value)
 		},
 		func(anys []ConversionAny) (any, bool, error) {
 			conversions := Conversions[any, T]{}
-			conversions.AddAny(anys)
+			conversions.AddAny(anys...)
 			return conversions.ConvertAny(value)
 		},
 	}
