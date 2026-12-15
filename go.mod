@@ -2,8 +2,6 @@ module github.com/alumigo/conversion
 
 go 1.27
 
-
-
 require (
 	github.com/alumigo/container v0.0.2
 	github.com/alumigo/errors v0.0.2
